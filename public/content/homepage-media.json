@@ -1,0 +1,54 @@
+{
+  "hero": [
+    {
+      "id": "hero-1",
+      "src": "/media/preview/hero-1.svg",
+      "alt": "Illustrative placeholder for hospital exterior, not an actual Matrika photograph",
+      "caption": "Hospital exterior · Preview placeholder",
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "id": "hero-2",
+      "src": "/media/preview/hero-2.svg",
+      "alt": "Illustrative placeholder for hospital facilities, not an actual Matrika photograph",
+      "caption": "Hospital facilities · Preview placeholder",
+      "width": 1440,
+      "height": 600
+    },
+    {
+      "id": "hero-3",
+      "src": "/media/preview/hero-3.svg",
+      "alt": "Illustrative placeholder for patient care, not an actual Matrika photograph",
+      "caption": "Patient care · Preview placeholder",
+      "width": 1440,
+      "height": 600
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "review-1",
+      "src": "/media/preview/review-1.svg",
+      "alt": "Placeholder for an approved Google review screenshot; no review content",
+      "caption": "Review screenshot 1 · Awaiting approved asset",
+      "width": 720,
+      "height": 450
+    },
+    {
+      "id": "review-2",
+      "src": "/media/preview/review-2.svg",
+      "alt": "Placeholder for an approved Google review screenshot; no review content",
+      "caption": "Review screenshot 2 · Awaiting approved asset",
+      "width": 720,
+      "height": 450
+    },
+    {
+      "id": "review-3",
+      "src": "/media/preview/review-3.svg",
+      "alt": "Placeholder for an approved Google review screenshot; no review content",
+      "caption": "Review screenshot 3 · Awaiting approved asset",
+      "width": 720,
+      "height": 450
+    }
+  ]
+}

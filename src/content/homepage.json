@@ -1,0 +1,26 @@
+{
+  "title": "Welcome to Matrika",
+  "description": "Matrika – Manjula Nursing Home, Samastipur, Bihar.",
+  "hero": {
+    "heading": "A glimpse of Matrika",
+    "intervalMs": 5000,
+    "empty": "Hospital photographs will appear here.",
+    "loading": "Loading photographs…"
+  },
+  "location": {
+    "heading": "Find Us",
+    "intro": "Visit Matrika – Manjula Nursing Home",
+    "directionsLabel": "Open Google Maps",
+    "embedTitle": "Hospital location on Google Maps",
+    "previewNote": "Map preview uses a name search; confirm the exact pin before publication."
+  },
+  "testimonials": {
+    "heading": "What Our Patients Say",
+    "intro": "Experiences shared by our patients and their families.",
+    "empty": "Approved Google review screenshots will appear here.",
+    "moreLabel": "View reviews on Google",
+    "loading": "Loading testimonials…"
+  },
+  "mediaError": "Media could not be refreshed. Please try again.",
+  "retryLabel": "Retry"
+}
