@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-14
 - Scope: Phase 1 Gallery navigation and image-viewing experience
-- Related: [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md)
+- Related: [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
 ## Context
 
@@ -15,7 +15,7 @@ Matrika's Gallery should organize photographs by event or album, using the same 
 - Selecting an event replaces only the main content area with that event's photographs and highlights the selected navigation item. Keep the sidebar and shared layout mounted during internal navigation, without a full document reload.
 - Use one reusable album presentation rather than a separate hand-maintained page implementation per event. Do not display all albums' photographs in a single long page.
 - Give each published album an independent, shareable route with appropriate pre-rendered content, metadata and crawlable links. Support direct URL entry, refresh and browser back/forward.
-- Reuse the common side-navigation layout and consistent responsive navigation, styling and transition behavior established for other sections.
+- Reuse the common side-navigation layout and consistent responsive navigation, styling and transition behavior established for other sections. On narrow screens, remove the desktop sidebar and place album links in the global primary navigation's nested menu, which closes automatically after selection, as required by ADR-010.
 - Generate the event navigation and album routes from approved Google Drive/Sheets CMS content. New albums should normally require adding approved content and rebuilding, not writing a new page component or manually modifying the sidebar.
 
 ## Mandatory image-viewing experience
