@@ -4,7 +4,7 @@
 - Date: 2026-12-14
 - Last revised: 2026-12-14
 - Scope: Phase 1 About Us navigation, including Careers
-- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md)
+- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
 ## Context
 
@@ -40,7 +40,7 @@ Careers must appear in the About Us sidebar as the sixth section and use the sam
 - Support direct URL entry, refresh, browser back/forward and sharing.
 - Keep the shared sidebar mounted during client-side navigation among About Us routes; update only the active navigation state and selected content area.
 - Use restrained, smooth content transitions; respect reduced-motion preferences and avoid introducing layout shifts.
-- On narrow screens, adapt the sidebar into an accessible responsive section navigation control. Exact mobile presentation, animation timing and visual styling remain to be finalized.
+- On narrow screens, remove the desktop sidebar and place the About Us links (including Careers) inside the global primary navigation's nested menu, which closes automatically after selection, as required by ADR-010. Exact breakpoints, animation timing and visual styling remain to be finalized.
 - Use approved content from the Google Drive/Sheets CMS under ADR-003. Prefer build-time rendering for stable institutional content.
 - Reuse common presentation components, while allowing section-specific content layouts where necessary.
 
@@ -57,6 +57,6 @@ The approach preserves the experience of independently navigable pages, supports
 
 ## Deferred
 
-Overall sitemap, detailed page content, visual layouts, exact mobile navigation control, approved Careers email address and CTA copy, future recruitment functionality, and frontend framework selection remain open.
+Overall sitemap, detailed page content, visual layouts, exact mobile menu styling and breakpoints, approved Careers email address and CTA copy, future recruitment functionality, and frontend framework selection remain open.
 
 Documentation only; no application code or deployment changes.
