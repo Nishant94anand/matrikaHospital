@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-14
 - Scope: Phase 1 global website shell, navigation and institutional branding
-- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-006](ADR-006-gallery-page-architecture.md), [ADR-007](ADR-007-contact-us-and-enquiry-architecture.md), [Color palette](../../design/COLOR_PALETTE.md)
+- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-006](ADR-006-gallery-page-architecture.md), [ADR-007](ADR-007-contact-us-and-enquiry-architecture.md), [Color palette](../../design/COLOR_PALETTE.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
 ## Context
 
@@ -48,13 +48,13 @@ Directly beneath the branding row, provide a shared dark-teal primary navigation
 | GALLERY | /gallery |
 | CONTACT US | /contact |
 
-The five named primary sections are required. The Home icon is a design recommendation; the logo must always provide a home link. Use simple top-level navigation rather than duplicating section-level side navigation in complex dropdowns. Highlight the appropriate top-level section when any of its nested routes is active.
+The five named primary sections are required. The Home icon is a design recommendation; the logo must always provide a home link. On wide screens, use simple top-level navigation rather than duplicating section-level side navigation in complex dropdowns. On narrow screens, integrate the section links into the global nested menu as required by ADR-010. Highlight the appropriate top-level section when any of its nested routes is active.
 
-Keep the global navigation accessible on every page. Recommended behavior is to make only the navigation ribbon sticky during scrolling, allowing the branding row to scroll away; exact sticky behavior and mobile treatment are to be confirmed during detailed design and testing.
+Keep the global navigation accessible on every page. Recommended behavior is to make only the navigation ribbon sticky during scrolling, allowing the branding row to scroll away; exact sticky behavior is to be confirmed during detailed design and testing. Narrow-screen nested navigation behavior is finalized by ADR-010.
 
 ### Mobile behavior
 
-Adapt the three-part branding header to narrower screens rather than shrinking the desktop design. Use a compact logo/identity arrangement and an accessible responsive primary menu, preserving access to essential contact actions. Exact tagline placement, breakpoints, menu presentation and dimensions remain open. Ensure keyboard access, visible focus, adequate touch targets and accessible labels, including for icon-only links.
+Adapt the three-part branding header to narrower screens rather than shrinking the desktop design. Use a compact logo/identity arrangement and an accessible responsive primary menu, preserving access to essential contact actions. On narrow screens, the primary ribbon contains expandable nested section groups for About Us, Doctors, Services and Gallery; selecting a destination closes the menu, and no separate sidebar remains visible. Follow ADR-010. Exact tagline placement, breakpoints, visual menu styling and dimensions remain open. Ensure keyboard access, visible focus, adequate touch targets and accessible labels, including for icon-only links.
 
 ## Accepted footer direction
 
@@ -79,7 +79,7 @@ The global layout is distinct from the section-specific persistent side-navigati
 - About Us (including Careers), Doctors, Services and Gallery reuse a common side-navigation layout within the main content area.
 - Homepage and Contact Us are standalone layouts without a section side pane.
 - Selecting an internal section item updates only the appropriate route content and active selection without a full document reload. Global header/footer and the relevant section layout remain shared.
-- Keep desktop side-navigation styling, active-state behavior and mobile adaptation consistent. Exact sticky positioning during scrolling is deferred.
+- Keep desktop side-navigation styling, active-state behavior and mobile adaptation consistent with ADR-010. Exact sticky positioning during scrolling is deferred.
 
 ## CMS and maintainability
 
