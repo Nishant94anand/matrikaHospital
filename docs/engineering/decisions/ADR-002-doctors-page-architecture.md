@@ -2,12 +2,13 @@
 
 - Status: Accepted
 - Date: 2026-12-14
-- Scope: Phase 1 Doctors section
-- Related: [ADR-001](ADR-001-testing-infrastructure.md), [Technology stack](../TECH_STACK.md)
+- Last revised: 2026-12-14
+- Scope: Phase 1 Doctors section, including persistent side navigation
+- Related: [ADR-001](ADR-001-testing-infrastructure.md), [Technology stack](../TECH_STACK.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-006](ADR-006-gallery-page-architecture.md)
 
 ## Context
 
-The Doctors section must provide a consistent professional experience, support discoverability of individual doctors in search engines, load efficiently on static hosting, and scale as additional doctors join the institution. Avoid maintaining separate page implementations for each doctor. Google Drive is intended to serve as a CMS-like content source; its exact integration and mixed fetching strategy will be discussed separately.
+The Doctors section must provide a consistent professional experience, support discoverability of individual doctors in search engines, load efficiently on static hosting, and scale as additional doctors join the institution. Avoid maintaining separate page implementations for each doctor. Google Drive and Sheets are the accepted CMS under ADR-003. The Doctors section now also follows the shared persistent side-navigation experience agreed for About Us, Services and Gallery.
 
 ## Options considered
 
@@ -16,15 +17,20 @@ The Doctors section must provide a consistent professional experience, support d
 
 ## Accepted decision
 
-Choose Option B.
+Choose Option B with a shared Doctors layout and persistent left-side navigation.
 
-- Provide a doctors listing at /doctors.
+- Provide a doctors listing at /doctors, within the shared Doctors layout. The listing remains the overview; its exact card design and default selection are deferred.
+- On desktop, display all published doctors' names in the left navigation pane, generated from the same approved CMS dataset as the profile routes. Do not hardcode individual names into navigation components.
+- Selecting a doctor updates the URL and active navigation item and replaces only the main content area with that doctor's profile (approved details, photographs and other profile content). Keep the sidebar and shared layout mounted during internal navigation, without a full document reload. Use smooth, restrained transitions.
+- Only the selected doctor's detailed profile is displayed; do not render all profiles as one long page. The overview may show summary cards linking to each profile.
+- Reuse the common side-navigation layout component with About Us, Services and Gallery. Keep interaction, active selection, styling and responsive behavior consistent. On narrow screens, provide an accessible responsive section selector. Exact visual presentation and sticky positioning during scrolling remain open; persistence during internal navigation is mandatory.
+- Support direct profile links, refresh, browser back/forward and keyboard navigation.
 - Use a single reusable profile template for all doctors, with a consistent layout and styling.
 - Generate individual static profile routes from approved doctor records. Suggested route pattern: /doctors/[doctorId], with a stable, readable identifier.
 - Render SEO-critical profile content in the generated HTML, rather than requiring a click or runtime fetch to discover it.
 - Generate doctor-specific titles, descriptions and canonical URLs. Link to each profile from the listing with crawlable hyperlinks and include published profile routes in the production sitemap.
-- Use one shared structured doctor dataset (e.g., doctors.json), sourced from the intended Google Drive CMS-like workflow. Separate content from presentation.
-- Adding a doctor should normally require adding an approved data record and associated assets, then rebuilding/redeploying, not creating another page implementation.
+- Use one shared structured doctor dataset (e.g., doctors.json), sourced from Google Drive/Sheets under ADR-003. Separate content from presentation.
+- Adding a doctor should normally require adding an approved data record and associated assets, then rebuilding/redeploying, not creating another page implementation or manually editing the sidebar.
 - Keep the static output portable across compatible hosting providers and avoid a dedicated runtime backend for this initial profile functionality.
 
 ## Initial route inventory
@@ -39,7 +45,7 @@ Illustrative slugs for the four doctors identified in the requirement discussion
 | /doctors/dr-minal | Dr. Minal |
 | /doctors/dr-rahul-kashyap | Dr. Rahul Kashyap |
 
-Five public routes, two page implementations (listing and shared profile template). This does not mean five independently maintained page components.
+Five public routes, one shared Doctors layout and two page implementations (listing and shared profile template). This does not mean five independently maintained page components.
 
 ## Rationale and consequences
 
@@ -51,15 +57,27 @@ Five public routes, two page implementations (listing and shared profile templat
 
 ## Implementation direction (not a separate technology approval)
 
-If Next.js App Router and static export are selected, use app/doctors/page.tsx and app/doctors/[doctorId]/page.tsx, with generateStaticParams() and per-profile metadata. Share DoctorCard and DoctorProfile components as appropriate. This is an illustrative mapping, not a commitment to the still-proposed frontend framework.
+If Next.js App Router and static export are selected, use app/doctors/layout.tsx for persistent shared navigation, app/doctors/page.tsx for the overview and app/doctors/[doctorId]/page.tsx for the profile, with generateStaticParams() and per-profile metadata. Share DoctorCard and DoctorProfile components as appropriate. This is an illustrative mapping, not a commitment to the still-proposed frontend framework.
 
-The expected mixed data strategy is build-time rendering for SEO-critical content (name, qualifications, biography, specialties, photo and metadata) and runtime fetching for frequently changing information if needed (e.g., OPD timings or availability). Exact data schema, Drive access, caching, update/rebuild triggers, fallback behavior, runtime endpoints and credential management remain undecided. Never expose private Drive credentials in browser code or publish unapproved records.
+The expected mixed data strategy is build-time rendering for SEO-critical content (name, qualifications, biography, specialties, photo and metadata) and runtime fetching for frequently changing information if needed (e.g., OPD timings or availability). Follow the accepted CMS integration and server-side credential rules in ADR-003. Exact data schema, cache TTLs, update/rebuild triggers, fallback behavior and runtime endpoints remain undecided. Never expose private Drive credentials in browser code or publish unapproved records.
+
+## Acceptance criteria
+
+- Selecting a doctor replaces the overview or previous profile with the selected profile, updates the URL and active navigation, and keeps the shared sidebar mounted without a full document reload.
+- Direct profile URLs render the correct doctor-specific HTML and metadata; back/forward navigation restores the corresponding selection and content.
+- Adding a published doctor record and rebuilding generates the profile route and sidebar entry without creating another page component.
+- Navigation is accessible on desktop and mobile and follows the common side-navigation design pattern.
+
+## Decision history
+
+- 2026-12-14: Accepted listing, reusable profile template and individual static URLs.
+- 2026-12-14: Revised with explicit user approval to add persistent left-side navigation and selected-doctor-only content rendering, consistent with ADR-004, ADR-005 and ADR-006. Existing route inventory and SEO decisions are retained.
 
 ## Deferred
 
 - Overall website sitemap and other page architectures.
-- Doctors page visual layout, navigation interaction and detailed content requirements.
-- Exact Google Drive CMS integration, fetching policy and data contract.
+- Doctors page detailed visual layout, exact mobile navigation presentation, overview/default selection and detailed content requirements.
+- Exact doctor CMS data contract and per-field fetching policy.
 - Live scheduling, appointment booking and payments.
 - Frontend stack approval.
 
