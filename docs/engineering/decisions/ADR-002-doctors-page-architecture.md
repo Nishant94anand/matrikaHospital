@@ -4,7 +4,7 @@
 - Date: 2026-12-14
 - Last revised: 2026-12-14
 - Scope: Phase 1 Doctors section, including persistent side navigation
-- Related: [ADR-001](ADR-001-testing-infrastructure.md), [Technology stack](../TECH_STACK.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-006](ADR-006-gallery-page-architecture.md)
+- Related: [ADR-001](ADR-001-testing-infrastructure.md), [Technology stack](../TECH_STACK.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-005](ADR-005-services-page-architecture.md), [ADR-006](ADR-006-gallery-page-architecture.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
 ## Context
 
@@ -23,7 +23,7 @@ Choose Option B with a shared Doctors layout and persistent left-side navigation
 - On desktop, display all published doctors' names in the left navigation pane, generated from the same approved CMS dataset as the profile routes. Do not hardcode individual names into navigation components.
 - Selecting a doctor updates the URL and active navigation item and replaces only the main content area with that doctor's profile (approved details, photographs and other profile content). Keep the sidebar and shared layout mounted during internal navigation, without a full document reload. Use smooth, restrained transitions.
 - Only the selected doctor's detailed profile is displayed; do not render all profiles as one long page. The overview may show summary cards linking to each profile.
-- Reuse the common side-navigation layout component with About Us, Services and Gallery. Keep interaction, active selection, styling and responsive behavior consistent. On narrow screens, provide an accessible responsive section selector. Exact visual presentation and sticky positioning during scrolling remain open; persistence during internal navigation is mandatory.
+- Reuse the common side-navigation layout component with About Us, Services and Gallery. Keep interaction, active selection, styling and responsive behavior consistent. On narrow screens, remove the desktop sidebar and place the doctor links inside the global primary navigation's nested menu, which closes automatically after selection, as required by ADR-010. Exact visual dimensions and sticky positioning during scrolling remain open; persistence during internal navigation on wide screens is mandatory.
 - Support direct profile links, refresh, browser back/forward and keyboard navigation.
 - Use a single reusable profile template for all doctors, with a consistent layout and styling.
 - Generate individual static profile routes from approved doctor records. Suggested route pattern: /doctors/[doctorId], with a stable, readable identifier.
@@ -76,7 +76,7 @@ The expected mixed data strategy is build-time rendering for SEO-critical conten
 ## Deferred
 
 - Overall website sitemap and other page architectures.
-- Doctors page detailed visual layout, exact mobile navigation presentation, overview/default selection and detailed content requirements.
+- Doctors page detailed visual layout, exact mobile menu styling and breakpoints, overview/default selection and detailed content requirements.
 - Exact doctor CMS data contract and per-field fetching policy.
 - Live scheduling, appointment booking and payments.
 - Frontend stack approval.
