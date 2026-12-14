@@ -16,10 +16,15 @@ A predominantly static, professional hospital website. Requirements are being fi
 | Testing hosting | Cloudflare Pages free tier |
 | Testing URL | Provider-assigned URL |
 | Deployment approach | GitHub-integrated automatic deployment |
-| Backend / database | Not required for initial static scope |
+| CMS | Google Drive + Google Sheets (public read, authorized Google account editors) |
+| CMS integration | Google Drive v3 / Sheets v4 REST APIs, server-side API keys |
+| Runtime backend | Lightweight cached read-only Cloudflare Pages Functions proxy |
+| Content fetching | Mixed build-time static generation + selective runtime fetching |
+| Dedicated backend / database | Deferred to Phase 2 |
+| Admin portal | Phase 2 |
 | Production hosting | Deferred |
 
-See [ADR-001](decisions/ADR-001-testing-infrastructure.md) for rationale and consequences.
+See [ADR-001](decisions/ADR-001-testing-infrastructure.md) for testing infrastructure, [ADR-002](decisions/ADR-002-doctors-page-architecture.md) for doctor profile architecture and [ADR-003](decisions/ADR-003-cms-and-backend-strategy.md) for the accepted CMS and phased backend strategy.
 
 ## Proposed frontend stack — not yet approved
 
@@ -46,6 +51,6 @@ A main/develop branch strategy with preview deployments was suggested but is not
 
 - Production hosting: evaluate Cloudflare Pages versus traditional Firebase Hosting before launch; Firebase App Hosting is not required for the static phase.
 - Custom domain: institution-owned; configure DNS and HTTPS at launch.
-- Possible future features: appointment booking, doctor scheduling, payments and administration.
-- Backend, database, authentication, APIs and payment provider are undecided.
+- Phase 2 direction: proper application backend and authenticated admin portal; plan database for transactional workflows. Possible features: appointment booking, doctor scheduling and payments; detailed scope remains open.
+- Phase 2 backend framework, database engine, authentication provider, transactional API design and payment provider are undecided.
 - Preserve hosting portability; assess privacy, security, backups, reliability and costs before handling patient information or payments.
