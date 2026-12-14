@@ -2,12 +2,13 @@
 
 - Status: Accepted
 - Date: 2026-12-14
-- Scope: Phase 1 About Us navigation and Careers page boundary
+- Last revised: 2026-12-14
+- Scope: Phase 1 About Us navigation, including Careers
 - Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md)
 
 ## Context
 
-The institution's initial website requirements group Our Journey, Director's Message, Vision & Mission, Awards, Nursing & Staff and Careers under institutional information. The agreed user experience should feel like separate pages while retaining a consistent side-navigation layout. Careers is explicitly excluded from that shared navigation and will be a standalone page.
+The institution's initial website requirements group Our Journey, Director's Message, Vision & Mission, Awards, Nursing & Staff and Careers under institutional information. The agreed user experience should feel like separate pages while retaining a consistent side-navigation layout. Careers is included in the shared navigation because its Phase 1 functionality is limited to initiating an email enquiry.
 
 ## Decision
 
@@ -20,11 +21,18 @@ Use a shared About Us layout with independent nested routes and a persistent sid
 | Vision & Mission | /about/vision-mission |
 | Awards & Achievements | /about/awards |
 | Nursing & Staff | /about/nursing-staff |
-| Careers (standalone) | /careers |
+| Careers | /about/careers |
 
 Use /about as the default entry to Our Journey; avoid duplicate indexable content by using an appropriate canonical or redirect strategy. Exact URL spellings above are the agreed implementation baseline.
 
-Careers must not appear in the About Us sidebar and must not be implemented as an About Us nested route. Its standalone page may reuse global website components. Its detailed content, placement in the main navigation and features will be discussed separately.
+Careers must appear in the About Us sidebar as the sixth section and use the same shared layout, persistent navigation and independent route as the other five sections. Do not create a separate /careers page for Phase 1.
+
+### Careers — Phase 1 scope
+
+- Provide a simple email contact action for career enquiries, using a mailto link that opens the visitor's configured email client with the institution-approved recipient. The visitor reviews and sends the email themselves; no automatic email sending is required.
+- The recipient address, optional subject/body and CTA wording must be approved before implementation. Do not invent or hardcode an unverified address.
+- No job application form, recruitment database, CV upload workflow, applicant tracking system or dedicated email-sending backend is required in Phase 1.
+- A standalone Careers page may be reconsidered in a later phase if recruitment requirements expand. This is not part of the current implementation.
 
 ## Implementation principles
 
@@ -40,10 +48,15 @@ If Next.js App Router is selected, a shared about/layout and nested section rout
 
 ## Rationale
 
-The approach preserves the experience of independently navigable pages, supports SEO and shareable URLs, and avoids duplicated layouts or forcing visitors to scroll through unrelated content. Careers is a distinct functional area with potential future employment workflows.
+The approach preserves the experience of independently navigable pages, supports SEO and shareable URLs, and avoids duplicated layouts or forcing visitors to scroll through unrelated content. Including the lightweight Careers section in this shared layout avoids unnecessary standalone page architecture while retaining its own shareable URL. More extensive employment workflows may justify a separate page in the future.
+
+## Decision history
+
+- 2026-12-14: Initial decision used a standalone Careers page.
+- 2026-12-14: Revised with explicit user approval to include Careers in the About Us shared sidebar at /about/careers, with email-only functionality for Phase 1. This supersedes the previous standalone Careers decision; all other About Us architectural requirements remain unchanged.
 
 ## Deferred
 
-Overall sitemap, detailed page content, visual layouts, exact mobile navigation control, Careers functionality, and frontend framework selection remain open.
+Overall sitemap, detailed page content, visual layouts, exact mobile navigation control, approved Careers email address and CTA copy, future recruitment functionality, and frontend framework selection remain open.
 
 Documentation only; no application code or deployment changes.
