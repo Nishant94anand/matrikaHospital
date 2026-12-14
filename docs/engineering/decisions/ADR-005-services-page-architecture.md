@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-14
 - Scope: Phase 1 Services section
-- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md)
+- Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
 ## Context
 
@@ -16,9 +16,9 @@ The Services section should use the same navigation experience as About Us: a pe
 - Clicking a service updates the active navigation item and replaces the main content area with that service's details, photographs and other approved content. Do not display all services' detailed content on one long page.
 - Keep the sidebar and shared layout mounted during internal route changes. Do not perform a full browser reload; use smooth, restrained client-side transitions.
 - Use a single reusable, data-driven service detail template for the individual service routes. Allow section-specific content components where justified; do not duplicate entire page implementations for each service.
-- Reuse a common side-navigation layout component with About Us (ADR-004) and other appropriate sections. Keep visual styling, active selection, interaction, accessibility, transitions and responsive behavior consistent. The proposed Doctors sidebar revision remains a separate ADR-002 decision.
+- Reuse a common side-navigation layout component with About Us (ADR-004) and other appropriate sections. Keep visual styling, active selection, interaction, accessibility, transitions and responsive behavior consistent. The Doctors sidebar revision is accepted in ADR-002.
 - Provide an independent, readable URL, pre-rendered HTML, page-specific metadata and crawlable links for each published service. Support direct URL entry, refresh, sharing, browser back/forward and inclusion in the production sitemap.
-- On narrow screens, adapt the sidebar to an accessible responsive section navigation control. Keep the active service visible and respect reduced-motion preferences. Exact visual styling, fixed/sticky positioning during scrolling and mobile presentation remain open; persistence during navigation is mandatory.
+- On narrow screens, remove the desktop sidebar and place service links inside the global primary navigation's nested menu, which closes automatically after selection, as required by ADR-010. Indicate the active service and respect reduced-motion preferences. Exact visual styling, breakpoints and fixed/sticky positioning during scrolling remain open; persistence during navigation on wide screens is mandatory.
 
 ## Initial route inventory
 
