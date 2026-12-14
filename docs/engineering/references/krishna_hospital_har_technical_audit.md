@@ -1,3 +1,131 @@
+# Krishna Hospital — Reference Website and Technical Audit
+
+**Updated:** 2026-12-14  
+**Purpose:** Internal reference for Matrika requirements and engineering discussions; not a Matrika PRD or an accepted technology decision.
+
+## 1. Evidence and scope
+
+- Primary evidence: project-supplied `KrishnaHospitalHAR.har` (14 December 2026, 12:01–12:32 UTC). Parsed HAR requests, response headers, captured HTML, CSS and JavaScript, including base64-encoded response bodies.
+- Historical evidence: 30 October 2026 HAR audit, retained verbatim in the historical appendix below. Do not use its counts, PHP version or appointment behavior as current facts.
+- Public web cross-check: [home](https://krishna-hospital.com/), [about](https://krishna-hospital.com/best-hospital-samastipur-bihar.html) and [appointment](https://krishna-hospital.com/appointment.html). The web text retrieval returned older cached/crawled content (reported as four months old); the December HAR takes precedence for changes. It does not constitute current visual verification.
+- Stakeholder observation: desktop presentation feels unpolished; mobile layout reportedly breaks. This is qualitative feedback, not an independently reproduced defect. Attempted offline Chromium replay of captured responses at desktop/mobile sizes was blocked by browser environment policy before rendering. No screenshots, viewport measurements or live-device tests were obtained.
+- No new form submission, authenticated access, active scanning, load test or server-side inspection was performed. Only existing recorded submission metadata was examined. No submitted personal values, cookies, tracking identifiers or payloads are reproduced here.
+
+## 2. Executive summary and changes since October
+
+| Metric / capability | October historical capture | December capture |
+| --- | --- | --- |
+| Network entries | 382 | 1,545 |
+| Recorded page navigations | 7 | 25 |
+| First-party / third-party entries | 262 / 120 | 1,095 / 450 |
+| Distinct first-party URL paths (query removed) | 82 | 139 |
+| Server header | LiteSpeed | hcdn on sampled home and PHP responses |
+| Hosting fingerprints | Hostinger / hPanel | Hostinger / hPanel |
+| PHP handler version | 8.2.35 | 8.3.37 |
+| Appointment date field | Unnamed, not submitted | Named `appointment_date`, required and included in captured POST |
+| Appointment POST result | HTTP 200 HTML + JS alert/redirect | HTTP 302 to `/appointment.html` |
+| Visual implementation | Legacy template | Legacy template plus `modern-ui.css` skin |
+| Image delivery | Earlier manifest includes JPEG/PNG | 400 first-party WebP entries across 81 distinct paths |
+
+The two traces cover different browsing journeys and cache states. More requests or paths do not by themselves establish a regression. The site remains a traditional multipage HTML/CSS/JS implementation with a PHP form handler, not a demonstrated real-time appointment scheduling system.
+
+## 3. Information architecture and user journeys
+
+The new HAR contains 25 navigations including repeated visits, 18 distinct HTML paths with captured bodies (root and index are equivalent homepage content), and a PHP redirect. It is not an exhaustive crawl.
+
+| Area | Captured paths |
+| --- | --- |
+| Home | `/`, `/index.html` |
+| Institution and credibility | `/best-hospital-samastipur-bihar.html`, `/award-news.html` |
+| Doctors | `/best-laparoscopic-surgeon-samastipur-dr-mahesh-kumar-thakur.html`, `/best-gynaecologist-samastipur-dr-shraddha-thakur.html` |
+| Surgery | `/laparoscopic-surgery.html`, `/urological-surgery.html`, `/VVF-ureteric-prostatic.html`, `/general-surgery.html` |
+| Women's health | `/delivery.html`, `/obstetrics.html`, `/infertility.html`, `/high-risk-pregnancy.html`, `/pregnancy.html`, `/female-care-section.html` |
+| Patient resources | `/patient-area.html` |
+| Contact and conversion | `/contact-best-hospital-samastipur-bihar.html`, `/appointment.html`, POST `/appointment.php` |
+
+Global navigation groups About (journey, facilities, careers, awards, team and academics), Doctors, general/laparoscopic surgery, gynaecology, Patients Area, Contact and appointment. Many submenu items address specific procedures; some link to content sections within broader pages. The captured homepage includes a three-topic slider, two doctor introductions, specialty cards, team section, contact/map and enquiry form, patient testimonials and shared footer. Inner pages use specialty-specific content, shared navigation and footer. This provides several entry paths: hospital discovery, doctor discovery, procedure search, credibility verification and contact/appointment enquiry. Not all menu destinations were visited.
+
+The useful benchmark is breadth of patient-facing information and clear doctor/service pathways, rather than copying the competitor's clinical claims, content, imagery or design.
+
+## 4. Frontend implementation and responsive risks
+
+### Direct observations
+
+- Server-delivered HTML documents with repeated shared markup and traditional full-page navigation. No React/Next.js evidence in captured pages.
+- Captured library banners still show jQuery 1.12.5-pre, Bootstrap CSS 4.0.0-alpha.6 and Bootstrap JS 3.3.7. The inconsistent Bootstrap generations remain a compatibility/maintenance concern, not proof of a particular defect.
+- Revolution Slider, Owl Carousel, WOW.js, local icon fonts and jQuery-based custom scripts remain in use or loaded. Homepage has 26 script tags and 30 image elements; typical captured inner pages have 15 script tags and approximately 11–21 images.
+- `assets/css/modern-ui.css` is a cosmetic layer using Poppins, rounded elements, altered colors and header treatments. It contains many important overrides and its own 991px/640px media queries. It is loaded before legacy style/responsive files on the homepage, so cascade and specificity need careful coordination.
+- `responsive.css` contains numerous desktop-to-mobile overrides (including 1366, 1199, 1024, 992, 768, 767, 480 and 414px). It uses absolute positioning, fixed heights, hard-coded padding and negative margins in several template components.
+- `main.js` changes the navigation DOM on load/resize at 1024px, renames and moves the desktop menu, inserts clickable submenu spans and uses sliding animations. The homepage nav contains 130 anchor elements including duplicate desktop/mobile surgery and gynaecology groups. Menu visibility also depends on Bootstrap responsive utility classes. The mobile menu gets a fixed 325px height with vertical scrolling at 767px and below.
+- The captured hamburger is a div without role, accessible name or tabindex; inserted submenu spans are click-driven. This is a concrete keyboard/semantics concern based on source inspection, not an exhaustive accessibility test.
+- Homepage has a viewport meta tag but no H1. The map iframe declares lazy loading and a title; 30 homepage image elements have no explicit loading=lazy attribute and one lacks alt. Slider/runtime behavior may still affect actual loading.
+
+### Interpretation and open verification
+
+The visual refresh is layered onto a legacy layout rather than a full component-level rebuild. Multiple breakpoint systems, duplicate menus, DOM relocation, fixed dimensions and override-heavy CSS create plausible risks of clipping, overlap, hidden navigation and inconsistent tablet/mobile behavior. They are possible contributors to the stakeholder-reported issue; the exact cause and affected viewports remain unverified. Do not state that horizontal overflow, specific clipping or broken tap interactions were measured.
+
+For Matrika, consider a single responsive navigation model, natural document flow, mobile-first layout, restrained animation, coherent typography/spacing, accessible menu buttons and a deliberately small set of layout breakpoints. Validate actual rendering and keyboard/touch flows at 320, 360, 390, 414, 768, 1024 and desktop widths, plus real Android/iOS devices, before launch. These are discussion proposals, not accepted requirements.
+
+## 5. Network and performance
+
+December first-party response statuses: 1,093 HTTP 200, one 302, one 304. These are recorded statuses, not an uptime guarantee. First-party entries include 400 WebP images, 350 CSS responses, 274 JavaScript responses (application/x-javascript), 26 HTML responses and 45 local font responses. Repeated requests and cached responses are included; these are not unique downloads.
+
+| Navigation | Entries | First party | Recorded browser onLoad |
+| --- | ---: | ---: | ---: |
+| Initial homepage | 83 | 67 | 1.81 s |
+| About | 58 | 44 | 0.69 s |
+| Obstetrics | 57 | 43 | 4.13 s |
+| Infertility | 57 | 43 | 4.72 s |
+| Patient area | 58 | 42 | 2.15 s |
+| Appointment page | 55 | 38 | 2.71 s |
+| Appointment redirect navigation | 54 | 39 | 5.53 s |
+| Later index visit | 82 | 67 | 0.77 s |
+
+Initial home sum of HAR response _transferSize values (negative/unknown treated as zero): 1,151,780 bytes, approximately 1.15 MB. Later index visit has approximately 10.9 KB recorded transfer, demonstrating the effect of this session's caching/measurement state. Recorded onLoad across all 25 navigations spans approximately 0.23–5.53 seconds. These are individual browser navigation observations, not cold-load benchmarks, Lighthouse scores, user-perceived loading times, LCP, INP, CLS, production traffic capacity or performance comparisons against Matrika.
+
+Third-party activity: fonts.gstatic.com 155; fonts.googleapis.com 81; connect.facebook.net 50; maps.googleapis.com 49; analytics.google.com 30; www.facebook.com 30; www.googletagmanager.com 25; www.google.com 22; remaining domains 8. Google Fonts, Google Maps, GA4 and Meta Pixel are observed. External font and tracking calls add dependencies; actual impact requires measurement. Consider optimized responsive images, intentional font loading, lazy loading below the fold, lightweight map integration and minimal scripts for Matrika.
+
+## 6. Updated appointment flow
+
+December evidence supersedes the October missing-date and JavaScript-alert observations:
+
+1. Appointment page renders HTML form posting multipart data to `appointment.php`.
+2. Field names: name, email, subject, phone, appointment_date, doctor and message. Name, email, phone, appointment date and doctor are marked required; email is type=email, phone type=text without an observed pattern, date type=date without observed min.
+3. Captured POST includes the named appointment date and receives HTTP 302 with Location `/appointment.html`. The subsequent GET was HTTP 304; no new success response body was captured.
+4. Homepage has a shorter form posting to the same handler (name, phone, email, subject, message); no date or doctor field in that form.
+
+The result establishes a browser-to-PHP enquiry workflow with redirect. It does not establish successful storage, email delivery, validation, confirmed appointment, real-time available slots, payment, staff dashboard or rescheduling. Whether user-visible success/error feedback exists after the redirect is unverified. No data values or new requests are needed for this analysis.
+
+For Matrika Phase 1, do not infer that a booking backend is necessary. If enquiry/scheduling is later approved, distinguish a callback request from a confirmed booking, design accessible validation and clear feedback, minimize patient information, and separately address server-side validation, spam controls, privacy, retention and staff workflows. Real scheduling/payment requires additional architecture.
+
+## 7. Hosting, SEO and privacy
+
+- Sampled December home and PHP responses show Hostinger/hPanel and hcdn; PHP response shows 8.3.37. These are response fingerprints, not proof of origin infrastructure, hosting plan, database or mail service.
+- Sampled responses show CSP upgrade-insecure-requests. The sampled home/PHP responses do not show HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy or Permissions-Policy. This is a limited header inventory, not a security assessment.
+- Of 18 captured HTML paths, 17 have canonical links, descriptions and JSON-LD; award/news is the exception. Home/root and index share content and lack H1, as does award/news. Remaining 15 paths have one H1 each. Viewport metadata exists on all 18. Descriptive doctor/specialty slugs remain a useful local-discovery pattern. Claims about rankings are unsupported.
+- GA4 and Meta Pixel are visible in traffic on a healthcare site. This merits a privacy review; it does not prove patient information was transmitted to trackers.
+- The raw HAR is already present in the GitHub reference folder. Because HAR files can include submitted data, cookies and identifiers, review the repository's visibility and sanitize the trace before any further distribution. This update does not modify or remove that file, and does not expose raw values. If secrets are discovered, rotate them and address Git history separately.
+
+## 8. Matrika benchmark takeaways (not approved PRD items)
+
+| Learn from Krishna | Improve or verify for Matrika |
+| --- | --- |
+| Institution history, doctors, service pages, patient resources | Curate content around actual Matrika services and approved copy |
+| Specialty-level discovery and local search pages | Simple navigation, semantic headings, accurate metadata and structured data |
+| Prominent appointment and contact paths | Mobile-first access to call/directions and truthful enquiry/booking distinction |
+| Image-based trust and facility information | Approved original photos, consistent visual hierarchy and responsive optimization |
+| Traditional lightweight hosting model | Portable static build, few dependencies, no backend until justified |
+| Cosmetic refresh and complex legacy menus | Cohesive design system, responsive component tests, accessibility and reduced-motion support |
+| Analytics and map integrations | Purpose-limited integrations and privacy-aware defaults |
+
+No Matrika requirements, sitemap, framework, backend or design decisions are finalized by this reference audit. Keep it as evidence for future discussions. Unverified items include actual mobile rendering, runtime menu behavior, real-device accessibility, current performance metrics, unvisited pages and internal server processing.
+
+---
+
+# Historical appendix — original October 2026 audit
+
+The following is the original audit, preserved for comparison; statements apply only to its earlier capture.
+
 # Krishna Hospital — Public Website HAR Technical Audit
 **Evidence:** User-supplied `/mnt/data/download.har`, captured **2026-10-30**. Public browser network trace only. No authenticated access, new requests, scanning or server-side source access was performed.
 
