@@ -40,8 +40,12 @@ Owner decision (2026-12-15): first-party enquiry form, dedicated SQL enquiry tab
 
 Do not convert the current Phase 1 static implementation or Google Drive/Sheets workflows merely because this Phase 2 decision is accepted. Preserve the public content contract and UI components. Evaluate and approve any migration of existing CMS content or private enquiry records separately; use a verified migration and rollback plan. Do not place patient information, credentials or private operational records in public JSON, public buckets or Git.
 
+## Accepted deployment sequence — 2026-12-15
+
+Use a Docker-based, portable Node.js application. Develop locally, deploy to Render for free-tier synthetic-data testing, then validate on a Hostinger VPS before promoting to a separately configured Hostinger production environment after client approval. Reuse the same application artifact and versioned migrations; keep secrets, OAuth clients and databases isolated. Start with a simple single-VPS production topology, subject to sizing, security, backup/recovery and operational acceptance. The existing Phase 1 deployment remains unchanged. See [Phase 2 testing and deployment guide](../PHASE_2_FREE_TESTING_GUIDE.md) for the full sequence and release gates.
+
 ## Deferred choices
 
-Exact backend framework (including whether Next.js Route Handlers suffice), relational database engine, schema, JSON storage implementation, hosting provider, object storage provider, admin feature scope, API contracts, authentication, deployment configuration, migration schedule and costs remain open. Cloudflare Workers/R2 and other hosting options discussed earlier are candidates, not approved selections. Evaluate runtime compatibility with Node.js requirements before choosing hosting.
+Exact backend framework (including whether Next.js Route Handlers suffice), relational database engine, schema, JSON storage implementation, exact hosting plans and region, object storage provider, admin feature scope, API contracts, authentication, deployment configuration, migration schedule and costs remain open. Cloudflare Workers/R2 and other hosting options discussed earlier remain alternatives or supporting-service candidates; Render testing and Hostinger VPS testing/production are the accepted deployment direction. Evaluate runtime compatibility with Node.js requirements before choosing hosting.
 
 Documentation only. No backend, SQL database, NoSQL engine, storage bucket or deployment is provisioned by this decision.

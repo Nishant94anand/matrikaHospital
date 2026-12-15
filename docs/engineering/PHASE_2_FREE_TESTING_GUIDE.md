@@ -1,7 +1,7 @@
 # Phase 2 — Free-tier learning and testing guide
 
 - Recorded: 2026-12-15
-- Status: Proposed learning environment; not a production hosting decision.
+- Status: Accepted deployment sequence (2026-12-15); individual free-tier services and production sizing remain subject to verification.
 - Related: [ADR-011 — Phase 2 backend and data architecture](decisions/ADR-011-phase-2-backend-and-data-architecture.md)
 
 ## Objective
@@ -13,7 +13,7 @@ Build and deploy a real Node.js backend, practice SQL and document-oriented pers
 | Component | Learning provider | Notes |
 | --- | --- | --- |
 | Public/admin frontend | [Cloudflare Pages](https://pages.cloudflare.com/) or serve a static admin build from Node.js | Free static hosting; dynamic Next.js runtime needs a compatible deployment target. |
-| Node.js backend | [Render](https://render.com/docs/free) | Free web service; native Node.js or Docker. |
+| Node.js backend | [Render](https://render.com/docs/free) | Free web service; use Docker for deployment portability. |
 | SQL | [Neon PostgreSQL](https://neon.com/pricing) | Free-plan allowances; durable relational data within limits. |
 | NoSQL | [MongoDB Atlas](https://www.mongodb.com/pricing) | Optional free cluster for explicit NoSQL practice, not an approved production dependency. |
 | Authentication | [Google Identity Services](https://developers.google.com/identity/gsi/web) | Personal Google accounts are sufficient for learning. |
@@ -48,8 +48,8 @@ Target recurring hosting cost: zero within eligible free quotas. This is a plann
 ### Render backend
 
 1. Create a separate learning service connected to the intended repository/branch (or an isolated practice repository). Never point the service at production credentials.
-2. Choose the free web service, Node.js runtime or Docker. Set the root directory to the backend location once chosen.
-3. Example native build command: `npm ci && npm run build`; start command: `npm start`. Adapt to actual scripts; Docker is an alternative. Bind the HTTP server to `0.0.0.0` and the provider's `PORT` environment variable.
+2. Choose the free web service and Docker runtime. Set the Dockerfile path and build context to the backend location once chosen.
+3. Use the version-controlled Dockerfile to build and start the service. Bind the HTTP server to `0.0.0.0` and the provider's `PORT` environment variable.
 4. Configure secrets: `DATABASE_URL`, optional `MONGODB_URI`, `GOOGLE_CLIENT_ID`, `SESSION_SECRET`, and an explicit allowed frontend origin if needed. Do not commit `.env` files. The Google client ID is public; any client secret must remain server-side.
 5. Configure a health check and deploy. Render supplies an HTTPS service URL such as `https://matrika-learning-api.onrender.com` (illustrative, not reserved).
 6. Free services may sleep after inactivity, cold-start on the next request, have ephemeral filesystems and usage limits. Do not rely on local filesystem persistence or continuous background processes. Check [Render free service limitations](https://render.com/docs/free).
@@ -60,7 +60,32 @@ Target recurring hosting cost: zero within eligible free quotas. This is a plann
 - Register the exact development and deployed HTTPS origins with Google Auth Platform. Use a separate test OAuth client, configure audience/test users as appropriate, and request only basic identity information. Gmail inbox permissions are unnecessary for login.
 - If the frontend and API are on different sites, explicitly design CORS, cookie scope, SameSite and CSRF protections; do not assume `credentials: include` alone solves third-party cookie blocking. Do not use wildcard credentialed CORS.
 
-## Stage 3 — Alternative infrastructure learning
+## Stage 3 — Hostinger VPS testing (accepted next step)
+
+After Render testing passes, and only after approval to incur VPS costs, provision an India-region Hostinger VPS in a client-owned account. KVM 2 (2 vCPU, 8 GB RAM) is a sizing candidate, not a purchased or final plan. Verify checkout, renewal rates, region and terms. Keep Phase 1 Cloudflare hosting unchanged.
+
+- Harden Ubuntu, configure restricted key-based SSH, firewall, OS updates and Docker Engine/Compose. Use Cloudflare Tunnel as a candidate for HTTPS ingress; do not publish database ports. Nginx is optional if routing requires it.
+- Deploy the same tested application image or build from the same Dockerfile and pinned release; configure provider-specific networking outside business logic.
+- Run PostgreSQL and the selected durable JSON/document store using isolated networks, persistent volumes and least-privilege credentials. MongoDB is optional, consistent with ADR-011. Use fresh synthetic data and version-controlled migrations instead of copying Render test data into production.
+- Use a separate test hostname (e.g. `test.<hospital-domain>`), OAuth client, session secret, database credentials and backup destination/prefix. Protect test endpoints from unauthorized access and indexing.
+- Verify container restarts, persistent storage, Google login, `SUPER_ADMIN` authorization, TLS, private DB networking, logs, health checks, resource consumption, deployment rollback and encrypted off-server backup restoration. Perform load testing before any real data or live workloads are present.
+
+## Stage 4 — Hostinger VPS production (only after acceptance)
+
+The initial target is a single inexpensive self-managed VPS for one hospital and four doctor-owners, not enterprise-scale infrastructure. Reuse the validated Hostinger setup. Production activation requires client approval, verified privacy/security and recovery requirements, and a defined maintenance owner.
+
+- Promote the validated immutable image digest (or reproduce the same pinned build) to a production Compose project; keep production credentials, OAuth client, networks and volumes separate. If using the same VPS, stop the test stack when unnecessary; enforce resource limits if retaining it, and never run aggressive tests against the shared live host. Same-host testing is not full fault isolation; prefer local/Render for routine tests after launch.
+- Initialize a clean production database with migrations; provision only approved owner accounts and the single `SUPER_ADMIN` privilege. Do not migrate synthetic test records. Any later real-data migration needs a separately approved export/restore and reconciliation plan.
+- Configure production HTTPS, admin/API hostname routing, secure cookies, least-privilege DB accounts, monitoring and audit logging. Retain the existing Workspace subscription and its email DNS records. No additional Workspace licenses assumed; actual Google accounts and OAuth audience to be verified.
+- Schedule encrypted off-server backups and test restoration; agree recovery objectives and downtime tolerance with client. Single VPS is a single point of failure. Keep static public website/direct contact available independently where feasible. Establish patching, incident response and restore ownership.
+- Use GitHub CI to test and build a versioned container image; release after manual approval, run compatible migrations, verify health and smoke tests, and document rollback. Image rollback alone does not reverse database migrations.
+- Do not add Kubernetes, microservices, dedicated load balancers, replication or autoscaling unless requirements change. This is for website administration/enquiries and approved basic operations, not a clinical-records system by default.
+
+## Portability contract
+
+Use a standard Node.js runtime, one Dockerfile, versioned dependencies and migrations, environment-based configuration (`PORT`, `DATABASE_URL`, optional `MONGODB_URI`, OAuth configuration and session secrets), and standard database drivers. Avoid provider-specific business logic. Render uses its Docker web service; Hostinger uses Docker Compose with infrastructure managed by the engineer. Environment URLs, credentials, TLS settings, storage, networking and release configuration change between hosts, not the intended application behavior. Standard `pg_dump`/`pg_restore` can transfer PostgreSQL data if ever needed; check versions/extensions/roles and verify restoration. For initial production, create a clean database instead.
+
+## Optional infrastructure learning alternatives (not the selected path)
 
 | Option | What to learn | Caveats |
 | --- | --- | --- |
@@ -84,4 +109,4 @@ For a VM, expose HTTPS through a reverse proxy only, restrict SSH, keep database
 
 ## Production boundary
 
-Free-tier services are for disposable practice and synthetic testing, not the approved Matrika production architecture. Reassess security, private networking, uptime, backups and tested recovery, region, ownership, billing and operational support before any production migration. Cloud Run, Cloud SQL and managed document storage are candidates, not approved choices. Keep learning and production environments, OAuth clients, credentials and databases separate. No infrastructure or application changes are authorized by this guide.
+Free-tier services are for disposable practice and synthetic testing, not the approved Matrika production architecture. Reassess security, private networking, uptime, backups and tested recovery, region, ownership, billing and operational support before any production migration. The agreed path is Docker-based local development -> Render free testing -> Hostinger VPS testing -> Hostinger VPS production after explicit approval. Other providers are fallback candidates, not the selected path. Keep learning and production environments, OAuth clients, credentials and databases separate. No infrastructure purchases, application changes or deployment are authorized by this guide alone.

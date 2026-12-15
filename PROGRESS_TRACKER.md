@@ -24,6 +24,12 @@ This is the living handover document for the Matrika (Manjula Nursing Home) webs
 Suggested new-session prompt:
 > Continue the Matrika website project from GitHub branch users/nishant/landing-page-without-drive. Read PROGRESS_TRACKER.md, docs/engineering/PHASE_1_PRODUCTION_LAUNCH_PLAN.md, AGENTS.md, the relevant ADRs and current source before making changes. Keep the existing architecture and work only in the development branch unless I say otherwise. Live dev URL: https://matrika-hospital-dev.pages.dev/.
 
+## Main-to-DEV down-sync — 2026-12-15 (IST)
+
+- Owner explicitly requested down-sync from main into the existing working branch; no DEV-to-main merge. Source main SHA: `cb689442a7e084afc1c4ed5a8015eda6207d6740`; prior DEV SHA: `2708decfda23cdbff22163e09dbcc0fce9cb0584`. Reverse [PR #3](https://github.com/Nishant94anand/matrikaHospital/pull/3) initially had documentation conflicts.
+- Conflict resolution: use main's newer accepted Docker local → Render free testing → Hostinger VPS testing → Hostinger production deployment guide; merge that direction into TECH_STACK and ADR-011 while preserving DEV's accepted Phase 2 first-party SQL enquiry/admin scope and Phase 1 direct-contact-only decision. Keep all DEV application files and Phase 1 production runbook.
+- Documentation-only merge; no application tests or Cloudflare deployment status verified by the sync itself. Phase 2 provisioning and Phase 1 production launch remain separately gated.
+
 ## Production launch planning — 2026-12-15 (IST)
 
 - Owner requested a durable, detailed Phase 1 plan to production in the DEV branch. Recorded in [Phase 1 production launch plan and runbook](docs/engineering/PHASE_1_PRODUCTION_LAUNCH_PLAN.md) ([runbook commit](https://github.com/Nishant94anand/matrikaHospital/commit/311a2defefc85a29ddc9425633291f50eb39a363)).
