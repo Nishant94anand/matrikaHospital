@@ -45,7 +45,7 @@ The draft's indicative photograph counts (5–6 good UHD photographs and 4–5 p
 
 - Display institution-approved screenshots of Google reviews from a separate configured Drive folder, below the map section. Do not fabricate reviews, ratings or patient experiences.
 - Use a responsive screenshot-card carousel with manual Previous/Next navigation and expanded viewing on click/tap. Reuse the shared image viewer where appropriate; make review screenshots readable without distortion or cropping important text.
-- Owner-approved refinement (2026-12-15): show exactly one screenshot card at a time at every viewport size, with horizontal touch/trackpad scrolling and snap-to-card, Previous/Next buttons and click/tap-to-expand. Prefer manual navigation so visitors can read at their own pace.
+- Owner clarification (2026-12-15): show one screenshot on mobile (<40rem), three on desktop (64rem+), with two as the intermediate tablet layout. Retain horizontal touch/trackpad scrolling and snap-to-card, Previous/Next buttons when additional screenshots exist, and click/tap-to-expand on all screen sizes. Prefer manual navigation so visitors can read at their own pace.
 - Include a link to the verified Google review listing so users can see more reviews. This is a curated set, not a live review feed or a representation of all reviews.
 - The draft's 3–4 screenshots are indicative initial content, not a hardcoded limit.
 - Before publishing, verify applicable Google terms, permissions and appropriate reviewer/patient consent. Redact sensitive information when appropriate. If screenshots cannot be published with suitable rights and privacy safeguards, defer their publication and seek an approved alternative.
