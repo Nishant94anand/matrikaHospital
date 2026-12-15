@@ -1,6 +1,6 @@
 # Technology Stack
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Phase 1 scope
 
@@ -51,6 +51,9 @@ A main/develop branch strategy with preview deployments was suggested but is not
 
 - Production hosting: evaluate Cloudflare Pages versus traditional Firebase Hosting before launch; Firebase App Hosting is not required for the static phase.
 - Custom domain: institution-owned; configure DNS and HTTPS at launch.
-- Phase 2 direction: proper application backend and authenticated admin portal; plan database for transactional workflows. Possible features: appointment booking, doctor scheduling and payments; detailed scope remains open.
-- Phase 2 backend framework, database engine, authentication provider, transactional API design and payment provider are undecided.
+- Phase 2 accepted direction: Node.js-based application backend and authenticated admin portal, using a hybrid JSON/NoSQL-style content store and relational SQL storage for dynamic/transactional application data. See [ADR-011](decisions/ADR-011-phase-2-backend-and-data-architecture.md).
+- Content: structured JSON documents behind the shared content provider; no separate NoSQL database engine is required unless justified. Dynamic data: SQL with appropriate transactions and constraints. Media: separate object/blob storage is a candidate, not a selected provider.
+- Possible Phase 2 features: visitor counter, enquiry management, appointment booking, doctor scheduling and payments; implementation scope and sequencing remain open. Preserve Phase 1 enquiry/CMS decisions until a migration is explicitly approved.
+- Phase 2 backend framework, SQL engine, JSON persistence mechanism, hosting/runtime, object storage provider, authentication provider, transactional API design and payment provider are undecided.
+- Project-wide implementation preference: fulfill all accepted functional and non-functional requirements using the simplest maintainable solution; avoid speculative infrastructure and abstractions. See [engineering instructions](../../AGENTS.md).
 - Preserve hosting portability; assess privacy, security, backups, reliability and costs before handling patient information or payments.
