@@ -40,6 +40,8 @@ Matrika Phase 1 is primarily an informational website. Authorized hospital staff
 
 ## Accepted direction — Phase 2
 
+**Decision update (2026-12-15):** The Phase 2 backend and data-storage direction below is superseded by [ADR-011](ADR-011-phase-2-backend-and-data-architecture.md), which selects a Node.js-based backend with JSON/NoSQL-style content storage and relational SQL for dynamic data. Phase 1 decisions remain accepted. The following paragraphs are retained for historical context.
+
 Introduce a proper application backend and an authenticated administration portal in the next phase. Plan a dedicated database for transactional workflows when those requirements are defined. Potential features include appointment scheduling, doctor availability management, staff operations and payments; exact scope and sequencing are not yet approved.
 
 Google Drive/Sheets may continue as the informational content source alongside the new backend, or be replaced with a dedicated CMS/database later. Preserve the content-provider boundary so that this choice does not require rewriting the public UI. Backend framework, database engine, authentication provider, object storage, deployment provider, admin portal scope and payment integration remain undecided.
