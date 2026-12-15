@@ -1,0 +1,211 @@
+# Matrika Website — Development Progress Tracker
+
+**Last updated:** 2026-12-15 (IST)  
+**Current phase:** Phase 1 — local JSON-backed static website, deployed online for development review  
+**Repository:** [Nishant94anand/matrikaHospital](https://github.com/Nishant94anand/matrikaHospital)  
+**Active development branch:** `users/nishant/landing-page-without-drive`  
+**Open pull request:** [PR #1 → main](https://github.com/Nishant94anand/matrikaHospital/pull/1) (not merged at the time of this update)  
+**Live development URL:** [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/)  
+**Application baseline before this tracker:** [c66a1f1](https://github.com/Nishant94anand/matrikaHospital/commit/c66a1f154aebd1ec6920ebd41e97a8d34d5a56e4)
+
+## 1. Start here in a new chat/session
+
+This is the living handover document for the Matrika (Manjula Nursing Home) website. It records the implemented state, decisions, known limitations and next work; it does not replace the accepted architecture decision records (ADRs) or institutional content approvals.
+
+- Read this file from the **development branch**, not main. Then read [AGENTS.md](AGENTS.md), [README.md](README.md), the relevant ADRs and actual source files at the latest branch HEAD. Check PR #1 and recent commits before changing anything.
+- Continue on `users/nishant/landing-page-without-drive` unless the owner explicitly authorizes a different branch or merge. Do not push to main or publish an official production site without approval.
+- Use the simplest maintainable solution satisfying functional and non-functional requirements. Reuse shared components, CSS tokens, content contracts and the provider boundary. Avoid speculative infrastructure or duplicated UI.
+- Record meaningful implementation, verification, deployment and decision changes in this tracker after each substantial work item. Distinguish implemented, verified, owner-reported and pending work. Do not mark unapproved content or untested behavior as production-ready.
+- The live URL is a **development/stakeholder preview** only. A Cloudflare setting called "Production branch" refers to this Pages project's default deployed branch, not the official hospital production environment.
+- Some earlier documents describe the state at their original creation, before deployment or About Us implementation. This tracker records the later implementation status; accepted ADR requirements still apply. In particular, the README's statement that no cloud deployment is configured is historical/stale as of 2026-12-15.
+
+Suggested new-session prompt:
+> Continue the Matrika website project from GitHub branch users/nishant/landing-page-without-drive. Read PROGRESS_TRACKER.md, AGENTS.md, the relevant ADRs and current source before making changes. Keep the existing architecture and work only in the development branch unless I say otherwise. Live dev URL: https://matrika-hospital-dev.pages.dev/.
+
+## 2. Progress at a glance
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Requirements and architectural baseline | Recorded | ADR-001 through ADR-011; implementation decisions and remaining open choices below |
+| Global header, navigation, footer and responsive shell | Implemented | Shared across pages; full device/browser QA pending |
+| Home page | Implemented for development preview | Local placeholder media; contact and map verification pending |
+| About Us | All six pages implemented for development preview | JSON-backed content, shared sidebar/mobile navigation; static routing fix pushed |
+| Static route generation | Fixed in c66a1f1 | 8 top-level and 19 nested parameter sets checked against navigation; all 6 About Us nested routes included |
+| Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
+| Doctors | Navigation placeholders | Four profile routes exist; full page implementation pending |
+| Services | Navigation placeholders | Six service routes exist; full page implementation pending |
+| Gallery | Navigation placeholders | Three gallery routes exist; full page implementation pending |
+| Contact Us and policies | Navigation placeholders | Shared contact details exist; dedicated page and approved policies pending |
+| Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
+| Backend, database, admin portal | Not implemented | Phase 2 direction accepted; concrete technology choices and feature scope remain open |
+| Official domain and production launch | Not started | No production approval; no merge to main authorized |
+
+## 3. Current implementation stack and structure
+
+- Next.js App Router (package range `^16.0.0`), React/React DOM `^19.2.0`, TypeScript `^5.9.0`, Node.js 22 LTS baseline, npm.
+- `next.config.ts`: `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`. Build output: `out/`. No Next.js runtime server is required for this slice.
+- Plain shared CSS in `src/app/globals.css` with central design tokens. Tailwind was proposed but not introduced. Do not treat every earlier proposed technology as formally accepted.
+- Shared local build-time content provider: `src/lib/content/provider.ts`, typed contracts in `src/lib/content/types.ts`. UI does not directly depend on Google APIs or a database.
+- `src/content/site.json`: branding, navigation, contact, footer, policy links, preview flags.
+- `src/content/homepage.json`: homepage text and controls; `src/content/about.json`: institutional page content.
+- `src/content/config.json`: homepage media source and refresh interval; `public/content/homepage-media.json`: ordered local hero/testimonial media data.
+- `public/media/`: original logo assets, development placeholder media, About Us archive image.
+- `src/components/`: layout, home, about and media modules. `src/app/`: route composition.
+- No lockfile was present at the application baseline. Generate and commit an npm lockfile from a verified install, then adopt reproducible installs (`npm ci`) as appropriate.
+
+### Shared layout
+
+Implemented shared root layout, skip link, preview notice, header, footer and metadata. The header includes the institution's actual logo, tagline and contact details, full-width responsive branding, active navigation and compact sticky behavior on scroll. A mobile expandable menu closes on navigation; inner pages share section layouts. Desktop About Us has a sticky side-navigation panel; mobile uses the global nested menu instead of a duplicate sidebar. Footer has quick links, services, directions/contact and policy links; official social/email links are unset when unverified.
+
+See [ADR-008](docs/engineering/decisions/ADR-008-global-layout-header-footer.md), [ADR-010](docs/engineering/decisions/ADR-010-responsive-ui-architecture.md), [design system](docs/design/DESIGN_SYSTEM.md) and [color palette](docs/design/COLOR_PALETTE.md).
+
+## 4. Home page — implemented
+
+Route: [Home /](https://matrika-hospital-dev.pages.dev/).
+
+| Module | Implemented behavior |
+| --- | --- |
+| Hero carousel | Full-bleed image showcase, 5-second interval, arrows, pagination dots, Play/Pause, expansion to image viewer; next image pre-decoding and outgoing-image crossfade; mouse hover pause and explicit Play resume fix; reduced-motion handling |
+| Find Us | Lazy Google Maps iframe, institutional name, preview address/phone, directions button and confirmation note |
+| Testimonials | Horizontally scrollable review-image cards, previous/next controls, expanded image viewer, link to Google reviews |
+| Shared image viewer | Native dialog, previous/next navigation, keyboard arrows, Escape/close, focus restoration |
+| Media refresh | Validated same-origin JSON manifest; initial local fallback, fetch timeout, error notice and Retry; optional refresh interval (currently 0, fetch once per page entry) |
+
+Key files: `src/app/page.tsx`, `src/components/home/{HomeMedia,HeroCarousel,Location,Testimonials}.tsx`, `src/components/media/{ImageViewer,MediaImage}.tsx`, `src/lib/content/media-client.ts`.
+
+Current media is illustrative: three local hero SVGs and three review placeholder SVGs, not real hospital photographs or actual patient testimonials. Do not invent reviews or use identifiable patient material without appropriate authorization. Replace with approved media before public launch.
+
+Preview contact information from public listing: Azad Nagar Rd, Azad Nagar, Samastipur, Bihar 848101, India; +91 99347 43577. Google place ID: `ChIJu73VKJuQ7TkRYLZwC3KyXcU`. Institutional confirmation and visual verification of the iframe's exact pin are outstanding. Email/social links remain pending.
+
+See [local homepage preview notes](docs/engineering/LOCAL_HOMEPAGE_PREVIEW.md), [contact source notes](docs/engineering/CONTACT_SOURCE_NOTES.md) and [ADR-009](docs/engineering/decisions/ADR-009-homepage-architecture-and-media-showcase.md).
+
+## 5. About Us — implemented
+
+`/about` renders Our Journey as the default entry and retains noindex metadata in the preview. All pages use the same shared layout and `src/components/about/AboutPage.tsx` renderer; title, description, lead, prose, cards, image and review status are controlled through `src/content/about.json`. Each nested route has independent metadata and static HTML output. Approved changes to bundled JSON require a rebuild.
+
+| Section | Route | Content/approval status |
+| --- | --- | --- |
+| Our Journey | [/about/our-journey](https://matrika-hospital-dev.pages.dev/about/our-journey/) | Adapted from page 2 of supplied Matrika Website PDF, with original archival photo; final copy and photo permission pending |
+| Director's Message | [/about/directors-message](https://matrika-hospital-dev.pages.dev/about/directors-message/) | Explicitly unverified AI draft; not attributable to an actual director before approval |
+| Vision & Mission | [/about/vision-mission](https://matrika-hospital-dev.pages.dev/about/vision-mission/) | Adapted from final uncrossed page 4 PDF text; illustrative image and final approval pending |
+| Awards & Achievements | [/about/awards](https://matrika-hospital-dev.pages.dev/about/awards/) | AI draft; no invented awards/accreditations/dates |
+| Nursing & Staff | [/about/nursing-staff](https://matrika-hospital-dev.pages.dev/about/nursing-staff/) | AI draft; no invented staff identities, qualifications or staffing claims |
+| Careers | [/about/careers](https://matrika-hospital-dev.pages.dev/about/careers/) | AI draft; email-only enquiry scope; recipient is null and CTA disabled until approved; no advertised vacancies or application form |
+
+Five SVG placeholders accompany the five non-Journey sections and are explicitly identified as illustrative. Keep unverified-content labels until institutional approval. No separate `/careers` page, CV upload or recruitment database in Phase 1.
+
+See [About Us content preview](docs/engineering/ABOUT_US_CONTENT_PREVIEW.md), [ADR-004](docs/engineering/decisions/ADR-004-about-us-page-architecture.md) and [institution-supplied PDF](docs/engineering/references/Matrika%20Website%20%281%29.pdf).
+
+### Routing incident and resolution (2026-12-15)
+
+Owner reported that only the default Journey page rendered; navigation to the other About Us sections triggered Next.js 16.5.1/Turbopack runtime error:
+`Page "/[section]/[item]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated.`
+
+The old shared parent layout generated parameters for sections without children (Contact and policies). The child generator was dependent on each parent parameter and could return an empty array. Fix in [c66a1f1](https://github.com/Nishant94anand/matrikaHospital/commit/c66a1f154aebd1ec6920ebd41e97a8d34d5a56e4):
+- Removed parent static-param generator from `src/app/[section]/layout.tsx`; retained shared layout.
+- Moved top-level generator into `src/app/[section]/page.tsx`.
+- Changed nested generator in `src/app/[section]/[item]/page.tsx` to enumerate complete `{ section, item }` pairs bottom-up from site navigation.
+- Verified generated parameter sets against all configured links: 8 top-level and 19 nested, including all 6 About Us routes; homepage is separate (28 configured page URLs total).
+- Added `tests/static-export.test.mjs` and npm `postbuild` hook to check every configured route's exported HTML and About Us headings/aria-current markup. This is an export regression check, not a browser interaction test.
+- No content, shared UI or dependency changes were needed for the fix. Keep this pattern when implementing remaining sections.
+
+## 6. Actual cloud deployment — Cloudflare Pages
+
+Owner completed the GitHub-integrated deployment on **2026-12-15** and confirmed that the website is running at [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/). This is a real hosted development site, not localhost. The configuration below was reviewed from the owner's Cloudflare setup screenshot before deployment.
+
+| Setting | Value |
+| --- | --- |
+| Provider | Cloudflare Pages (not Workers for this phase) |
+| Project name | `matrika-hospital-dev` |
+| Repository | `Nishant94anand/matrikaHospital` |
+| Production branch (within this dev Pages project) | `users/nishant/landing-page-without-drive` |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Root directory | Blank (repository root) |
+| Build environment variable | `NODE_VERSION=22` |
+| Provider URL | `https://matrika-hospital-dev.pages.dev/` |
+| Custom domain | Not configured for this development deployment |
+| Expected cost | Zero within Cloudflare Pages free-tier limits; domain and future backend costs separate |
+
+Deployment workflow:
+1. Develop/review code locally or through the GitHub workflow; push approved changes to the current dev branch.
+2. Cloudflare's Git integration triggers a build on branch pushes, subject to project build settings.
+3. Cloudflare installs dependencies, runs `npm run build` (which includes `postbuild` export checks), and publishes `out/` on a successful build.
+4. Check the latest Cloudflare deployment status/commit and live URL. A failed build must be investigated; do not assume a push is already live.
+
+Dashboard: [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → matrika-hospital-dev → Deployments/Settings. Never store Cloudflare credentials or tokens in Git.
+
+**Owner decision:** use Pages now for the static phase; revisit Workers when backend work begins. Workers migration, runtime compatibility, architecture and database selection must be evaluated then; no Worker or backend is deployed now. The official hospital domain and production hosting remain separate decisions. Main has not been merged from this PR.
+
+**Deployment evidence:** owner reported successful deployment and a working URL. Cloudflare build logs, deployed commit SHA and independent per-route browser/HTTP checks have not been inspected in this session. Do not claim full cloud QA passed solely from the successful deployment report.
+
+**Security:** current content is explicitly a noindex/nofollow development preview, including AI drafts and sample media. Noindex is not access control. Restrict staging access (including the default pages.dev production alias and preview URLs as applicable), verify the restriction, and share only with authorized reviewers. Access protection is pending, not confirmed configured. Never put patient data, credentials, private Drive content or operational records in publicly served assets.
+
+## 7. Local development and verification
+
+Use Node 22 LTS at repository root:
+```sh
+git switch users/nishant/landing-page-without-drive
+git pull --ff-only origin users/nishant/landing-page-without-drive
+npm install
+npm run dev
+```
+Local development: http://localhost:3000.
+
+Quality checks:
+```sh
+npm test
+npm run typecheck
+npm run build
+npm run preview
+```
+`npm test` checks JSON navigation/content consistency, media references, preview configuration, all About Us content and Careers email configuration. `npm run build` invokes Next.js static export followed by the automated export regression test. `npm run preview` serves the built output locally. Review [NFRs](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
+
+| Check | Evidence/status |
+| --- | --- |
+| Static route parameter enumeration | Passed at c66a1f1 by direct generator evaluation |
+| Content tests / typecheck | Present; execution results not independently recorded in this tracker |
+| Static production build and postbuild checks | Configured; owner reports successful cloud deployment; logs not independently reviewed |
+| Live homepage accessibility | Owner confirms site is running |
+| All About Us links, direct URLs, hard refresh, browser back/forward | Pending explicit live browser verification |
+| Desktop, mobile, portrait/landscape, sticky header/sidebar and menu | Pending comprehensive device QA |
+| Carousel autoplay, Play/Pause, crossfade, viewer controls, keyboard, reduced motion | Implemented; comprehensive interaction QA pending |
+| Maps pin, directions, phone/reviews links | Pending institutional and visual verification |
+| Accessibility, performance, SEO, security/privacy and 404 behavior | Pending launch-readiness review |
+
+## 8. Remaining functional scope
+
+Existing route shells must not be mistaken for completed feature pages.
+
+- **Our Doctors:** `/doctors` plus Dr. Manjula, Dr. Uday Shankar Prasad, Dr. Minal and Dr. Rahul Kashyap profile routes. See [Doctors requirements](docs/requirements/DOCTORS.md), [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md), and supplied PDF. Confirm missing biographies, photos, credentials and institutional approval.
+- **Services:** Obstetrics & Gynaecology, IVF & Infertility, OBGYN USG & Imaging, Orthopaedics & Sports Injuries, Pharmacy – Dawa Ghar, Pathology. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md). Use verified content only.
+- **Gallery:** 35 Years of Healthcare, Diwali 2026 – Rangoli, Patient Stories. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md). Approved media and patient consent required.
+- **Contact Us:** dedicated page and enquiry functionality remain pending; shared preview contact block is implemented. See [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
+- **CMS:** ADR-003's Phase 1 Google Drive/Sheets approach remains accepted but deferred in this implementation slice. No Drive integration, serverless proxy, API keys or database provisioned. Preserve the typed content boundary. A future same-origin endpoint can return the homepage media manifest contract without exposing credentials.
+- **Phase 2:** [ADR-011](docs/engineering/decisions/ADR-011-phase-2-backend-and-data-architecture.md) accepts Node.js-based backend, JSON/NoSQL-style editorial documents and relational SQL for transactional/operational data. Separate NoSQL database is not mandatory. Potential admin portal, appointments, enquiry management, doctor scheduling, counters and payments are future scope, not implemented commitments. Runtime/provider, framework, SQL engine, durable JSON storage, object storage, authentication and security design remain open. Keep deployment portable and patient data private.
+
+## 9. Suggested next steps (not a new authorization or fixed priority)
+
+- [ ] Confirm Cloudflare latest successful deployment and commit; capture build/postbuild results.
+- [ ] Configure and verify restricted staging access; review all preview content exposure.
+- [ ] Verify live Home and every About Us route (desktop/mobile, direct access, refresh, back/forward, navigation active state).
+- [ ] Run complete local content/type/build checks; generate and commit a verified dependency lockfile.
+- [ ] Review and approve actual homepage imagery, testimonials, institutional contact/map pin, About Us text and photographs; obtain approved Careers email.
+- [ ] Agree on next implementation slice with owner (Doctors is a natural candidate; follow owner priority).
+- [ ] Implement remaining page groups and approved CMS integration incrementally.
+- [ ] Complete NFR, privacy, accessibility, SEO, content and production launch checks; confirm domain ownership/DNS and explicit merge authorization.
+- [ ] Evaluate Workers and Node.js backend deployment options when Phase 2 is authorized.
+
+## 10. Milestones and references
+
+| Date | Milestone |
+| --- | --- |
+| 2026-12-14 | Initial Phase 1 decisions, ADRs, modular local-content homepage preview and global navigation |
+| 2026-12-15 | Header/logo/contact and carousel refinements; Phase 2 hybrid storage direction recorded; About Us implemented and documented |
+| 2026-12-15 | Nested static routing failure diagnosed and fixed; export regression test added (c66a1f1) |
+| 2026-12-15 | Cloudflare Pages development site successfully deployed, as reported by owner; this handover tracker created |
+
+Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
+
+**Maintenance rule:** Update this tracker when implementation, branch, deployment configuration, QA evidence, approvals or outstanding work changes. Keep it factual and concise enough to onboard a new session without redoing completed work.
