@@ -19,8 +19,17 @@ This is the living handover document for the Matrika (Manjula Nursing Home) webs
 - The live URL is a **development/stakeholder preview** only. A Cloudflare setting called "Production branch" refers to this Pages project's default deployed branch, not the official hospital production environment.
 - Some earlier documents describe the state at their original creation, before deployment or About Us implementation. This tracker records the later implementation status; accepted ADR requirements still apply. Use the current README and this tracker for the live development deployment configuration.
 
+- Before any Phase 1 release work, read the [Phase 1 production launch plan and runbook](docs/engineering/PHASE_1_PRODUCTION_LAUNCH_PLAN.md). It contains the full DEV/PROD setup, CMS gate, content approval, QA, DNS/TLS, SEO, monitoring, cutover, rollback, cost and handover checklists. It is a plan, not authorization to launch.
+
 Suggested new-session prompt:
-> Continue the Matrika website project from GitHub branch users/nishant/landing-page-without-drive. Read PROGRESS_TRACKER.md, AGENTS.md, the relevant ADRs and current source before making changes. Keep the existing architecture and work only in the development branch unless I say otherwise. Live dev URL: https://matrika-hospital-dev.pages.dev/.
+> Continue the Matrika website project from GitHub branch users/nishant/landing-page-without-drive. Read PROGRESS_TRACKER.md, docs/engineering/PHASE_1_PRODUCTION_LAUNCH_PLAN.md, AGENTS.md, the relevant ADRs and current source before making changes. Keep the existing architecture and work only in the development branch unless I say otherwise. Live dev URL: https://matrika-hospital-dev.pages.dev/.
+
+## Production launch planning — 2026-12-15 (IST)
+
+- Owner requested a durable, detailed Phase 1 plan to production in the DEV branch. Recorded in [Phase 1 production launch plan and runbook](docs/engineering/PHASE_1_PRODUCTION_LAUNCH_PLAN.md) ([runbook commit](https://github.com/Nishant94anand/matrikaHospital/commit/311a2defefc85a29ddc9425633291f50eb39a363)).
+- Recommended same repository, separate DEV and PROD Pages projects, current working branch vs main, Free static hosting subject to usage limits. Actual official domain/registrar and account ownership remain unconfirmed.
+- Accepted CMS integration remains pending; JSON-only release requires explicit approved scope deferral. Production hardening, environment separation, content/policy approvals, QA, DNS/SSL, SEO, monitoring and launch sign-off are pending. Do not mark them complete on the basis of this planning commit.
+- No application, main branch, production deployment, DNS or indexing changes authorized or performed by this documentation task. DEV Git-connected builds may trigger on documentation commits; deployment outcome not independently verified.
 
 ## Session close — 2026-12-15 (IST)
 
