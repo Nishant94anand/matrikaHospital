@@ -193,3 +193,22 @@ a.contact-method:hover{background:var(--surface-teal);border-color:var(--brand-t
 .contact-privacy{font-size:.84rem;color:var(--muted);line-height:1.6}
 @media(min-width:48rem){.contact-chat{flex-direction:row;align-items:center}}
 @media(max-width:39.99rem){.contact-chat-button{width:100%}.contact-map-link{justify-content:center}.contact-method{gap:.75rem}.contact-visit-address{gap:.75rem}}
+
+/* Contact Us: independent contact-information pane on wide screens only.
+   On narrow screens, display:contents keeps the original stacked spacing
+   and source/tab order (map, address, email, phone, WhatsApp). */
+.contact-page-grid{display:contents}
+.contact-methods-heading{display:none}
+@media(min-width:64rem){
+  .contact-page{max-width:none}
+  .contact-page-grid{display:grid;grid-template-columns:clamp(17rem,25%,20rem) minmax(0,1fr);grid-template-areas:"methods visit" "methods chat";gap:clamp(1.25rem,2.5vw,2.5rem);align-items:start;min-width:0}
+  .contact-page-grid .contact-visit{grid-area:visit;min-width:0}
+  .contact-page-grid .contact-methods{grid-area:methods;align-self:start;min-width:0;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:0 4px 18px #263c3b0b;gap:0}
+  .contact-methods-heading{display:block;font-size:1.1rem;padding:.4rem .5rem .9rem;border-bottom:1px solid var(--border)}
+  .contact-page-grid .contact-method{border:0;border-radius:0;padding:1rem .35rem;gap:.65rem}
+  .contact-page-grid .contact-method+.contact-method{border-top:1px solid var(--border)}
+  .contact-page-grid .contact-method-icon{flex-basis:36px;width:36px;height:36px}
+  .contact-page-grid .contact-method-value{font-size:.95rem}
+  .contact-page-grid .contact-chat{grid-area:chat;min-width:0;flex-wrap:wrap}
+  .contact-page-grid .contact-chat>div{flex:1 1 15rem;min-width:0}
+}

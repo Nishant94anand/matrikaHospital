@@ -128,6 +128,8 @@ The old shared parent layout generated parameters for sections without children 
 
 ### Contact Us — implemented (2026-12-15)
 
+- Owner-approved desktop refinement (Option B): at 64rem (1024px) and wider, use the full existing site container with a standalone contact-information pane styled like the inner-page sidebar on the left (email, telephone), and map/address plus WhatsApp CTA on the right. This is not the shared navigation sidebar. Below 64rem retain the previous stacked layout, spacing and contact order. No link destinations, map behavior, privacy copy or DEV contacts changed. Future Phase 2 enquiry form remains deferred; the main column can accommodate it.
+
 - `/contact` is a standalone JSON-driven page: clickable Google Maps preview, written address, email, phone, and WhatsApp CTA, in that order. Map uses the existing embed and place-ID link; map iframe is a preview rather than an interactive in-page map so the full surface opens Maps. No form or enquiry API. Native mailto/tel and wa.me links; generic greeting only, no automatic message sending.
 - Owner supplied temporary DEV email and WhatsApp contacts in `src/content/contact.json`; only the Contact Us page selects them when preview mode is enabled. Shared official email remains unset and official WhatsApp remains null. Replace temporary contacts before launch. DEV warning and urgent-care/privacy guidance shown. Public preview and repository history are not access-controlled merely by DEV labels/noindex; restrict staging access and do not use for actual patient enquiries.
 - ADR-007 revised: Phase 1 direct contact only; Google Sheets enquiry register, Apps Script, Formspree and all website enquiry collection removed from scope. Phase 2 first-party enquiry form + private SQL table + authenticated hospital admin portal. Editorial CMS decision unchanged.
@@ -234,6 +236,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Mobile homepage map reliability: explicit frame sizing, near-viewport loading, manual reload and directions fallback |
 | 2026-12-15 | Doctors directory and four JSON-backed profiles implemented, with responsive cards and clearly marked portrait/content placeholders |
 | 2026-12-15 | Contact Us direct-contact page implemented; enquiry capture deferred to first-party Phase 2 SQL/admin portal |
+| 2026-12-15 | Contact Us Option B desktop layout: independent left contact pane, map/address and WhatsApp in main column; narrow layout retained |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 

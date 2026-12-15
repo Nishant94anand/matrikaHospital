@@ -46,7 +46,7 @@ export type DoctorsContent = {
 export type ContactContent = {
   title: string; description: string; intro: string;
   mapTitle: string; mapAction: string; addressLabel: string;
-  emailLabel: string; phoneLabel: string; emailPending: string; phonePending: string;
+  methodsHeading: string; emailLabel: string; phoneLabel: string; emailPending: string; phonePending: string;
   chatHeading: string; chatIntro: string; chatLabel: string; chatPending: string; chatMessage: string;
   privacyNote: string; devNotice: string;
   production: { whatsapp: string | null };

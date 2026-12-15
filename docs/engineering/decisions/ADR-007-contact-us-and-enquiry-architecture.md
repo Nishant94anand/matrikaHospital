@@ -12,7 +12,7 @@ The original Phase 1 proposal used a custom enquiry form and a private Google Sh
 
 ## Accepted decision — Phase 1
 
-- Standalone responsive Contact Us page at /contact, with shared header/footer and no section sidebar.
+- Standalone responsive Contact Us page at /contact, with shared header/footer and no section navigation sidebar. Owner-approved Option B: on wide screens (64rem and above), a separate sidebar-styled contact-information pane displays email and phone to the left of the main column (map/address, then WhatsApp). Below 64rem preserve the existing stacked layout and order. The contact pane is not the shared navigation component; future first-party enquiry form can fit in the main column.
 - Display a clickable Google Maps preview and address, followed by email (mailto:), telephone (tel:) and a prominent “Need immediate assistance? Chat with us” WhatsApp click-to-chat action (wa.me). The map preview opens the existing place-ID search link; exact pin confirmation remains required.
 - Use existing shared address and telephone, and JSON configuration for page copy and contact destinations. Development-only email and WhatsApp contacts supplied by the owner must be labeled DEV and kept separate from official contacts; replace them before production. If an approved destination is missing, show a pending state rather than inventing one.
 - No enquiry form, submission endpoint, Google Sheet enquiry register, Apps Script, automated email sending, WhatsApp Business API, Formspree or other third-party form processor. No website collection or persistence of enquiry messages.
@@ -38,7 +38,7 @@ The public submission endpoint need not require a patient account; staff access 
 
 ## Acceptance criteria — Phase 1
 
-1. /contact is directly accessible, responsive and has no sidebar.
+1. /contact is directly accessible and responsive, with an independent contact-information pane on wide screens only, not a navigation sidebar; narrow screens retain the stacked contact layout.
 2. The map preview opens Google Maps; address is visible independently of embed loading.
 3. Email and telephone links open the appropriate client; WhatsApp opens the configured chat.
 4. Preview contacts are clearly marked and not selected when preview mode is off.
@@ -50,3 +50,5 @@ The public submission endpoint need not require a patient account; staff access 
 - 2026-12-14: Proposed custom enquiry form with private Google Sheet storage.
 - 2026-12-15: Superseded by explicit owner decision: direct contact only in Phase 1 (map, email, phone, WhatsApp); first-party SQL enquiry management and authenticated admin portal in Phase 2. No Formspree or intermediary enquiry service.
 - 2026-12-15: Implemented local JSON-backed Contact Us development page. Production contacts, preview access protection, browser QA and deployment confirmation remain pending.
+
+- 2026-12-15: Owner selected Option B desktop layout for visual consistency with inner pages and future enquiry form placement. Mobile/tablet layout and contact actions unchanged.

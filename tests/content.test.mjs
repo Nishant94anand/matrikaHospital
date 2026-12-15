@@ -110,5 +110,5 @@ test('Contact Us configuration separates temporary and official destinations', (
   for (const email of [contact.development.email, site.email]) assert.ok(email === null || /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email));
   for (const number of [contact.development.whatsapp, contact.production.whatsapp]) assert.ok(number === null || /^\+[1-9]\d{6,14}$/.test(number));
   assert.ok(contact.devNotice.includes('DEV'));
-  assert.ok(contact.privacyNote && contact.chatMessage && contact.chatLabel);
+  assert.ok(contact.privacyNote && contact.chatMessage && contact.chatLabel && contact.methodsHeading);
 });

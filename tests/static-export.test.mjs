@@ -69,6 +69,8 @@ test('Contact Us static export has ordered direct-contact links and no enquiry f
   const phone = site.phone;
   const whatsapp = site.preview.enabled ? contact.development.whatsapp ?? contact.production.whatsapp : contact.production.whatsapp;
   assert.ok(map >= 0);
+  assert.ok(html.includes('class="contact-page-grid"'));
+  assert.ok(html.includes('<h2 class="contact-methods-heading">' + escapeHtml(contact.methodsHeading) + '</h2>'));
   assert.ok(html.includes('href="' + escapeHtml(site.directionsUrl) + '"'));
   const mailLink = email ? html.indexOf('href="mailto:' + email + '"', map) : -1;
   const phoneLink = phone ? html.indexOf('href="tel:' + phone.replace(/[^+\d]/g, '') + '"', map) : -1;
