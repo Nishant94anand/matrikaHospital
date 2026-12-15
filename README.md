@@ -1,6 +1,6 @@
 # Matrika — Manjula Nursing Home
 
-First implementation preview: local-content homepage, no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
+Development preview: local-content homepage and all six About Us pages, no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
 
 ## Run locally
 
@@ -17,12 +17,13 @@ Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm
 
 - `src/content/site.json`: shared branding, contact, navigation, footer and verified/pending links.
 - `src/content/homepage.json`: homepage section text and carousel interval.
+- `src/content/about.json`: all About Us page copy, descriptions, image metadata, cards, editorial review labels and Careers email configuration.
 - `src/content/config.json`: runtime media manifest location and optional refresh interval (0 = load once on page entry).
 - `public/content/homepage-media.json`: ordered local hero and testimonial media manifest.
 - `public/media/`: original Matrika logo and explicitly labeled preview illustrations.
 - `src/lib/content/`: typed local build-time provider and runtime manifest loader.
 - `src/components/`: shared shell, responsive navigation, media viewer, carousel, testimonials and map.
-- `src/app/`: route composition; non-home routes intentionally render clearly labeled development placeholders, not finished content.
+- `src/app/`: route composition; homepage and About Us are implemented, other routes remain labeled development placeholders.
 
 ### Future storage switch
 
@@ -30,6 +31,10 @@ For homepage media, expose the same JSON contract (`hero` and `testimonials` arr
 
 ### Scope and outstanding verification
 
-This is a development preview only, marked noindex/nofollow. The original logo is reused from the repository. Hero artwork and testimonial cards are clearly labeled placeholders, not actual hospital photos or reviews. The public Maps listing and matching directories supply the preview address and telephone (checked 2026-12-15). Email and social accounts remain unset pending institutional confirmation. The directions/reviews link targets the listed Google place ID; the iframe uses a name-and-address search and its exact pin must still be visually verified. Confirm all institutional contact details before production. Inner routes and policy pages are navigation placeholders. No contact form, Drive, Google credentials, serverless proxy or real patient/review content has been implemented.
+This is a development preview only, marked noindex/nofollow. The original logo is reused from the repository. Hero artwork and testimonial cards are clearly labeled placeholders, not actual hospital photos or reviews. The public Maps listing and matching directories supply the preview address and telephone (checked 2026-12-15). Email and social accounts remain unset pending institutional confirmation. The directions/reviews link targets the listed Google place ID; the iframe uses a name-and-address search and its exact pin must still be visually verified. Confirm all institutional contact details before production. Other inner routes and policy pages remain navigation placeholders. About Us copy based on the supplied PDF is adapted for the preview; missing copy and illustrations are explicitly marked as unverified AI drafts. Careers mailto is disabled until an approved recipient is configured. No contact form, Drive, Google credentials, serverless proxy or real patient/review content has been implemented.
 
 This iteration uses Next.js App Router, React, TypeScript, static export and shared plain CSS design tokens (no additional UI framework, animation or carousel dependency). Tailwind was proposed earlier; it is not introduced here to keep this first slice simple. Verify the build, browser navigation, portrait/landscape, keyboard, image viewer, carousel, map, accessibility and performance before deployment. Do not publish the preview as the hospital website.
+
+### Editing About Us
+
+Edit `src/content/about.json` for text, image paths/dimensions/alt text/captions, cards and draft status. Place approved local media in `public/media/about/` (or point to an approved hosted image URL). Shared route labels and ordering live in `src/content/site.json`; the first About Us link must match `about.defaultSection`. The existing content provider supplies the JSON to one reusable renderer. Replace local JSON with a future content adapter at that boundary, not in page components. Rebuild/redeploy after editing repository JSON. Set `sections.careers.emailAction.recipient` to an institution-approved address to activate mailto. Review and approve all draft text, photographs and captions before removing preview labels; avoid implying real vacancies or awards without confirmation.

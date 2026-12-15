@@ -29,3 +29,37 @@ test('preview has no fake contact or social links and is explicitly marked', () 
   assert.ok(site.preview.notice.includes('preview'));
   assert.ok(site.social.every(item => item.url === null || item.url.startsWith('https://')));
 });
+
+const about = read('src/content/about.json');
+test('About Us navigation matches the six JSON-backed sections and the default entry', () => {
+  const group = site.navigation.find(item => item.href === '/about');
+  const slugs = group.children.map(link => link.href.split('/').pop());
+  assert.equal(slugs.length, 6);
+  assert.deepEqual([...slugs].sort(), Object.keys(about.sections).sort());
+  assert.equal(about.defaultSection, slugs[0]);
+  assert.ok(about.eyebrow && about.draftLabel);
+});
+test('About Us content is complete and referenced local media exist', () => {
+  for (const [slug, section] of Object.entries(about.sections)) {
+    assert.ok(section.title && section.description && section.lead, slug);
+    assert.ok(Array.isArray(section.paragraphs), slug);
+    assert.ok(section.paragraphs.length || section.cards?.length, slug);
+    for (const p of section.paragraphs) assert.ok(typeof p === 'string' && p.trim(), slug);
+    for (const card of section.cards ?? []) {
+      assert.ok(card.title && card.paragraphs?.length, slug);
+      for (const p of card.paragraphs) assert.ok(typeof p === 'string' && p.trim(), slug);
+    }
+    if (section.image) {
+      const image = section.image;
+      assert.ok(image.id && image.alt && image.caption && image.width > 0 && image.height > 0, slug);
+      if (image.src.startsWith('/')) assert.ok(existsSync(new URL('../public' + image.src, import.meta.url)), image.src);
+      else assert.ok(image.src.startsWith('https://'), image.src);
+    }
+    if (section.draft) assert.ok(section.reviewNote?.includes('IT IS NOT VERIFIED') && section.reviewNote.includes('AI-GENERATED TEXT'), slug);
+  }
+});
+test('Careers remains email-only and does not invent a recipient', () => {
+  const email = about.sections.careers.emailAction;
+  assert.ok(email.heading && email.label && email.subject && email.pending);
+  assert.ok(email.recipient === null || /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email.recipient));
+});
