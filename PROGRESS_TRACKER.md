@@ -66,7 +66,7 @@ Route: [Home /](https://matrika-hospital-dev.pages.dev/).
 
 | Module | Implemented behavior |
 | --- | --- |
-| Hero carousel | Full-bleed image showcase with uncropped aspect-preserving images and a responsive stable frame, 2.5-second interval, 550ms crossfade, arrows, pagination dots, Play/Pause, expansion to image viewer; next image pre-decoding and outgoing-image crossfade; mouse hover pause and explicit Play resume fix; reduced-motion handling |
+| Hero carousel | Full-bleed image showcase with uncropped aspect-preserving images and a responsive stable frame, 2.5-second interval, 550ms crossfade, arrows, centered pagination dots, expansion to image viewer; next image pre-decoding and outgoing-image crossfade; automatic mouse-hover/leave and keyboard-focus/blur pause/resume; no visible playback button; reduced-motion handling |
 | Find Us | Responsive Google Maps iframe with explicit mobile height, viewport-triggered eager loading, manual load/reload, institutional name, preview address/phone, directions button and confirmation note |
 | Testimonials | Responsive review cards: one on mobile (<40rem), two on tablet (40rem–<64rem), three on desktop (64rem+); native horizontal swipe/trackpad scroll-snap, previous/next controls when more cards exist, position counter, keyboard arrows, expanded image viewer, link to Google reviews |
 | Shared image viewer | Native dialog, previous/next navigation, keyboard arrows, Escape/close, focus restoration |
@@ -144,6 +144,10 @@ The old shared parent layout generated parameters for sections without children 
 
 Owner observed pagination dots shifting as slide captions changed length. Removed the visible hero caption below the carousel; retained caption metadata for accessibility and the expanded viewer. Pagination is centered in a symmetric three-column CSS grid independently of slide content, with a fixed-width Play/Pause control on the right. No empty controls row for a single slide. Applies to desktop and mobile; existing 2500ms rotation, 550ms decoded crossfade, arrows, reduced-motion and viewer behavior unchanged. Static-export regression check added; browser and Cloudflare build confirmation pending.
 
+### Homepage carousel automatic playback (2026-12-15)
+
+Owner requested removal of the visible Play/Pause control. Autoplay now pauses while a mouse is over the carousel (including pagination), resumes after mouse leave, and is not paused by touch hover. Keyboard focus pauses rotation until focus leaves; reduced-motion preference and open-viewer pause remain respected. Pending decode is invalidated when entering a pause state. Centered pagination remains; timing, manual arrows and viewer unchanged. Static-export test updated; actual browser behavior and Cloudflare build remain pending. Before production, evaluate WCAG 2.2.2 compliance because hover/focus-only pausing does not provide a persistent user-operated stop control.
+
 ### Gallery build incident (2026-12-15)
 
 Cloudflare build of cd7c856 compiled but failed TypeScript TS2322 in provider.ts: imported JSON infers absent caption filename keys as optional undefined properties across album variants. Fixed GalleryAlbum.captions to use Partial<Record<string, ...>>, accurately representing sparse metadata without casts or relaxed TypeScript settings. The loader already handles absent entries. Added regression checks for absent caption maps and undefined keys. A targeted local TypeScript 5.8.3 reproduction failed with the old type and passed with the fixed type; full Next.js/Cloudflare build confirmation remains pending.
@@ -218,7 +222,7 @@ npm run preview
 | Live homepage accessibility | Owner confirms site is running |
 | All About Us links, direct URLs, hard refresh, browser back/forward | Pending explicit live browser verification |
 | Desktop, mobile, portrait/landscape, sticky header/sidebar and menu | Pending comprehensive device QA |
-| Carousel autoplay, Play/Pause, crossfade, viewer controls, keyboard, reduced motion | Implemented; comprehensive interaction QA pending |
+| Carousel autoplay, hover/focus pause-resume, crossfade, viewer controls, keyboard, reduced motion | Implemented; comprehensive interaction QA pending |
 | Maps pin, directions, phone/reviews links | Pending institutional and visual verification |
 | Accessibility, performance, SEO, security/privacy and 404 behavior | Pending launch-readiness review |
 
@@ -262,6 +266,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Services overview and six JSON-backed service pages implemented with expandable illustrative media |
 | 2026-12-15 | Gallery overview, three folder-driven albums, optional photo stories and swipe-enabled viewer implemented |
 | 2026-12-15 | Homepage hero caption removed; pagination centered independently of slide text and fixed-width playback control |
+| 2026-12-15 | Visible hero Play/Pause removed; automatic hover/focus pause-resume and centered pagination |
 | 2026-12-15 | Cloudflare gallery build TS2322 fixed: sparse optional caption keys modeled with Partial<Record>; targeted TypeScript reproduction passes |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.

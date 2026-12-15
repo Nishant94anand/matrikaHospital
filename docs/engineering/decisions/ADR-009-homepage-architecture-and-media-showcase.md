@@ -29,6 +29,7 @@ Keep the landing page clean, professional, responsive and consistent with the ap
 - Clicking or tapping the current photograph opens an expanded viewer at that exact photograph, preserving its aspect ratio. Reuse the Gallery viewer experience defined in ADR-006, with Previous/Next arrow controls and a close action returning to the carousel.
 - Pause autoplay while the expanded viewer is open; do not move the selected image unexpectedly. Respect reduced-motion preferences and provide accessible keyboard/touch controls.
 - Use a responsive, stable image display area to minimize layout shifts; do not distort photos. A wide desktop presentation and less wide mobile presentation are the design direction.
+- Owner-approved playback UI refinement (2026-12-15): remove the visible caption and Play/Pause button; center pagination dots, pause on mouse hover and resume on leave. Touch users retain autoplay and manual navigation; keyboard focus pauses until blur, reduced-motion preference and expanded-viewer pause remain. Review persistent pause accessibility under WCAG 2.2.2 before production.
 - Owner-approved refinement (2026-12-15): 2.5-second rotation with a smooth 550ms crossfade, preserving pause/reduced-motion and decode-before-display behavior. Preserve the full image using contain sizing; wide desktop frame, responsive stable narrow-screen frame based on the first image's aspect ratio (bounded 4:3–2.4:1). Mixed aspect ratios may leave neutral space. Dedicated mobile crops are optional, not required. Mobile hero swipe is an enhancement to evaluate.
 
 The draft's indicative photograph counts (5–6 good UHD photographs and 4–5 photographs with patients) are content guidance, not a hardcoded limit or requirement to publish identifiable patient photographs.
@@ -82,7 +83,7 @@ Proposed optimization defaults are a roughly five-minute metadata TTL, longer ve
 ## Acceptance criteria
 
 1. / renders the shared global header/navigation/footer, with hero photos, map and testimonials in the agreed order and no side pane.
-2. Hero shows one photo at a time and automatically rotates; manual arrows/indicators and pause/resume work.
+2. Hero shows one photo at a time and automatically rotates; manual arrows/indicators and automatic hover/focus pause-resume work.
 3. Clicking a hero photo opens that image in an expanded viewer; arrows navigate the current collection, and closing returns to the homepage without a full reload.
 4. Map is interactive when available, with a working verified directions link.
 5. Testimonials display approved Drive-sourced review screenshots with manual browsing and expanded viewing.

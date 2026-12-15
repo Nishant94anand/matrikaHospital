@@ -138,13 +138,14 @@ for (const album of gallery.albums) {
   });
 }
 
-test('Homepage carousel has pagination and playback controls without a visible slide caption', () => {
+test('Homepage carousel has centered pagination without visible captions or playback buttons', () => {
   const html = exportHtml('/');
   const media = JSON.parse(read('public/content/homepage-media.json'));
   assert.ok(!html.includes('class="hero-caption"'));
   if (media.hero.length > 1) {
     assert.ok(html.includes('class="container hero-controls"'));
     assert.ok(html.includes('class="slide-dots"'));
-    assert.ok(html.includes('aria-label="Pause slideshow"'));
+    assert.ok(!html.includes('aria-label="Pause slideshow"'));
+    assert.ok(!html.includes('aria-label="Resume slideshow"'));
   }
 });
