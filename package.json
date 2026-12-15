@@ -7,7 +7,8 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/content.test.mjs",
-    "preview": "npx serve out"
+    "preview": "npx serve out",
+    "postbuild": "node --test tests/static-export.test.mjs"
   },
   "engines": {
     "node": ">=22"

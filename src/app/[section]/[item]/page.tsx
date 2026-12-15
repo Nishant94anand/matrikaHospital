@@ -5,9 +5,15 @@ import AboutPage from '@/components/about/AboutPage';
 import PreviewPage from '@/components/layout/PreviewPage';
 type Props = { params: Promise<{ section: string; item: string }> };
 export const dynamicParams = false;
-export function generateStaticParams({ params }: { params: { section: string } }) {
-  const group = getSiteContent().navigation.find(item => item.href === '/' + params.section);
-  return (group?.children ?? []).map(link => ({ item: link.href.split('/').pop()! }));
+// Generate complete route pairs bottom-up. Childless sections must not
+// participate in nested route generation when output is a static export.
+export function generateStaticParams() {
+  return getSiteContent().navigation.flatMap(group =>
+    group.children.map(link => {
+      const [, section, item] = link.href.split('/');
+      return { section, item };
+    })
+  );
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section, item } = await params;

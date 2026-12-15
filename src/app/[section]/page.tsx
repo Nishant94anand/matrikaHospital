@@ -4,6 +4,11 @@ import { getSiteContent, getAboutContent, getAboutSection } from '@/lib/content/
 import AboutPage from '@/components/about/AboutPage';
 import PreviewPage from '@/components/layout/PreviewPage';
 type Props = { params: Promise<{ section: string }> };
+// Generate only single-segment pages here, not in the shared layout.
+export function generateStaticParams() {
+  const site = getSiteContent();
+  return [...site.navigation.filter(group => group.href !== '/'), ...site.policies].map(item => ({ section: item.href.slice(1) }));
+}
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
   const site = getSiteContent();
