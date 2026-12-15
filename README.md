@@ -1,6 +1,6 @@
 # Matrika — Manjula Nursing Home
 
-Development preview: local-content homepage and all six About Us pages, no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
+Development preview: local-content homepage, all six About Us pages and Doctors directory with four profiles, no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
 
 ## Run locally
 
@@ -11,19 +11,20 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm run typecheck` and `npm run build`. The static export is in `out/`; serve it over HTTP using `npm run preview`. This branch does not yet include a generated package-lock.json: commit the npm-generated lockfile after the first successful install and use npm ci thereafter. No cloud deployment is configured.
+Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm run typecheck` and `npm run build`. The static export is in `out/`; serve it over HTTP using `npm run preview`. This branch does not yet include a generated package-lock.json: commit the npm-generated lockfile after the first successful install and use npm ci thereafter. Cloudflare Pages development preview: https://matrika-hospital-dev.pages.dev/ (see [progress tracker](PROGRESS_TRACKER.md) for configuration and verification status).
 
 ## Content and components
 
 - `src/content/site.json`: shared branding, contact, navigation, footer and verified/pending links.
 - `src/content/homepage.json`: homepage section text and carousel interval.
+- `src/content/doctors.json`: doctor groups, profile details, qualifications, biographies, photo paths, draft notes and directory copy; provider derives doctor navigation from this file.
 - `src/content/about.json`: all About Us page copy, descriptions, image metadata, cards, editorial review labels and Careers email configuration.
 - `src/content/config.json`: runtime media manifest location and optional refresh interval (0 = load once on page entry).
 - `public/content/homepage-media.json`: ordered local hero and testimonial media manifest.
 - `public/media/`: original Matrika logo and explicitly labeled preview illustrations.
 - `src/lib/content/`: typed local build-time provider and runtime manifest loader.
 - `src/components/`: shared shell, responsive navigation, media viewer, carousel, testimonials and map.
-- `src/app/`: route composition; homepage and About Us are implemented, other routes remain labeled development placeholders.
+- `src/app/`: route composition; homepage, About Us and Doctors are implemented, other routes remain labeled development placeholders.
 
 ### Future storage switch
 
@@ -38,3 +39,7 @@ This iteration uses Next.js App Router, React, TypeScript, static export and sha
 ### Editing About Us
 
 Edit `src/content/about.json` for text, image paths/dimensions/alt text/captions, cards and draft status. Place approved local media in `public/media/about/` (or point to an approved hosted image URL). Shared route labels and ordering live in `src/content/site.json`; the first About Us link must match `about.defaultSection`. The existing content provider supplies the JSON to one reusable renderer. Replace local JSON with a future content adapter at that boundary, not in page components. Rebuild/redeploy after editing repository JSON. Set `sections.careers.emailAction.recipient` to an institution-approved address to activate mailto. Review and approve all draft text, photographs and captions before removing preview labels; avoid implying real vacancies or awards without confirmation.
+
+### Editing Doctors
+
+Edit `src/content/doctors.json` to change the ordered department groups, add a profile, update the text or replace the media reference. Put approved portraits in `public/media/doctors/`. Doctor navigation and static profile URLs derive from the ordered records through the shared provider; do not duplicate the doctor links in `site.json`. All current content is a DEV preview, with abstract illustrated placeholders rather than actual doctor photographs. Obtain institutional approval and Dr. Rahul's actual details before publication. Rebuild to publish changes.

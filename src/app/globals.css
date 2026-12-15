@@ -114,3 +114,47 @@ img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{paddin
   .about-shell .section-sidebar a::after{content:'›';font-size:1.2rem;line-height:1;flex-shrink:0}
 }
 @media(prefers-reduced-motion:reduce){.about-page{animation:none}}
+
+/* Doctors directory and shared profile — local content preview. */
+.doctors-page,.doctor-profile{min-width:0}
+.doctor-group{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.doctor-group-heading{padding:.9rem 1rem;background:var(--surface-teal);border-left:4px solid var(--brand-teal);border-radius:var(--radius)}
+.doctor-group-heading p{color:var(--muted);margin-top:.35rem}
+.doctor-track{position:relative;display:flex;gap:1rem;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;border-radius:var(--radius)}
+.doctor-card{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.doctor-card-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--text)}
+.doctor-card-link:hover .doctor-profile-cta{text-decoration:underline}
+.doctor-card-link:focus-visible,.doctor-portrait-button:focus-visible{outline-offset:-4px}
+.doctor-card-media{position:relative;background:var(--surface-lavender);height:clamp(14rem,65vw,19rem);display:flex;align-items:center;justify-content:center}
+.doctor-card-image{display:block;width:100%;height:100%;object-fit:contain}
+.doctor-image-label{position:absolute;left:.65rem;bottom:.65rem;max-width:calc(100% - 1.3rem);padding:.3rem .55rem;background:var(--surface);color:var(--secondary);font-size:.73rem;font-weight:600;border:1px solid var(--border);border-radius:.3rem;text-align:left}
+.doctor-expand{top:.65rem;right:.65rem;bottom:auto}
+.doctor-card-copy{padding:clamp(.9rem,2vw,1.25rem);display:flex;flex:1;flex-direction:column;gap:.65rem;overflow-wrap:anywhere}
+.doctor-card-copy h3{font-size:clamp(1.15rem,2vw,1.35rem)}
+.doctor-role{color:var(--secondary);font-weight:600}
+.doctor-qualifications{color:var(--primary);font-size:.9rem;font-weight:600}
+.doctor-card-copy>p:not(.doctor-role):not(.doctor-qualifications){color:var(--muted);font-size:.92rem}
+.doctor-profile-cta{color:var(--primary);font-weight:650;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.65rem;border-top:1px solid var(--border)}
+.doctor-scroll-controls{margin:0}
+.doctor-back{font-weight:600;font-size:.9rem}
+.doctor-profile-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2vw,1.75rem);align-items:start}
+.doctor-portrait{margin:0;min-width:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface-lavender)}
+.doctor-portrait-button{position:relative;display:block;width:100%;border:0;background:transparent;padding:0}
+.doctor-portrait-button .expand-button{top:.65rem;right:.65rem;bottom:auto}
+.doctor-portrait-image{width:100%;height:auto;max-height:28rem;object-fit:contain}
+.doctor-portrait figcaption{font-size:.79rem;color:var(--muted);padding:.65rem .85rem;background:var(--surface)}
+.doctor-facts{min-width:0;padding:clamp(1rem,2vw,1.5rem);border-radius:var(--radius);background:var(--surface-teal);display:grid;gap:1rem;overflow-wrap:anywhere}
+.doctor-facts section{display:grid;gap:.45rem}
+.doctor-facts h2{font-size:1.1rem}
+.doctor-facts ul,.doctor-expertise ul{list-style:disc;padding-left:1.25rem}
+.doctor-facts li+li,.doctor-expertise li+li{margin-top:.35rem}
+.doctor-biography,.doctor-expertise{display:grid;gap:.85rem}
+.doctor-expertise ul{border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1rem 1rem 2rem;background:var(--background)}
+@media(min-width:40rem){
+  .doctor-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+  .doctor-card-media{height:clamp(13rem,25vw,17rem)}
+  .doctor-scroll-controls{display:none}
+}
+@media(min-width:48rem){
+  .doctor-profile-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+}

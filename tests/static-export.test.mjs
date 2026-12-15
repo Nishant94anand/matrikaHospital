@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const site = JSON.parse(read('src/content/site.json'));
+const doctors = JSON.parse(read('src/content/doctors.json'));
+const doctorGroup = site.navigation.find(group => group.href === '/doctors');
+assert.deepEqual(doctorGroup.children, [], 'Doctor links must derive from doctors.json');
+doctorGroup.children = doctors.groups.flatMap(group => group.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })));
+
 const about = JSON.parse(read('src/content/about.json'));
 const allLinks = [...site.navigation.flatMap(group => [group, ...group.children]), ...site.policies];
 const exportHtml = href => read('out' + (href === '/' ? '' : href) + '/index.html');
@@ -32,3 +37,25 @@ test('homepage static export includes map address, manual load control and direc
   assert.ok(html.includes(escapeHtml(site.address)));
   assert.ok(html.includes('href="' + escapeHtml(site.directionsUrl) + '"'));
 });
+
+test('Doctors directory exports both department headings and every crawlable profile link', () => {
+  const html = exportHtml('/doctors');
+  assert.ok(html.includes('<h1>' + escapeHtml(doctors.title) + '</h1>'));
+  for (const group of doctors.groups) {
+    assert.ok(html.includes(escapeHtml(group.title)));
+    for (const doctor of group.doctors) {
+      assert.ok(html.includes('href="/doctors/' + doctor.slug + '/"'), doctor.slug);
+      assert.ok(html.includes(escapeHtml(doctor.summary)), doctor.slug);
+    }
+  }
+});
+for (const doctor of doctors.groups.flatMap(group => group.doctors)) {
+  test('Doctor profile exports unique name, biography and qualifications: ' + doctor.slug, () => {
+    const html = exportHtml('/doctors/' + doctor.slug);
+    assert.ok(html.includes('<h1>' + escapeHtml(doctor.name) + '</h1>'));
+    assert.ok(html.includes(escapeHtml(doctor.paragraphs[0])));
+    assert.ok(html.includes(escapeHtml(doctor.qualifications[0])));
+    assert.ok(html.includes(escapeHtml(doctor.description)));
+    assert.ok(html.includes(escapeHtml(doctors.draftLabel)));
+  });
+}

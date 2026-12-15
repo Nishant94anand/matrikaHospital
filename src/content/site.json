@@ -56,24 +56,7 @@
     {
       "label": "Our Doctors",
       "href": "/doctors",
-      "children": [
-        {
-          "label": "Dr. Manjula",
-          "href": "/doctors/dr-manjula"
-        },
-        {
-          "label": "Dr. Uday Shankar Prasad",
-          "href": "/doctors/dr-uday-shankar-prasad"
-        },
-        {
-          "label": "Dr. Minal",
-          "href": "/doctors/dr-minal"
-        },
-        {
-          "label": "Dr. Rahul Kashyap",
-          "href": "/doctors/dr-rahul-kashyap"
-        }
-      ]
+      "children": []
     },
     {
       "label": "Services",

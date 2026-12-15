@@ -20,6 +20,11 @@ Adopt Option B: a doctors listing and a single reusable, data-driven doctor prof
 
 These are the initial planned routes; publish only approved profile content. The supplied Matrika Website PDF has detailed profiles for the first three doctors and a name-only entry for Rahul Kashyap. Obtain his approved profile before publication; do not invent missing details.
 
+## Directory and profile layout (owner-approved 2026-12-15)
+
+- Introduction, then vertically stacked Gynaecology and Orthopaedics groups, ordered Manjula/Minal and Uday/Rahul respectively. Two cards per group on wide screens; one at a time with horizontal scroll-snap on mobile. All cards open their dedicated profile, with a separate portrait-expansion control.
+- Shared profile template: portrait, role, qualifications, experience, biography and expertise. Local JSON preview with clearly marked illustrative images and draft text; do not fabricate Rahul's credentials. All institutional content must be approved before launch.
+
 ## Data and rendering
 
 - Use one structured doctor data collection (e.g., JSON) sourced from the institution's Google Drive, which will serve as a lightweight CMS-like content source.

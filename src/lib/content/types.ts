@@ -29,3 +29,16 @@ export type AboutSection = {
 export type AboutContent = {
   eyebrow: string; defaultSection: string; draftLabel: string; sections: Record<string, AboutSection>;
 };
+
+export type Doctor = {
+  slug: string; name: string; role: string; qualifications: string[];
+  experience: string; summary: string; description: string; image: MediaItem;
+  paragraphs: string[]; expertise: string[]; reviewNote: string;
+};
+export type DoctorGroup = { id: string; title: string; description: string; doctors: Doctor[] };
+export type DoctorsContent = {
+  title: string; description: string; eyebrow: string; intro: string; overviewLabel: string;
+  profileLabel: string; backLabel: string; expandLabel: string; previousLabel: string; nextLabel: string;
+  expertiseHeading: string; experienceHeading: string; qualificationsHeading: string; aboutHeading: string;
+  draftLabel: string; placeholderLabel: string; introNote: string; groups: DoctorGroup[];
+};

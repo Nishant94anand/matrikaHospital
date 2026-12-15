@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const site = read('src/content/site.json');
+const doctors = read('src/content/doctors.json');
+const doctorGroup = site.navigation.find(group => group.href === '/doctors');
+assert.deepEqual(doctorGroup.children, [], 'Doctor links must derive from doctors.json');
+doctorGroup.children = doctors.groups.flatMap(group => group.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })));
+
 const home = read('src/content/homepage.json');
 const config = read('src/content/config.json');
 const media = read('public/content/homepage-media.json');
@@ -74,4 +79,28 @@ test('homepage map configuration uses HTTPS and provides independent directions 
   assert.equal(directions.origin, 'https://www.google.com');
   assert.ok(directions.searchParams.get('query_place_id'));
   assert.ok(home.location.loadMapLabel && home.location.reloadMapLabel && home.location.mapHelp);
+});
+
+test('Doctors directory has ordered groups, unique routes and complete local preview content', () => {
+  assert.deepEqual(doctors.groups.map(group => group.id), ['gynaecology', 'orthopaedics']);
+  const requiredOrder = [['dr-manjula', 'dr-minal'], ['dr-uday-shankar-prasad', 'dr-rahul-kashyap']];
+  const slugs = doctors.groups.flatMap(group => group.doctors.map(doctor => doctor.slug));
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const [index, group] of doctors.groups.entries()) {
+    assert.ok(group.title && group.description);
+    assert.deepEqual(group.doctors.slice(0, 2).map(doctor => doctor.slug), requiredOrder[index]);
+    for (const doctor of group.doctors) {
+      assert.ok(/^[a-z0-9-]+$/.test(doctor.slug));
+      assert.ok(doctor.name && doctor.role && doctor.experience && doctor.summary && doctor.description && doctor.reviewNote);
+      assert.ok(doctor.qualifications.length && doctor.paragraphs.length);
+      assert.ok(Array.isArray(doctor.expertise));
+      assert.ok(doctor.image.alt && doctor.image.caption && doctor.image.width > 0 && doctor.image.height > 0);
+      assert.ok(existsSync(new URL('../public' + doctor.image.src, import.meta.url)), doctor.image.src);
+    }
+  }
+  const rahul = doctors.groups.flatMap(group => group.doctors).find(doctor => doctor.slug === 'dr-rahul-kashyap');
+  assert.ok(rahul.reviewNote.includes('IT IS NOT VERIFIED'));
+  assert.ok(rahul.qualifications.every(item => item.includes('awaiting confirmation')));
+  assert.equal(rahul.expertise.length, 0);
+  assert.ok(doctors.draftLabel.includes('DEV'));
 });

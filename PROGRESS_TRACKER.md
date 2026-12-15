@@ -32,7 +32,7 @@ Suggested new-session prompt:
 | About Us | All six pages implemented for development preview | JSON-backed content, shared sidebar/mobile navigation; static routing fix pushed |
 | Static route generation | Fixed in c66a1f1 | 8 top-level and 19 nested parameter sets checked against navigation; all 6 About Us nested routes included |
 | Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
-| Doctors | Navigation placeholders | Four profile routes exist; full page implementation pending |
+| Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
 | Services | Navigation placeholders | Six service routes exist; full page implementation pending |
 | Gallery | Navigation placeholders | Three gallery routes exist; full page implementation pending |
 | Contact Us and policies | Navigation placeholders | Shared contact details exist; dedicated page and approved policies pending |
@@ -117,6 +117,14 @@ The old shared parent layout generated parameters for sections without children 
 - Added `tests/static-export.test.mjs` and npm `postbuild` hook to check every configured route's exported HTML and About Us headings/aria-current markup. This is an export regression check, not a browser interaction test.
 - No content, shared UI or dependency changes were needed for the fix. Keep this pattern when implementing remaining sections.
 
+### Doctors directory and profiles — implemented (2026-12-15)
+
+- `/doctors` overview: introductory draft, vertically stacked Gynaecology (Dr. Manjula, Dr. Minal) and Orthopaedics (Dr. Uday Shankar Prasad, Dr. Rahul Kashyap) groups; two cards per group on wider screens (40rem+), one native swipe/scroll-snap card at a time on mobile with arrow controls and position counter. Each whole card links to a unique profile; independent expand button opens the existing image viewer, without navigating. The desktop sidebar remains mounted, with an All Doctors overview link; mobile uses the existing nested menu.
+- Four dedicated pages at the existing `/doctors/[slug]` URLs, one reusable profile template with portrait, role, qualifications, experience, biography and expertise. The `src/content/doctors.json` collection is the source for department order, profile data, photo paths, UI copy, sidebar/global menu and static route generation through the existing typed provider. Add records and rebuild; no new page component required.
+- Dr. Manjula, Dr. Minal and Dr. Uday text is adapted from the supplied PDF Doctors section (page 7); Dr. Rahul's name/group is supplied, but his actual qualifications, designation, experience and expertise are not known. His AI draft explicitly marks unknown fields pending and invents no credentials. Four original non-identifying SVG portrait placeholders, not photos or representations of the actual doctors. All profiles and intro remain DEV-marked pending institutional approval.
+- Static metadata, content tests and export checks for the overview and four profiles added. Canonical production URLs/sitemap and final CMS integration remain deferred until approved launch. Actual build/browser/deployment verification pending.
+- See `src/components/doctors/`, `public/media/doctors/`, [Doctors requirements](docs/requirements/DOCTORS.md) and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
+
 ## 6. Actual cloud deployment — Cloudflare Pages
 
 Owner completed the GitHub-integrated deployment on **2026-12-15** and confirmed that the website is running at [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/). This is a real hosted development site, not localhost. The configuration below was reviewed from the owner's Cloudflare setup screenshot before deployment.
@@ -186,7 +194,7 @@ npm run preview
 
 Existing route shells must not be mistaken for completed feature pages.
 
-- **Our Doctors:** `/doctors` plus Dr. Manjula, Dr. Uday Shankar Prasad, Dr. Minal and Dr. Rahul Kashyap profile routes. See [Doctors requirements](docs/requirements/DOCTORS.md), [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md), and supplied PDF. Confirm missing biographies, photos, credentials and institutional approval.
+- **Our Doctors:** implementation complete for development preview; confirm missing biographies, photos, credentials and institutional approval, especially Dr. Rahul Kashyap. See the Doctors implementation note below and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 - **Services:** Obstetrics & Gynaecology, IVF & Infertility, OBGYN USG & Imaging, Orthopaedics & Sports Injuries, Pharmacy – Dawa Ghar, Pathology. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md). Use verified content only.
 - **Gallery:** 35 Years of Healthcare, Diwali 2026 – Rangoli, Patient Stories. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md). Approved media and patient consent required.
 - **Contact Us:** dedicated page and enquiry functionality remain pending; shared preview contact block is implemented. See [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
@@ -200,7 +208,7 @@ Existing route shells must not be mistaken for completed feature pages.
 - [ ] Verify live Home and every About Us route (desktop/mobile, direct access, refresh, back/forward, navigation active state).
 - [ ] Run complete local content/type/build checks; generate and commit a verified dependency lockfile.
 - [ ] Review and approve actual homepage imagery, testimonials, institutional contact/map pin, About Us text and photographs; obtain approved Careers email.
-- [ ] Agree on next implementation slice with owner (Doctors is a natural candidate; follow owner priority).
+- [ ] Verify Doctors overview, grouped card swiping, image viewer, links, active sidebar and all four profiles; obtain approved portraits and Dr. Rahul's details. Agree on next implementation slice with owner.
 - [ ] Implement remaining page groups and approved CMS integration incrementally.
 - [ ] Complete NFR, privacy, accessibility, SEO, content and production launch checks; confirm domain ownership/DNS and explicit merge authorization.
 - [ ] Evaluate Workers and Node.js backend deployment options when Phase 2 is authorized.
@@ -215,6 +223,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Cloudflare Pages development site successfully deployed, as reported by owner; this handover tracker created |
 | 2026-12-15 | Responsive homepage media refined: one review on mobile, two on tablet, three on desktop; uncropped hero, 2.5-second rotation and shorter smooth crossfade |
 | 2026-12-15 | Mobile homepage map reliability: explicit frame sizing, near-viewport loading, manual reload and directions fallback |
+| 2026-12-15 | Doctors directory and four JSON-backed profiles implemented, with responsive cards and clearly marked portrait/content placeholders |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 

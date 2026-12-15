@@ -1,16 +1,27 @@
 import site from '@/content/site.json';
 import home from '@/content/homepage.json';
 import about from '@/content/about.json';
+import doctors from '@/content/doctors.json';
 import initialMedia from '../../../public/content/homepage-media.json';
 import config from '@/content/config.json';
-import type { SiteContent, HomeContent, HomeMedia, AboutContent } from './types';
+import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent } from './types';
 
 // Local build-time adapter. Keep UI independent from the storage location.
-export const getSiteContent = (): SiteContent => site;
+export const getDoctorsContent = (): DoctorsContent => doctors;
+export const getDoctor = (slug: string) => getDoctorsContent().groups.flatMap(group => group.doctors).find(doctor => doctor.slug === slug);
+
+// One source for the doctors directory, global menu, sidebar and route inventory.
+export const getSiteContent = (): SiteContent => ({
+  ...site,
+  navigation: site.navigation.map(group => group.href === '/doctors' ? {
+    ...group,
+    children: getDoctorsContent().groups.flatMap(department => department.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })))
+  } : group)
+});
 export const getHomeContent = (): HomeContent => home;
 export const getInitialHomeMedia = (): HomeMedia => initialMedia;
 export const getMediaConfig = () => config;
-export const getAllLinks = () => [...site.navigation.flatMap(group => [group, ...group.children]), ...site.policies];
+export const getAllLinks = () => { const content = getSiteContent(); return [...content.navigation.flatMap(group => [group, ...group.children]), ...content.policies]; };
 
 // Keep local JSON behind the same content-provider boundary as the homepage.
 export const getAboutContent = (): AboutContent => about;

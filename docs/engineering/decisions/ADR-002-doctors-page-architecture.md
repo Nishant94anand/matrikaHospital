@@ -19,7 +19,7 @@ The Doctors section must provide a consistent professional experience, support d
 
 Choose Option B with a shared Doctors layout and persistent left-side navigation.
 
-- Provide a doctors listing at /doctors, within the shared Doctors layout. The listing remains the overview; its exact card design and default selection are deferred.
+- Provide a doctors listing at /doctors, within the shared Doctors layout. Owner-approved 2026-12-15: brief introduction followed by vertically stacked groups (Gynaecology: Dr. Manjula, Dr. Minal; Orthopaedics: Dr. Uday Shankar Prasad, Dr. Rahul Kashyap). Two cards side by side on wider screens; mobile one card with native horizontal scroll-snap and arrows. Card links to its profile; an independent expand button opens the shared image viewer. Profile shows portrait, role, qualifications, experience, biography and expertise.
 - On desktop, display all published doctors' names in the left navigation pane, generated from the same approved CMS dataset as the profile routes. Do not hardcode individual names into navigation components.
 - Selecting a doctor updates the URL and active navigation item and replaces only the main content area with that doctor's profile (approved details, photographs and other profile content). Keep the sidebar and shared layout mounted during internal navigation, without a full document reload. Use smooth, restrained transitions.
 - Only the selected doctor's detailed profile is displayed; do not render all profiles as one long page. The overview may show summary cards linking to each profile.
@@ -71,6 +71,7 @@ The expected mixed data strategy is build-time rendering for SEO-critical conten
 ## Decision history
 
 - 2026-12-14: Accepted listing, reusable profile template and individual static URLs.
+- 2026-12-15: Owner approved grouped directory, responsive cards and independent image expansion. Implemented preview from local doctors.json; missing portraits/credentials explicitly marked, no invented clinical qualifications.
 - 2026-12-14: Revised with explicit user approval to add persistent left-side navigation and selected-doctor-only content rendering, consistent with ADR-004, ADR-005 and ADR-006. Existing route inventory and SEO decisions are retained.
 
 ## Deferred
