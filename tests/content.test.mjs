@@ -170,6 +170,8 @@ test('Gallery automatically discovers new photos, filters non-images, sorts natu
     assert.deepEqual(items.map(item=>item.src), ['/media/gallery/test/2-photo.jpg','/media/gallery/test/10-photo.JPG']);
     assert.equal(items[0].caption,'Two lines\nA sample story.');
     assert.equal(items[1].caption,'');
+    assert.equal(readAlbumImages({...album,captions:undefined},root).every(item=>item.caption===''),true);
+    assert.equal(readAlbumImages({...album,captions:{'2-photo.jpg':undefined}},root)[0].caption,'');
     assert.ok(items.every(item=>item.alt));
     writeFileSync(join(folder,'3 new photo.webp'),'fixture');
     items = readAlbumImages(album,root);

@@ -67,7 +67,8 @@ export type ServicesContent = {
 
 export type GalleryAlbum = {
   slug: string; name: string; description: string; folder: string; draft: boolean;
-  captions?: Record<string, { alt?: string; caption?: string }>;
+  // Filename metadata is sparse; an image need not have a caption entry.
+  captions?: Partial<Record<string, { alt?: string; caption?: string }>>;
 };
 export type GalleryContent = {
   title: string; eyebrow: string; description: string; intro: string;
