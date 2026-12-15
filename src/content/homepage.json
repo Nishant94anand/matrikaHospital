@@ -12,6 +12,9 @@
     "intro": "Visit Matrika – Manjula Nursing Home",
     "directionsLabel": "Open Google Maps",
     "embedTitle": "Hospital location on Google Maps",
+    "loadMapLabel": "Load map",
+    "reloadMapLabel": "Reload map",
+    "mapHelp": "Map not displaying? Reload or open Google Maps below.",
     "previewNote": "Address and phone match the public Maps listing. Confirm institutional details and embedded map pin before publication."
   },
   "testimonials": {

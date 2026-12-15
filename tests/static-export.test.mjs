@@ -24,3 +24,11 @@ for (const { href } of [{ href: '/about' }, ...aboutLinks]) {
     assert.ok(html.includes('aria-current="page"'), href);
   });
 }
+
+test('homepage static export includes map address, manual load control and directions fallback', () => {
+  const html = exportHtml('/');
+  const home = JSON.parse(read('src/content/homepage.json'));
+  assert.ok(html.includes(escapeHtml(home.location.loadMapLabel)));
+  assert.ok(html.includes(escapeHtml(site.address)));
+  assert.ok(html.includes('href="' + escapeHtml(site.directionsUrl) + '"'));
+});

@@ -14,7 +14,7 @@ export type SiteContent = {
 export type HomeContent = {
   title: string; description: string;
   hero: { heading: string; intervalMs: number; empty: string; loading: string };
-  location: { heading: string; intro: string; directionsLabel: string; embedTitle: string; previewNote: string };
+  location: { heading: string; intro: string; directionsLabel: string; embedTitle: string; loadMapLabel: string; reloadMapLabel: string; mapHelp: string; previewNote: string };
   testimonials: { heading: string; intro: string; empty: string; moreLabel: string; loading: string };
   mediaError: string; retryLabel: string;
 };

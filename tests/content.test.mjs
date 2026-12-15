@@ -63,3 +63,15 @@ test('Careers remains email-only and does not invent a recipient', () => {
   assert.ok(email.heading && email.label && email.subject && email.pending);
   assert.ok(email.recipient === null || /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email.recipient));
 });
+
+test('homepage map configuration uses HTTPS and provides independent directions and recovery copy', () => {
+  const embed = new URL(site.mapEmbedUrl);
+  const directions = new URL(site.directionsUrl);
+  assert.equal(embed.origin, 'https://www.google.com');
+  assert.equal(embed.pathname, '/maps');
+  assert.equal(embed.searchParams.get('output'), 'embed');
+  assert.ok(embed.searchParams.get('q'));
+  assert.equal(directions.origin, 'https://www.google.com');
+  assert.ok(directions.searchParams.get('query_place_id'));
+  assert.ok(home.location.loadMapLabel && home.location.reloadMapLabel && home.location.mapHelp);
+});
