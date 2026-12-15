@@ -14,7 +14,7 @@ test('navigation is unique and all children belong to their section', () => {
 });
 test('local manifest and all media paths are valid', () => {
   assert.equal(config.homepageMediaUrl, '/content/homepage-media.json');
-  assert.ok(home.hero.intervalMs > 0);
+  assert.ok(home.hero.intervalMs >= 2000 && home.hero.intervalMs <= 3000, 'Hero should advance every 2–3 seconds');
   for (const items of [media.hero, media.testimonials]) {
     assert.equal(new Set(items.map(item => item.id)).size, items.length);
     for (const item of items) {

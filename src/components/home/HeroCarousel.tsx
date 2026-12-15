@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { HomeContent, MediaItem } from '@/lib/content/types';
 import ImageViewer from '@/components/media/ImageViewer';
 import MediaImage from '@/components/media/MediaImage';
@@ -13,6 +13,10 @@ export default function HeroCarousel({ items, copy }: { items: MediaItem[]; copy
   const index = Math.max(0, items.findIndex(item => item.id === selection.id));
   const current = items[index];
   const count = items.length;
+  // Size the narrow-screen frame once per collection, not per slide, so the
+  // full photo remains visible without layout jumps during crossfades.
+  const firstRatio = items[0] ? items[0].width / items[0].height : 2.4;
+  const narrowRatio = Math.min(2.4, Math.max(4 / 3, firstRatio));
   const previous = selection.previous && selection.previous.id !== current?.id ? selection.previous : undefined;
 
   // Keep the outgoing image visible until the incoming image is decoded.
@@ -63,7 +67,7 @@ export default function HeroCarousel({ items, copy }: { items: MediaItem[]; copy
     // Pause when keyboard focus enters, not continuously while focus is retained.
     if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(':focus-visible')) { request.current += 1; setPaused(true); }
   }}>
-    <div className="hero-frame" onPointerEnter={event => { if (event.pointerType === 'mouse') { request.current += 1; setHover(true); } }} onPointerLeave={() => setHover(false)}>
+    <div className="hero-frame" style={{ '--hero-narrow-ratio': narrowRatio } as CSSProperties} onPointerEnter={event => { if (event.pointerType === 'mouse') { request.current += 1; setHover(true); } }} onPointerLeave={() => setHover(false)}>
       <button type="button" className="hero-image-button" aria-label={'Expand ' + current.caption} onClick={openViewer}>
         {[...(previous ? [previous] : []), current].map(item => {
           const active = item.id === current.id;

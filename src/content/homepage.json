@@ -3,7 +3,7 @@
   "description": "Matrika – Manjula Nursing Home, Samastipur, Bihar.",
   "hero": {
     "heading": "A glimpse of Matrika",
-    "intervalMs": 5000,
+    "intervalMs": 2500,
     "empty": "Hospital photographs will appear here.",
     "loading": "Loading photographs…"
   },

@@ -29,7 +29,7 @@ Keep the landing page clean, professional, responsive and consistent with the ap
 - Clicking or tapping the current photograph opens an expanded viewer at that exact photograph, preserving its aspect ratio. Reuse the Gallery viewer experience defined in ADR-006, with Previous/Next arrow controls and a close action returning to the carousel.
 - Pause autoplay while the expanded viewer is open; do not move the selected image unexpectedly. Respect reduced-motion preferences and provide accessible keyboard/touch controls.
 - Use a responsive, stable image display area to minimize layout shifts; do not distort photos. A wide desktop presentation and less wide mobile presentation are the design direction.
-- Illustrative defaults discussed: five-second rotation, crossfade, approximately 2.4:1 desktop and 4:3 mobile aspect ratios. These are adjustable design parameters, not fixed acceptance criteria. Mobile swipe is an enhancement to evaluate.
+- Owner-approved refinement (2026-12-15): 2.5-second rotation with a smooth 550ms crossfade, preserving pause/reduced-motion and decode-before-display behavior. Preserve the full image using contain sizing; wide desktop frame, responsive stable narrow-screen frame based on the first image's aspect ratio (bounded 4:3–2.4:1). Mixed aspect ratios may leave neutral space. Dedicated mobile crops are optional, not required. Mobile hero swipe is an enhancement to evaluate.
 
 The draft's indicative photograph counts (5–6 good UHD photographs and 4–5 photographs with patients) are content guidance, not a hardcoded limit or requirement to publish identifiable patient photographs.
 
@@ -45,7 +45,7 @@ The draft's indicative photograph counts (5–6 good UHD photographs and 4–5 p
 
 - Display institution-approved screenshots of Google reviews from a separate configured Drive folder, below the map section. Do not fabricate reviews, ratings or patient experiences.
 - Use a responsive screenshot-card carousel with manual Previous/Next navigation and expanded viewing on click/tap. Reuse the shared image viewer where appropriate; make review screenshots readable without distortion or cropping important text.
-- Proposed desktop arrangement: up to three visible screenshots; mobile: one visible screenshot. Prefer manual navigation so visitors can read at their own pace. Exact card sizes and layout remain adjustable.
+- Owner-approved refinement (2026-12-15): show exactly one screenshot card at a time at every viewport size, with horizontal touch/trackpad scrolling and snap-to-card, Previous/Next buttons and click/tap-to-expand. Prefer manual navigation so visitors can read at their own pace.
 - Include a link to the verified Google review listing so users can see more reviews. This is a curated set, not a live review feed or a representation of all reviews.
 - The draft's 3–4 screenshots are indicative initial content, not a hardcoded limit.
 - Before publishing, verify applicable Google terms, permissions and appropriate reviewer/patient consent. Redact sensitive information when appropriate. If screenshots cannot be published with suitable rights and privacy safeguards, defer their publication and seek an approved alternative.

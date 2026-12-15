@@ -65,9 +65,9 @@ Route: [Home /](https://matrika-hospital-dev.pages.dev/).
 
 | Module | Implemented behavior |
 | --- | --- |
-| Hero carousel | Full-bleed image showcase, 5-second interval, arrows, pagination dots, Play/Pause, expansion to image viewer; next image pre-decoding and outgoing-image crossfade; mouse hover pause and explicit Play resume fix; reduced-motion handling |
+| Hero carousel | Full-bleed image showcase with uncropped aspect-preserving images and a responsive stable frame, 2.5-second interval, 550ms crossfade, arrows, pagination dots, Play/Pause, expansion to image viewer; next image pre-decoding and outgoing-image crossfade; mouse hover pause and explicit Play resume fix; reduced-motion handling |
 | Find Us | Lazy Google Maps iframe, institutional name, preview address/phone, directions button and confirmation note |
-| Testimonials | Horizontally scrollable review-image cards, previous/next controls, expanded image viewer, link to Google reviews |
+| Testimonials | One full-width review card at a time on mobile, tablet and desktop; native horizontal swipe/trackpad scroll-snap, previous/next controls, position counter, keyboard arrows, expanded image viewer, link to Google reviews |
 | Shared image viewer | Native dialog, previous/next navigation, keyboard arrows, Escape/close, focus restoration |
 | Media refresh | Validated same-origin JSON manifest; initial local fallback, fetch timeout, error notice and Retry; optional refresh interval (currently 0, fetch once per page entry) |
 
@@ -78,6 +78,10 @@ Current media is illustrative: three local hero SVGs and three review placeholde
 Preview contact information from public listing: Azad Nagar Rd, Azad Nagar, Samastipur, Bihar 848101, India; +91 99347 43577. Google place ID: `ChIJu73VKJuQ7TkRYLZwC3KyXcU`. Institutional confirmation and visual verification of the iframe's exact pin are outstanding. Email/social links remain pending.
 
 See [local homepage preview notes](docs/engineering/LOCAL_HOMEPAGE_PREVIEW.md), [contact source notes](docs/engineering/CONTACT_SOURCE_NOTES.md) and [ADR-009](docs/engineering/decisions/ADR-009-homepage-architecture-and-media-showcase.md).
+
+### Responsive media refinement (2026-12-15)
+
+Owner requested one testimonial photo at a time on every screen, swipe/arrow navigation and click-to-expand; mobile hero photos must not be cropped and rotation should be faster. Implemented native full-width scroll-snap cards, no multi-column breakpoint overrides, position counter and keyboard arrows. Hero uses contain sizing with a stable narrow-screen frame based on the first photo's aspect ratio (bounded between 4:3 and 2.4:1); desktop retains its wide frame. The current 1440×600 images fit without side cropping. Mixed aspect ratios may show neutral letterboxing; separate mobile images are optional, not required. For a taller mobile hero use approved 4:3 or 3:2 compositions in a future mobile-specific asset variant if needed; no second asset contract introduced. Rotation is configured at 2500ms with a 550ms crossfade, still waiting for incoming decode and preserving pause/reduced-motion behavior. Expanded viewer controls sit below the image on narrow screens to maximize image width. Full responsive/browser interaction verification and Cloudflare redeployment status remain pending.
 
 ## 5. About Us — implemented
 
@@ -205,6 +209,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Header/logo/contact and carousel refinements; Phase 2 hybrid storage direction recorded; About Us implemented and documented |
 | 2026-12-15 | Nested static routing failure diagnosed and fixed; export regression test added (c66a1f1) |
 | 2026-12-15 | Cloudflare Pages development site successfully deployed, as reported by owner; this handover tracker created |
+| 2026-12-15 | Responsive homepage media refined: single-review carousel on all screens, uncropped hero, 2.5-second rotation and shorter smooth crossfade |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 
