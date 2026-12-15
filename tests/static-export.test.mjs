@@ -137,3 +137,14 @@ for (const album of gallery.albums) {
     assert.equal((html.match(/<figcaption>/g) ?? []).length,items.filter(item=>item.caption).length);
   });
 }
+
+test('Homepage carousel has pagination and playback controls without a visible slide caption', () => {
+  const html = exportHtml('/');
+  const media = JSON.parse(read('public/content/homepage-media.json'));
+  assert.ok(!html.includes('class="hero-caption"'));
+  if (media.hero.length > 1) {
+    assert.ok(html.includes('class="container hero-controls"'));
+    assert.ok(html.includes('class="slide-dots"'));
+    assert.ok(html.includes('aria-label="Pause slideshow"'));
+  }
+});

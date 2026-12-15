@@ -79,10 +79,8 @@ export default function HeroCarousel({ items, copy }: { items: MediaItem[]; copy
       {count > 1 && <><button type="button" className="hero-arrow previous" aria-label="Previous photograph" onClick={() => select(index - 1)}>‹</button><button type="button" className="hero-arrow next" aria-label="Next photograph" onClick={() => select(index + 1)}>›</button></>}
       <button type="button" className="expand-button" aria-label="Expand photograph" onClick={openViewer}>⤢</button>
     </div>
-    <div className="container hero-controls">
-      <span className="hero-caption">{current.caption}</span>
-      {count > 1 && <><div className="slide-dots" aria-label="Choose photograph">{items.map((item, i) => <button key={item.id} type="button" aria-label={'Photograph ' + (i + 1)} aria-current={i === index ? 'true' : undefined} onClick={() => select(i)}><span/></button>)}</div><button type="button" className="text-button" onClick={togglePlayback} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button></>}
-    </div>
+    {count > 1 && <div className="container hero-controls"><div className="slide-dots" aria-label="Choose photograph">{items.map((item, i) => <button key={item.id} type="button" aria-label={'Photograph ' + (i + 1)} aria-current={i === index ? 'true' : undefined} onClick={() => select(i)}><span/></button>)}</div><button type="button" className="text-button" onClick={togglePlayback} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button>
+    </div>}
     {viewer !== null && items[viewer] && <ImageViewer items={items} index={viewer} onChange={next => {setViewer(next); setSelection({ id: items[next].id, previous: current });}} onClose={() => setViewer(null)}/>}
   </section>;
 }

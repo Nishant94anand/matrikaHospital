@@ -140,6 +140,10 @@ The old shared parent layout generated parameters for sections without children 
 - `src/content/gallery.json` defines album names, descriptions, folders, ordering and optional filename-keyed `captions` (alt and/or caption). `src/lib/content/gallery-files.mjs` discovers direct image files at build time, naturally sorted by filename, supported JPEG/PNG/WebP/AVIF/GIF/SVG, ignores hidden files, directories and unsupported types. Adding/removing a photo requires commit/push and rebuild, not code or JSON change. Captions are optional and shown only when nonempty, both below thumbnail and in expanded viewer. Optional alt metadata recommended for approved photographs. No client-side filesystem access, runtime server or API. Full-size images currently lazy-loaded; separate optimized thumbnails deferred.
 - Six original illustrative SVGs per album (18 total), clearly DEV-marked, no actual event/patient photos or fictional testimonials. Replace with approved photos and consent before launch. Only direct files in configured folder are discovered. Tests cover discovery after file addition/removal, order, format filtering, captions, empty folder and route exports. Actual build and browser verification pending.
 
+### Homepage carousel control stability (2026-12-15)
+
+Owner observed pagination dots shifting as slide captions changed length. Removed the visible hero caption below the carousel; retained caption metadata for accessibility and the expanded viewer. Pagination is centered in a symmetric three-column CSS grid independently of slide content, with a fixed-width Play/Pause control on the right. No empty controls row for a single slide. Applies to desktop and mobile; existing 2500ms rotation, 550ms decoded crossfade, arrows, reduced-motion and viewer behavior unchanged. Static-export regression check added; browser and Cloudflare build confirmation pending.
+
 ### Gallery build incident (2026-12-15)
 
 Cloudflare build of cd7c856 compiled but failed TypeScript TS2322 in provider.ts: imported JSON infers absent caption filename keys as optional undefined properties across album variants. Fixed GalleryAlbum.captions to use Partial<Record<string, ...>>, accurately representing sparse metadata without casts or relaxed TypeScript settings. The loader already handles absent entries. Added regression checks for absent caption maps and undefined keys. A targeted local TypeScript 5.8.3 reproduction failed with the old type and passed with the fixed type; full Next.js/Cloudflare build confirmation remains pending.
@@ -257,8 +261,10 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Contact Us Option B desktop layout: independent left contact pane, map/address and WhatsApp in main column; narrow layout retained |
 | 2026-12-15 | Services overview and six JSON-backed service pages implemented with expandable illustrative media |
 | 2026-12-15 | Gallery overview, three folder-driven albums, optional photo stories and swipe-enabled viewer implemented |
+| 2026-12-15 | Homepage hero caption removed; pagination centered independently of slide text and fixed-width playback control |
 | 2026-12-15 | Cloudflare gallery build TS2322 fixed: sparse optional caption keys modeled with Partial<Record>; targeted TypeScript reproduction passes |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 
 **Maintenance rule:** Update this tracker when implementation, branch, deployment configuration, QA evidence, approvals or outstanding work changes. Keep it factual and concise enough to onboard a new session without redoing completed work.
+
