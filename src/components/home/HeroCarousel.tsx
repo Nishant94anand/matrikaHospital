@@ -1,17 +1,35 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { HomeContent, MediaItem } from '@/lib/content/types';
 import ImageViewer from '@/components/media/ImageViewer';
 import MediaImage from '@/components/media/MediaImage';
 
 export default function HeroCarousel({ items, copy }: { items: MediaItem[]; copy: HomeContent['hero'] }) {
-  const [selectedId, setSelectedId] = useState(items[0]?.id);
+  const [selection, setSelection] = useState<{ id?: string; previous?: MediaItem }>({ id: items[0]?.id });
+  const request = useRef(0);
   const [paused, setPaused] = useState(false);
   const [viewer, setViewer] = useState<number | null>(null);
   const [hover, setHover] = useState(false);
-  const index = Math.max(0, items.findIndex(item => item.id === selectedId));
+  const index = Math.max(0, items.findIndex(item => item.id === selection.id));
   const current = items[index];
   const count = items.length;
+  const previous = selection.previous && selection.previous.id !== current?.id ? selection.previous : undefined;
+
+  // Keep the outgoing image visible until the incoming image is decoded.
+  // Only the current and outgoing slides are rendered; prefetch just the next one.
+  const select = useCallback(async (next: number) => {
+    if (count < 2) return;
+    const target = items[(next + count) % count];
+    const ticket = ++request.current;
+    if (!target || target.id === current?.id) return;
+    const image = new Image();
+    image.src = target.src;
+    try { await image.decode(); } catch { /* MediaImage handles unavailable assets. */ }
+    if (ticket !== request.current) return;
+    setSelection({ id: target.id, previous: current });
+  }, [count, items, current]);
+
+  useEffect(() => () => { request.current += 1; }, [items]);
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Respect reduced motion by default; an explicit Play action can still opt in.
@@ -21,39 +39,46 @@ export default function HeroCarousel({ items, copy }: { items: MediaItem[]; copy
   }, []);
   useEffect(() => {
     if (count < 2 || paused || hover || viewer !== null) return;
-    const timer = window.setTimeout(() => setSelectedId(items[(index + 1) % count]?.id), copy.intervalMs);
+    const timer = window.setTimeout(() => { void select(index + 1); }, copy.intervalMs);
     return () => window.clearTimeout(timer);
-  }, [items, index, count, paused, hover, viewer, copy.intervalMs]);
+  }, [index, count, paused, hover, viewer, copy.intervalMs, select]);
   useEffect(() => {
     if (count < 2) return;
     const next = new Image(); next.src = items[(index + 1) % count].src;
+    void next.decode().catch(() => {});
   }, [items, index, count]);
-  function select(next: number) { setSelectedId(items[(next + count) % count]?.id); }
   function togglePlayback() {
     if (paused) {
       // Explicit Play wins over a previous hover pause, even while the button retains focus.
       setHover(false);
       setPaused(false);
     } else {
+      request.current += 1;
       setPaused(true);
     }
   }
-  if (!current) return <section className="container hero-section" aria-label={copy.heading}><div className="empty-media">{copy.empty}</div></section>;
-  return <section className="container hero-section" aria-label={copy.heading} onFocusCapture={event => {
+  function openViewer() { request.current += 1; setViewer(index); }
+  if (!current) return <section className="hero-section" aria-label={copy.heading}><div className="empty-media">{copy.empty}</div></section>;
+  return <section className="hero-section" aria-label={copy.heading} onFocusCapture={event => {
     // Pause when keyboard focus enters, not continuously while focus is retained.
-    if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(':focus-visible')) setPaused(true);
+    if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(':focus-visible')) { request.current += 1; setPaused(true); }
   }}>
-    <div className="hero-frame" onPointerEnter={event => { if (event.pointerType === 'mouse') setHover(true); }} onPointerLeave={() => setHover(false)}>
-      <button type="button" className="hero-image-button" aria-label={'Expand ' + current.caption} onClick={() => setViewer(index)}>
-        <MediaImage key={current.id + current.src} item={current} eager={index === 0} className="hero-image"/>
+    <div className="hero-frame" onPointerEnter={event => { if (event.pointerType === 'mouse') { request.current += 1; setHover(true); } }} onPointerLeave={() => setHover(false)}>
+      <button type="button" className="hero-image-button" aria-label={'Expand ' + current.caption} onClick={openViewer}>
+        {[...(previous ? [previous] : []), current].map(item => {
+          const active = item.id === current.id;
+          return <span key={item.id + item.src} className={'hero-layer' + (active ? ' hero-layer-active' : '')} aria-hidden={!active}>
+            <MediaImage item={item} eager className="hero-image"/>
+          </span>;
+        })}
       </button>
       {count > 1 && <><button type="button" className="hero-arrow previous" aria-label="Previous photograph" onClick={() => select(index - 1)}>‹</button><button type="button" className="hero-arrow next" aria-label="Next photograph" onClick={() => select(index + 1)}>›</button></>}
-      <button type="button" className="expand-button" aria-label="Expand photograph" onClick={() => setViewer(index)}>⤢</button>
+      <button type="button" className="expand-button" aria-label="Expand photograph" onClick={openViewer}>⤢</button>
     </div>
-    <div className="hero-controls">
+    <div className="container hero-controls">
       <span className="hero-caption">{current.caption}</span>
       {count > 1 && <><div className="slide-dots" aria-label="Choose photograph">{items.map((item, i) => <button key={item.id} type="button" aria-label={'Photograph ' + (i + 1)} aria-current={i === index ? 'true' : undefined} onClick={() => select(i)}><span/></button>)}</div><button type="button" className="text-button" onClick={togglePlayback} aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button></>}
     </div>
-    {viewer !== null && items[viewer] && <ImageViewer items={items} index={viewer} onChange={next => {setViewer(next); setSelectedId(items[next].id);}} onClose={() => setViewer(null)}/>}
+    {viewer !== null && items[viewer] && <ImageViewer items={items} index={viewer} onChange={next => {setViewer(next); setSelection({ id: items[next].id, previous: current });}} onClose={() => setViewer(null)}/>}
   </section>;
 }
