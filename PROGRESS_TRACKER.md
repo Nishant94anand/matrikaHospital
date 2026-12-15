@@ -33,7 +33,7 @@ Suggested new-session prompt:
 | Static route generation | Fixed in c66a1f1 | 8 top-level and 19 nested parameter sets checked against navigation; all 6 About Us nested routes included |
 | Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
 | Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
-| Services | Navigation placeholders | Six service routes exist; full page implementation pending |
+| Services | Implemented for development preview | Linked overview and six data-driven detail pages; service scope and photos awaiting approval |
 | Gallery | Navigation placeholders | Three gallery routes exist; full page implementation pending |
 | Contact Us | Implemented for development preview | Clickable map, address, email, telephone and WhatsApp; temporary contacts pending replacement |
 | Policies | Navigation placeholders | Approved policy text pending |
@@ -126,6 +126,13 @@ The old shared parent layout generated parameters for sections without children 
 - Static metadata, content tests and export checks for the overview and four profiles added. Canonical production URLs/sitemap and final CMS integration remain deferred until approved launch. Actual build/browser/deployment verification pending.
 - See `src/components/doctors/`, `public/media/doctors/`, [Doctors requirements](docs/requirements/DOCTORS.md) and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 
+### Services overview and details — implemented (2026-12-15)
+
+- `/services` contains an introductory quality/compassion statement and simple linked list with six summaries; each anchor and shared desktop sidebar entry leads to the same existing dedicated static route. All Services overview link; nested mobile menu, active navigation and shared layout reused.
+- Six detail pages rendered by one template: heading, introductory text, two expandable illustrations, grouped care descriptions, editorial review note and Contact Us link. Two-column image/care grid on wider screens; stacked on phones. All content and media references from `src/content/services.json`, also the source for service menu, footer and route generation through the typed provider. No new library or runtime API.
+- PDF-derived drafts: IVF/infertility (p. 9), orthopaedics (p. 10), obstetrics/gynaecology (mission and doctor bios, pp. 4, 7), fetal ultrasound reference (p. 2). Imaging additional details, pharmacy and pathology are explicitly DEV drafts; no unverified equipment, licence, accreditation, stock, outcome or test-menu claims. Advanced andrology availability remains in-house or partner as stated in the source, pending confirmation. Twelve original SVG illustrations are not real facility/patient photographs. Replace with approved photos and verify service scope before launch.
+- Content/export regression tests extended; actual Next.js build and responsive browser verification pending. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md).
+
 ### Contact Us — implemented (2026-12-15)
 
 - Owner-approved desktop refinement (Option B): at 64rem (1024px) and wider, use the full existing site container with a standalone contact-information pane styled like the inner-page sidebar on the left (email, telephone), and map/address plus WhatsApp CTA on the right. This is not the shared navigation sidebar. Below 64rem retain the previous stacked layout, spacing and contact order. No link destinations, map behavior, privacy copy or DEV contacts changed. Future Phase 2 enquiry form remains deferred; the main column can accommodate it.
@@ -205,7 +212,7 @@ npm run preview
 Existing route shells must not be mistaken for completed feature pages.
 
 - **Our Doctors:** implementation complete for development preview; confirm missing biographies, photos, credentials and institutional approval, especially Dr. Rahul Kashyap. See the Doctors implementation note below and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
-- **Services:** Obstetrics & Gynaecology, IVF & Infertility, OBGYN USG & Imaging, Orthopaedics & Sports Injuries, Pharmacy – Dawa Ghar, Pathology. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md). Use verified content only.
+- **Services:** overview and six detail pages implemented for development preview. Review service descriptions and approve actual photographs, particularly imaging, pharmacy and pathology scope; verify all six routes. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md).
 - **Gallery:** 35 Years of Healthcare, Diwali 2026 – Rangoli, Patient Stories. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md). Approved media and patient consent required.
 - **Contact Us:** direct-contact page implemented; confirm final official email/WhatsApp, map pin and phone, and verify link behavior. No Phase 1 enquiry form. First-party SQL enquiry management is Phase 2 per revised [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
 - **CMS:** ADR-003's Phase 1 Google Drive/Sheets approach remains accepted but deferred in this implementation slice. No Drive integration, serverless proxy, API keys or database provisioned. Preserve the typed content boundary. A future same-origin endpoint can return the homepage media manifest contract without exposing credentials.
@@ -237,6 +244,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Doctors directory and four JSON-backed profiles implemented, with responsive cards and clearly marked portrait/content placeholders |
 | 2026-12-15 | Contact Us direct-contact page implemented; enquiry capture deferred to first-party Phase 2 SQL/admin portal |
 | 2026-12-15 | Contact Us Option B desktop layout: independent left contact pane, map/address and WhatsApp in main column; narrow layout retained |
+| 2026-12-15 | Services overview and six JSON-backed service pages implemented with expandable illustrative media |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 

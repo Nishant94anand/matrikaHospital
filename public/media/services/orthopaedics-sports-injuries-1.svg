@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Bone and joint care illustration placeholder">
+<rect width="960" height="600" fill="#f2f8f7"/>
+<circle cx="480" cy="290" r="238" fill="#fff" opacity=".65"/><circle cx="120" cy="120" r="70" fill="#70adad" opacity=".12"/><circle cx="840" cy="440" r="94" fill="#9788a9" opacity=".12"/>
+<path d="M325 179c-36-42-96 9-60 48l122 109c-24 39 17 78 50 48 23 38 76 13 61-25l-121-126c20-39-22-80-52-54Z" fill="#fff" stroke="#326d6b" stroke-width="9"/><path d="M535 192l112 142" stroke="#9788a9" stroke-width="65" stroke-linecap="round"/><circle cx="592" cy="267" r="60" fill="#f5f2f8" stroke="#665573" stroke-width="8"/><path d="M570 267h44m-22-22v44" stroke="#665573" stroke-width="8" stroke-linecap="round"/>
+<text x="480" y="515" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="600" fill="#326d6b">Bone and joint care</text>
+<text x="480" y="553" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#665573">DEV · ILLUSTRATIVE PLACEHOLDER</text></svg>

@@ -34,7 +34,7 @@ The following routes are the implementation baseline discussed for the initial s
 | Pharmacy — Dawa Ghar | /services/pharmacy |
 | Pathology | /services/pathology |
 
-The /services entry route is intended as a services overview within the same shared layout, with links to each service. Its exact content and whether a default service is selected are deferred until detailed page design. Individual service pages remain independently addressable in either case.
+The /services entry route is a services overview within the same shared layout. Owner-approved 2026-12-15: introductory write-up followed by a simple list of crawlable links and brief summaries, no default service selection. An All Services sidebar link returns to the overview. Each list entry and sidebar entry opens the same dedicated service route. Detail pages use one template with introductory copy, expandable photographs/DEV illustrations, grouped care areas, review note and a Contact Us link. Individual service pages remain independently addressable in either case.
 
 Seven public routes do not mean seven independent page implementations: use the common Services layout, overview and one reusable service detail template.
 
@@ -68,6 +68,6 @@ If Next.js App Router and static export are selected, app/services/layout.tsx ca
 
 ## Deferred
 
-Detailed service content, exact data schema, overview/default selection, imagery, individual service layout, doctor cross-linking, visual styling and frontend framework approval remain open.
+Final approved service wording, real photographs, precise facility availability, doctor cross-linking and future CMS integration remain open. The local JSON preview uses the existing Next.js stack and common sidebar. No unverified facility or outcome claims are approved by the preview.
 
-Documentation only; no application code, CMS configuration or deployment changes.
+2026-12-15 implementation: local JSON-backed overview and six service routes; twelve clearly labeled illustrative assets. Content and export tests added. Production publication approval and live/browser verification remain pending.

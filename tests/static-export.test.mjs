@@ -8,6 +8,11 @@ const doctors = JSON.parse(read('src/content/doctors.json'));
 const doctorGroup = site.navigation.find(group => group.href === '/doctors');
 assert.deepEqual(doctorGroup.children, [], 'Doctor links must derive from doctors.json');
 doctorGroup.children = doctors.groups.flatMap(group => group.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })));
+const services = JSON.parse(read('src/content/services.json'));
+const serviceGroup = site.navigation.find(group => group.href === '/services');
+assert.deepEqual(serviceGroup.children, [], 'Service links must derive from services.json');
+serviceGroup.children = services.services.map(service => ({ label: service.name, href: '/services/' + service.slug }));
+
 
 const about = JSON.parse(read('src/content/about.json'));
 const allLinks = [...site.navigation.flatMap(group => [group, ...group.children]), ...site.policies];
@@ -81,3 +86,24 @@ test('Contact Us static export has ordered direct-contact links and no enquiry f
   if (site.preview.enabled) assert.ok(html.includes(escapeHtml(contact.devNotice)));
   assert.ok(!/<form(?:\s|>)/i.test(html), 'No website enquiry submission form in Phase 1');
 });
+
+test('Services overview contains the correct heading and all crawlable service links', () => {
+  const html = exportHtml('/services');
+  assert.ok(html.includes('<h1>' + escapeHtml(services.title) + '</h1>'));
+  for (const service of services.services) {
+    assert.ok(html.includes('href="/services/' + service.slug + '/"'), service.slug);
+    assert.ok(html.includes(escapeHtml(service.summary)), service.slug);
+  }
+});
+for (const service of services.services) {
+  test('Service detail exports unique heading, content and media: ' + service.slug, () => {
+    const html = exportHtml('/services/' + service.slug);
+    assert.ok(html.includes('<h1>' + escapeHtml(service.name) + '</h1>'));
+    assert.ok(html.includes(escapeHtml(service.paragraphs[0])));
+    assert.ok(html.includes(escapeHtml(service.areas[0].title)));
+    assert.ok(html.includes(escapeHtml(service.description)));
+    assert.ok(html.includes(escapeHtml(services.draftLabel)));
+    for (const image of service.images) assert.ok(html.includes('src="' + escapeHtml(image.src) + '"'));
+    assert.ok(html.includes('href="/contact/"'));
+  });
+}

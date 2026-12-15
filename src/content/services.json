@@ -1,0 +1,305 @@
+{
+  "title": "Our Services",
+  "eyebrow": "Care for every stage of life",
+  "description": "Explore the medical services and patient care at Matrika – Manjula Nursing Home, Samastipur.",
+  "intro": "At Matrika – Manjula Nursing Home, we aspire to bring high standards of healthcare closer to our community. Our approach combines clinical expertise, compassionate attention and ethical medical practice, with the needs and dignity of each patient at the centre of care.",
+  "paragraph": "From safe motherhood and reproductive health to orthopaedic care and diagnostic support, we aim to help patients and their families access appropriate medical guidance and treatment close to home.",
+  "overviewLabel": "All Services",
+  "listHeading": "Explore our services",
+  "listIntro": "Select a service to learn more about its scope and approach to patient care.",
+  "backLabel": "All Services",
+  "detailsHeading": "Areas of care",
+  "mediaHeading": "A closer look",
+  "expandLabel": "Expand illustration",
+  "contactHeading": "Need more information?",
+  "contactText": "Contact our team to discuss your enquiry, confirm available services and plan your visit.",
+  "contactLabel": "Contact Us",
+  "draftLabel": "DEV · Service content awaiting institutional approval",
+  "overviewNote": "DEV · Introductory copy and service descriptions require review. Illustrations are placeholders, not photographs of actual hospital facilities. Availability and exact scope must be confirmed before publication.",
+  "services": [
+    {
+      "slug": "obstetrics-gynaecology",
+      "name": "Obstetrics & Gynaecology",
+      "summary": "Compassionate women's healthcare, from pregnancy and childbirth to general gynaecological concerns.",
+      "description": "Explore maternity, obstetric and gynaecological care at Matrika in Samastipur.",
+      "lead": "Supporting women through every stage of life, with a focus on safe motherhood and respectful, individualised care.",
+      "paragraphs": [
+        "Matrika's institutional mission places maternal health and safe motherhood at the heart of its work. Care is guided by each woman's clinical needs, with an emphasis on normal delivery whenever medically appropriate and careful assessment of high-risk pregnancies.",
+        "Women's healthcare also encompasses menstrual and hormonal concerns, uterine and ovarian conditions and general gynaecological issues. The clinical team can help patients understand their concerns and discuss suitable next steps."
+      ],
+      "areas": [
+        {
+          "title": "Pregnancy and maternity care",
+          "text": "Antenatal assessment, safe motherhood guidance and clinical management of high-risk pregnancies."
+        },
+        {
+          "title": "Childbirth and obstetric care",
+          "text": "Normal deliveries where clinically appropriate, Caesarean sections and essential obstetric procedures."
+        },
+        {
+          "title": "General gynaecology",
+          "text": "Assessment of menstrual, hormonal, uterine and ovarian concerns, with treatment options based on clinical evaluation."
+        },
+        {
+          "title": "Reproductive healthcare",
+          "text": "Counselling and appropriate care for reproductive health concerns, including comprehensive abortion care where clinically and legally appropriate."
+        }
+      ],
+      "reviewNote": "DEV · Adapted from the supplied institutional mission and doctor biographies (PDF pp. 4, 7). Final department scope, exact facilities and service wording require institutional confirmation.",
+      "images": [
+        {
+          "id": "obstetrics-gynaecology-1",
+          "src": "/media/services/obstetrics-gynaecology-1.svg",
+          "alt": "Illustration of women's health consultation, not an actual Matrika facility.",
+          "caption": "Women's health consultation · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "obstetrics-gynaecology-2",
+          "src": "/media/services/obstetrics-gynaecology-2.svg",
+          "alt": "Illustration of maternity care, not an actual Matrika facility.",
+          "caption": "Maternity care · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "slug": "ivf-infertility",
+      "name": "IVF & Infertility",
+      "summary": "Individualised fertility evaluation and reproductive care, including IUI, IVF and ICSI.",
+      "description": "Explore fertility evaluation, reproductive medicine and IVF/ICSI service scope at Matrika.",
+      "lead": "Evidence-based reproductive care, with a thoughtful approach to the needs of each individual and couple.",
+      "paragraphs": [
+        "Every fertility journey is different. Matrika's supplied service outline begins with a comprehensive evaluation of both partners, preconception counselling and individualised planning. Assessment and treatment options depend on clinical findings and patient preferences.",
+        "The proposed service scope includes basic fertility treatments and specialised IVF/ICSI care, alongside evaluation of male infertility and fertility preservation. Advanced andrology and surgical sperm retrieval may be provided in-house or through a partner centre; the exact arrangement must be confirmed."
+      ],
+      "areas": [
+        {
+          "title": "Couple evaluation & reproductive care",
+          "text": "Fertility evaluation and preconception counselling for both partners; management of PCOS, endometriosis, adenomyosis and recurrent pregnancy loss; egg and sperm preservation, including before gonadotoxic treatment."
+        },
+        {
+          "title": "Basic fertility treatments",
+          "text": "Ovulation induction, timed intercourse, follicular monitoring and intrauterine insemination (IUI) using partner or donor semen, where appropriate."
+        },
+        {
+          "title": "Specialised IVF & ICSI services",
+          "text": "Individualised ovarian stimulation protocols and care for complex infertility, including diminished ovarian reserve, advanced maternal age, severe male-factor infertility and previous unsuccessful cycles."
+        },
+        {
+          "title": "Male infertility evaluation & treatment",
+          "text": "Semen analysis, hormonal and genetic evaluation, counselling and targeted medical management, including sexual-health concerns."
+        },
+        {
+          "title": "Advanced andrology & sperm retrieval",
+          "text": "The source lists sperm DNA fragmentation testing, cryopreservation, specialised sperm preparation and selected surgical retrieval procedures (PESA, TESA, TESE and Micro-TESE), in-house or through a partner centre, subject to confirmation."
+        }
+      ],
+      "reviewNote": "DEV · Adapted from the supplied IVF service outline (PDF p. 9). In-house versus partner availability, applicable eligibility and final service details must be confirmed. No treatment outcome or success rate is promised.",
+      "images": [
+        {
+          "id": "ivf-infertility-1",
+          "src": "/media/services/ivf-infertility-1.svg",
+          "alt": "Illustration of fertility consultation, not an actual Matrika facility.",
+          "caption": "Fertility consultation · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "ivf-infertility-2",
+          "src": "/media/services/ivf-infertility-2.svg",
+          "alt": "Illustration of assisted reproduction, not an actual Matrika facility.",
+          "caption": "Assisted reproduction · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "slug": "obgyn-imaging",
+      "name": "OBGYN USG & Imaging",
+      "summary": "Ultrasound and imaging support for women's health and pregnancy-related assessment.",
+      "description": "Explore obstetric and gynaecological ultrasound and imaging at Matrika.",
+      "lead": "Helping patients and their treating doctors obtain information needed for informed clinical decisions.",
+      "paragraphs": [
+        "The supplied institutional journey describes the expansion into radiological imaging, particularly fetal ultrasound. Obstetric and gynaecological ultrasonography can support clinical assessment during pregnancy and in the evaluation of women's health concerns.",
+        "Imaging should be selected according to the clinical indication and interpreted in the context of the patient's medical assessment. The exact examinations available, preparation instructions and reporting arrangements will be confirmed by the hospital."
+      ],
+      "areas": [
+        {
+          "title": "Obstetric ultrasound",
+          "text": "Pregnancy-related imaging and fetal assessment as advised by the treating clinician."
+        },
+        {
+          "title": "Gynaecological ultrasound",
+          "text": "Imaging support for appropriate women's health investigations, subject to the confirmed service list."
+        },
+        {
+          "title": "Reporting and clinical follow-up",
+          "text": "Discuss examination requirements, reporting arrangements and follow-up with the hospital team."
+        }
+      ],
+      "reviewNote": "DEV · Fetal ultrasound is mentioned in the supplied PDF institutional journey (p. 2). Other suggested service descriptions are AI-generated drafts, not a verified imaging inventory. Do not infer equipment, scan availability or regulatory registration.",
+      "images": [
+        {
+          "id": "obgyn-imaging-1",
+          "src": "/media/services/obgyn-imaging-1.svg",
+          "alt": "Illustration of ultrasound examination, not an actual Matrika facility.",
+          "caption": "Ultrasound examination · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "obgyn-imaging-2",
+          "src": "/media/services/obgyn-imaging-2.svg",
+          "alt": "Illustration of imaging review, not an actual Matrika facility.",
+          "caption": "Imaging review · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "slug": "orthopaedics-sports-injuries",
+      "name": "Orthopaedics & Sports Injuries",
+      "summary": "Bone, joint, fracture and sports injury care, with a focus on safe recovery and mobility.",
+      "description": "Explore orthopaedic trauma, sports medicine, joint care and rehabilitation services at Matrika.",
+      "lead": "Dependable bone, joint and injury care, focused on safe recovery and mobility at every stage of life.",
+      "paragraphs": [
+        "Matrika's orthopaedic service outline covers injury care, sports medicine and general musculoskeletal conditions. The aim is to assess each patient's needs, consider appropriate non-surgical or surgical options and support recovery.",
+        "Rehabilitation and diagnostic support are important parts of the proposed care pathway. The clinical team can discuss suitable investigations, treatment and follow-up based on the patient's condition."
+      ],
+      "areas": [
+        {
+          "title": "Trauma & fracture care",
+          "text": "Plaster casting, splinting and surgical fixation for simple, complex and multi-limb fractures, including wound care."
+        },
+        {
+          "title": "Sports medicine",
+          "text": "Non-surgical care for muscle strains, ligament sprains and overuse injuries, with fitness evaluation and return-to-sport rehabilitation."
+        },
+        {
+          "title": "General orthopaedics & joint care",
+          "text": "Management of arthritis, gout and osteoporosis; hand, foot and paediatric concerns including carpal tunnel, heel pain, diabetic foot, clubfoot and growth-plate fractures."
+        },
+        {
+          "title": "Spine & pain management",
+          "text": "Conservative care for back and neck problems such as spondylosis, sciatica and disc bulges; image-guided pain-relief injections where appropriate."
+        },
+        {
+          "title": "Physiotherapy & diagnostics",
+          "text": "The supplied outline includes post-fracture and sports physiotherapy, digital X-ray, C-arm imaging and plaster/bracing facilities; confirm the current facility inventory."
+        }
+      ],
+      "reviewNote": "DEV · Adapted from the supplied orthopaedic service outline (PDF p. 10). Exact service availability, equipment and staffing require institutional confirmation. No guarantee of recovery or emergency availability is made.",
+      "images": [
+        {
+          "id": "orthopaedics-sports-injuries-1",
+          "src": "/media/services/orthopaedics-sports-injuries-1.svg",
+          "alt": "Illustration of bone and joint care, not an actual Matrika facility.",
+          "caption": "Bone and joint care · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "orthopaedics-sports-injuries-2",
+          "src": "/media/services/orthopaedics-sports-injuries-2.svg",
+          "alt": "Illustration of rehabilitation, not an actual Matrika facility.",
+          "caption": "Rehabilitation · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "slug": "pharmacy",
+      "name": "Pharmacy – Dawa Ghar",
+      "summary": "A dedicated pharmacy section to help patients find information about prescription medicines.",
+      "description": "Information about the proposed Dawa Ghar pharmacy service at Matrika.",
+      "lead": "Making information about prescribed medicines and pharmacy access easier to find.",
+      "paragraphs": [
+        "Dawa Ghar is the pharmacy category identified for the Matrika website. This section is intended to help patients understand how to enquire about their prescribed medicines and pharmacy access.",
+        "For the development preview, the proposed approach is to support clear communication about prescriptions, medicine availability and directions for use from qualified healthcare professionals. Actual facilities, opening hours and stock information will be added after institutional review."
+      ],
+      "areas": [
+        {
+          "title": "Prescription enquiries",
+          "text": "Contact the pharmacy or hospital team to confirm whether prescribed medicines are available."
+        },
+        {
+          "title": "Medicine guidance",
+          "text": "Discuss safe use and prescription instructions with the appropriate qualified professional."
+        },
+        {
+          "title": "Pharmacy access",
+          "text": "Approved location, hours and dispensing arrangements will be published once confirmed."
+        }
+      ],
+      "reviewNote": "DEV · AI-generated text; exact pharmacy services, stock, opening hours, staffing and licence details are not verified. No medicine availability or dispensing claim is made.",
+      "images": [
+        {
+          "id": "pharmacy-1",
+          "src": "/media/services/pharmacy-1.svg",
+          "alt": "Illustration of medicine dispensing, not an actual Matrika facility.",
+          "caption": "Medicine dispensing · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "pharmacy-2",
+          "src": "/media/services/pharmacy-2.svg",
+          "alt": "Illustration of medication guidance, not an actual Matrika facility.",
+          "caption": "Medication guidance · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "slug": "pathology",
+      "name": "Pathology",
+      "summary": "Information about laboratory investigations and diagnostic support for patient care.",
+      "description": "Learn about the proposed pathology and laboratory information section at Matrika.",
+      "lead": "Supporting clinical decisions with clear information about recommended laboratory investigations.",
+      "paragraphs": [
+        "Laboratory investigations can be an important part of understanding a patient's condition and planning appropriate care. This page is intended to guide patients towards the hospital team for information about prescribed tests, sample requirements and reports.",
+        "The detailed test menu and laboratory arrangements are awaiting institutional confirmation. Patients should contact the hospital for the availability of a particular test and any preparation or collection instructions."
+      ],
+      "areas": [
+        {
+          "title": "Laboratory test enquiries",
+          "text": "Confirm the availability and requirements of investigations recommended by the treating clinician."
+        },
+        {
+          "title": "Sample collection information",
+          "text": "Ask the hospital about appointment, preparation and collection arrangements for the requested test."
+        },
+        {
+          "title": "Reports and follow-up",
+          "text": "Confirm reporting timelines and discuss results with the treating clinician."
+        }
+      ],
+      "reviewNote": "DEV · AI-generated text; the exact pathology test menu, collection facilities, equipment, turnaround times and accreditation are not verified. No specific testing capability is claimed.",
+      "images": [
+        {
+          "id": "pathology-1",
+          "src": "/media/services/pathology-1.svg",
+          "alt": "Illustration of laboratory testing, not an actual Matrika facility.",
+          "caption": "Laboratory testing · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        },
+        {
+          "id": "pathology-2",
+          "src": "/media/services/pathology-2.svg",
+          "alt": "Illustration of diagnostic reports, not an actual Matrika facility.",
+          "caption": "Diagnostic reports · DEV illustrative placeholder",
+          "width": 960,
+          "height": 600
+        }
+      ]
+    }
+  ]
+}

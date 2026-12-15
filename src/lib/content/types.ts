@@ -52,3 +52,15 @@ export type ContactContent = {
   production: { whatsapp: string | null };
   development: { email: string | null; whatsapp: string | null };
 };
+
+export type Service = {
+  slug: string; name: string; summary: string; description: string; lead: string;
+  paragraphs: string[]; areas: { title: string; text: string }[]; images: MediaItem[]; reviewNote: string;
+};
+export type ServicesContent = {
+  title: string; eyebrow: string; description: string; intro: string; paragraph: string;
+  overviewLabel: string; listHeading: string; listIntro: string; backLabel: string;
+  detailsHeading: string; mediaHeading: string; expandLabel: string;
+  contactHeading: string; contactText: string; contactLabel: string;
+  draftLabel: string; overviewNote: string; services: Service[];
+};

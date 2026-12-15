@@ -7,6 +7,11 @@ const doctors = read('src/content/doctors.json');
 const doctorGroup = site.navigation.find(group => group.href === '/doctors');
 assert.deepEqual(doctorGroup.children, [], 'Doctor links must derive from doctors.json');
 doctorGroup.children = doctors.groups.flatMap(group => group.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })));
+const services = read('src/content/services.json');
+const serviceGroup = site.navigation.find(group => group.href === '/services');
+assert.deepEqual(serviceGroup.children, [], 'Service links must derive from services.json');
+serviceGroup.children = services.services.map(service => ({ label: service.name, href: '/services/' + service.slug }));
+
 
 const home = read('src/content/homepage.json');
 const config = read('src/content/config.json');
@@ -111,4 +116,21 @@ test('Contact Us configuration separates temporary and official destinations', (
   for (const number of [contact.development.whatsapp, contact.production.whatsapp]) assert.ok(number === null || /^\+[1-9]\d{6,14}$/.test(number));
   assert.ok(contact.devNotice.includes('DEV'));
   assert.ok(contact.privacyNote && contact.chatMessage && contact.chatLabel && contact.methodsHeading);
+});
+
+test('Services records preserve initial routes and contain complete preview content and media', () => {
+  const required = ['obstetrics-gynaecology', 'ivf-infertility', 'obgyn-imaging', 'orthopaedics-sports-injuries', 'pharmacy', 'pathology'];
+  const slugs = services.services.map(service => service.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.deepEqual(slugs.slice(0, required.length), required);
+  assert.ok(services.draftLabel.includes('DEV') && services.overviewNote);
+  for (const service of services.services) {
+    assert.ok(service.name && service.summary && service.description && service.lead && service.reviewNote.includes('DEV'));
+    assert.ok(service.paragraphs.length && service.areas.length && service.images.length);
+    for (const area of service.areas) assert.ok(area.title && area.text);
+    for (const image of service.images) {
+      assert.ok(image.alt && image.caption && image.width > 0 && image.height > 0);
+      assert.ok(existsSync(new URL('../public' + image.src, import.meta.url)), image.src);
+    }
+  }
 });

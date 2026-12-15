@@ -61,32 +61,7 @@
     {
       "label": "Services",
       "href": "/services",
-      "children": [
-        {
-          "label": "Obstetrics & Gynaecology",
-          "href": "/services/obstetrics-gynaecology"
-        },
-        {
-          "label": "IVF & Infertility",
-          "href": "/services/ivf-infertility"
-        },
-        {
-          "label": "OBGYN USG & Imaging",
-          "href": "/services/obgyn-imaging"
-        },
-        {
-          "label": "Orthopaedics & Sports Injuries",
-          "href": "/services/orthopaedics-sports-injuries"
-        },
-        {
-          "label": "Pharmacy – Dawa Ghar",
-          "href": "/services/pharmacy"
-        },
-        {
-          "label": "Pathology",
-          "href": "/services/pathology"
-        }
-      ]
+      "children": []
     },
     {
       "label": "Gallery",

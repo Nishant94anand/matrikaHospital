@@ -3,20 +3,27 @@ import home from '@/content/homepage.json';
 import about from '@/content/about.json';
 import doctors from '@/content/doctors.json';
 import contact from '@/content/contact.json';
+import services from '@/content/services.json';
 import initialMedia from '../../../public/content/homepage-media.json';
 import config from '@/content/config.json';
-import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent, ContactContent } from './types';
+import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent, ContactContent, ServicesContent } from './types';
 
 // Local build-time adapter. Keep UI independent from the storage location.
 export const getDoctorsContent = (): DoctorsContent => doctors;
 export const getDoctor = (slug: string) => getDoctorsContent().groups.flatMap(group => group.doctors).find(doctor => doctor.slug === slug);
 
-// One source for the doctors directory, global menu, sidebar and route inventory.
+export const getServicesContent = (): ServicesContent => services;
+export const getService = (slug: string) => getServicesContent().services.find(service => service.slug === slug);
+
+// One source for each directory, global menu, sidebar and route inventory.
 export const getSiteContent = (): SiteContent => ({
   ...site,
   navigation: site.navigation.map(group => group.href === '/doctors' ? {
     ...group,
     children: getDoctorsContent().groups.flatMap(department => department.doctors.map(doctor => ({ label: doctor.name, href: '/doctors/' + doctor.slug })))
+  } : group.href === '/services' ? {
+    ...group,
+    children: getServicesContent().services.map(service => ({ label: service.name, href: '/services/' + service.slug }))
   } : group)
 });
 export const getHomeContent = (): HomeContent => home;
