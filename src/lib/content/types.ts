@@ -18,3 +18,14 @@ export type HomeContent = {
   testimonials: { heading: string; intro: string; empty: string; moreLabel: string; loading: string };
   mediaError: string; retryLabel: string;
 };
+
+export type AboutCard = { title: string; paragraphs: string[] };
+export type AboutSection = {
+  title: string; description: string; lead: string; paragraphs: string[];
+  image?: MediaItem; cardsHeading?: string; cards?: AboutCard[];
+  draft?: boolean; reviewNote?: string;
+  emailAction?: { heading: string; description: string; recipient: string | null; subject: string; label: string; pending: string };
+};
+export type AboutContent = {
+  eyebrow: string; defaultSection: string; draftLabel: string; sections: Record<string, AboutSection>;
+};

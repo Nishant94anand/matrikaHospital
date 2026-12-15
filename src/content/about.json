@@ -1,0 +1,217 @@
+{
+  "eyebrow": "About Matrika",
+  "defaultSection": "our-journey",
+  "draftLabel": "AI-generated draft — approval pending",
+  "sections": {
+    "our-journey": {
+      "title": "Our Journey",
+      "description": "The journey of Matrika — from a modest nursing home on Hospital Road to maternity, orthopaedic and reproductive healthcare in Samastipur.",
+      "lead": "Rooted in compassion. Growing with the trust of our community.",
+      "paragraphs": [
+        "Our journey began with a simple purpose: to bring compassionate and affordable healthcare to mothers and families in rural Bihar. In our early days, we operated from a modest ground-floor setup on Hospital Road, in the heart of the city, where a handful of simple rooms served as our wards. Through those formative years, we were guided by a deep sense of duty, careful attention, honesty and dedication to every patient who walked through our doors.",
+        "Over the years, the steady trust of our community helped us grow. Today, we are humbled to be recognized as a trusted landmark for maternity and orthopaedic care across North Bihar. As we listened to the evolving needs of our patients, we expanded into reproductive medicine and IVF to offer timely guidance and ethical fertility support close to home. More recently, we also stepped into radiological imaging, most notably fetal ultrasound, to provide dependable reporting when families need clarity the most.",
+        "While our facilities have expanded and medical practices have evolved, our foundation remains unchanged: treating every patient with dignity, listening with patience, and welcoming every new life with warmth. We remain deeply grateful to the multiple generations of families who continue to place their faith in our care."
+      ],
+      "image": {
+        "id": "journey-archive",
+        "src": "/media/about/journey-archive.jpg",
+        "alt": "An archival photograph of a woman seated at a desk in the early nursing home, supplied in the Matrika website reference PDF.",
+        "caption": "From the Matrika archives — photograph supplied with the Our Journey reference.",
+        "width": 1280,
+        "height": 990
+      },
+      "cardsHeading": "Our journey through the years",
+      "cards": [
+        {
+          "title": "Humble beginnings",
+          "paragraphs": [
+            "A small ground-floor nursing home on Hospital Road, built around compassionate and affordable care."
+          ]
+        },
+        {
+          "title": "Growing with our community",
+          "paragraphs": [
+            "Expansion in maternity and orthopaedic care, supported by the trust of generations of families."
+          ]
+        },
+        {
+          "title": "Care that evolves",
+          "paragraphs": [
+            "Reproductive medicine, IVF and fetal ultrasound added as patient needs evolved."
+          ]
+        }
+      ],
+      "reviewNote": "Adapted from the institution-supplied website PDF (page 2). Final wording and permission to publish the archival photograph are subject to institutional approval."
+    },
+    "directors-message": {
+      "title": "Director’s Message",
+      "description": "A suggested message for the leadership of Matrika — Manjula Nursing Home.",
+      "lead": "Every patient deserves to be heard, respected and cared for.",
+      "paragraphs": [
+        "Dear patients and families,",
+        "At Matrika, we believe that healthcare begins with trust. Our purpose is to make quality medical care accessible to the community we serve, while ensuring that every patient and family feels informed, respected and supported throughout their healthcare journey.",
+        "As we continue to grow, our commitment remains grounded in the same values that inspired our beginnings: compassion, honesty and responsibility. We aspire to combine evidence-based medical practice with a personal approach, recognizing that each patient brings a unique set of needs, concerns and hopes.",
+        "We are grateful for the confidence that families have placed in Matrika over the years. We look forward to continuing our work with humility, learning from every experience and striving to deliver care with compassion and service with integrity.",
+        "Thank you for being part of our journey."
+      ],
+      "image": {
+        "id": "directors-message",
+        "src": "/media/about/directors-message.svg",
+        "alt": "Illustration of a letter and a heart, symbolizing a message of care.",
+        "caption": "A message of care and trust · AI-generated illustrative placeholder; not an actual hospital photograph.",
+        "width": 1200,
+        "height": 720
+      },
+      "draft": true,
+      "reviewNote": "IT IS NOT VERIFIED — AI-GENERATED TEXT. Suggested content for institutional review; not approved for publication. This suggested message is not attributable to any individual director until reviewed and approved."
+    },
+    "vision-mission": {
+      "title": "Vision & Mission",
+      "description": "Matrika’s vision of healthcare without barriers and its mission of compassionate, ethical and affordable care.",
+      "lead": "Healthcare without barriers. Care with compassion, service with integrity.",
+      "paragraphs": [],
+      "image": {
+        "id": "vision-mission",
+        "src": "/media/about/vision-mission.svg",
+        "alt": "Abstract illustration of pathways converging toward a shared healthcare goal.",
+        "caption": "A shared vision for healthier families · AI-generated illustrative placeholder; not an actual hospital photograph.",
+        "width": 1200,
+        "height": 720
+      },
+      "cardsHeading": "What guides us",
+      "cards": [
+        {
+          "title": "Our Vision – Healthcare Without Barriers",
+          "paragraphs": [
+            "We envision a future where every woman, irrespective of her economic background or geographical location, has access to quality healthcare. We aspire to be a centre of excellence in maternal, reproductive and orthopaedic healthcare in North Bihar, setting standards in ethical medical practice, clinical outcomes and patient experience.",
+            "Our vision is to bridge the gap between affordability and quality, ensuring that no woman is denied medical attention because of financial constraints. We strive to build healthier families and stronger communities, one life at a time."
+          ]
+        },
+        {
+          "title": "Our Mission – Care with Compassion, Service with Integrity",
+          "paragraphs": [
+            "Our mission is to deliver safe, ethical, evidence-based and affordable healthcare with the patient always at the centre of every decision. We are committed to providing comprehensive obstetric, gynaecological and orthopaedic services, with special emphasis on safe motherhood, normal deliveries and the management of high-risk pregnancies.",
+            "We believe in treating every patient with dignity. Through continuous learning, responsible medical practices and a compassionate approach, we aim to make quality healthcare accessible to the communities we serve."
+          ]
+        }
+      ],
+      "reviewNote": "Adapted from the institution-supplied website PDF (page 4, final uncrossed Vision & Mission text). Illustration is a draft."
+    },
+    "awards": {
+      "title": "Awards & Achievements",
+      "description": "Institutional milestones and a space for verified awards and recognitions.",
+      "lead": "Recognising the journey, dedication and values behind our care.",
+      "paragraphs": [
+        "Our achievements are rooted in the everyday work of caring for patients and supporting families. The story of Matrika reflects a commitment to growing alongside the healthcare needs of our community.",
+        "This section is intended to showcase institution-approved awards, recognitions and professional milestones. Details of formal awards, awarding bodies and dates will be added after confirmation."
+      ],
+      "image": {
+        "id": "awards",
+        "src": "/media/about/awards.svg",
+        "alt": "Abstract illustration of an open book and a laurel, representing recognition.",
+        "caption": "Celebrating dedication and progress · AI-generated illustrative placeholder; not an actual hospital photograph.",
+        "width": 1200,
+        "height": 720
+      },
+      "cardsHeading": "Milestones from our journey",
+      "cards": [
+        {
+          "title": "Community trust",
+          "paragraphs": [
+            "A journey built on the continued trust of families across generations."
+          ]
+        },
+        {
+          "title": "Expanding care",
+          "paragraphs": [
+            "Growth from maternity and orthopaedics into reproductive medicine, IVF and imaging, as described in our institutional journey."
+          ]
+        }
+      ],
+      "draft": true,
+      "reviewNote": "IT IS NOT VERIFIED — AI-GENERATED TEXT. Suggested content for institutional review; not approved for publication. No named award, accreditation, certificate, ranking or award date has been asserted."
+    },
+    "nursing-staff": {
+      "title": "Nursing & Staff",
+      "description": "A suggested introduction to Matrika’s nursing and support team.",
+      "lead": "Compassionate care is a team effort.",
+      "paragraphs": [
+        "From a patient’s first enquiry to their recovery and follow-up, every interaction matters. Nursing and support teams play an important role in helping patients and families feel comfortable, informed and respected.",
+        "At Matrika, our suggested approach is to emphasize teamwork, patient dignity, attentive communication and responsible care. We recognize the importance of continuous learning and a supportive working environment in delivering a positive patient experience."
+      ],
+      "image": {
+        "id": "nursing-staff",
+        "src": "/media/about/nursing-staff.svg",
+        "alt": "Non-identifying vector illustration of a healthcare support team.",
+        "caption": "Care, together · AI-generated illustrative placeholder; not an actual hospital photograph.",
+        "width": 1200,
+        "height": 720
+      },
+      "cardsHeading": "Values we aspire to uphold",
+      "cards": [
+        {
+          "title": "Patient dignity",
+          "paragraphs": [
+            "Respect privacy, listen with patience and communicate with kindness."
+          ]
+        },
+        {
+          "title": "Teamwork",
+          "paragraphs": [
+            "Support coordinated care through clear communication and collaboration."
+          ]
+        },
+        {
+          "title": "Continuous learning",
+          "paragraphs": [
+            "Encourage a culture of learning, professional responsibility and improvement."
+          ]
+        }
+      ],
+      "draft": true,
+      "reviewNote": "IT IS NOT VERIFIED — AI-GENERATED TEXT. Suggested content for institutional review; not approved for publication. Staff names, photographs, qualifications, staffing levels and operational claims await confirmation."
+    },
+    "careers": {
+      "title": "Careers",
+      "description": "Explore the possibility of a career at Matrika — Manjula Nursing Home.",
+      "lead": "Build a career with purpose.",
+      "paragraphs": [
+        "We believe that compassionate healthcare starts with people who care about making a difference. We welcome interest from professionals who share our commitment to ethical practice, respectful patient care and continuous learning.",
+        "If you would like to explore future opportunities at Matrika, you may contact the institution through its approved careers email once it is confirmed. Specific vacancies, eligibility criteria and hiring timelines will be published only when authorized."
+      ],
+      "image": {
+        "id": "careers",
+        "src": "/media/about/careers.svg",
+        "alt": "Abstract illustration of a professional bag and a heart, representing a healthcare career.",
+        "caption": "A meaningful career in healthcare · AI-generated illustrative placeholder; not an actual hospital photograph.",
+        "width": 1200,
+        "height": 720
+      },
+      "cardsHeading": "Areas of interest",
+      "cards": [
+        {
+          "title": "Clinical & nursing",
+          "paragraphs": [
+            "For healthcare professionals interested in contributing to patient-centred care."
+          ]
+        },
+        {
+          "title": "Allied health & support",
+          "paragraphs": [
+            "For individuals interested in diagnostic, administrative and hospital support roles."
+          ]
+        }
+      ],
+      "emailAction": {
+        "heading": "Career enquiries",
+        "description": "Send an enquiry through your own email client when the approved address is available.",
+        "recipient": null,
+        "subject": "Career enquiry — Matrika",
+        "label": "Email career enquiry",
+        "pending": "Careers email address is awaiting confirmation. No application is being submitted."
+      },
+      "draft": true,
+      "reviewNote": "IT IS NOT VERIFIED — AI-GENERATED TEXT. Suggested content for institutional review; not approved for publication. Areas of interest are illustrative, not advertised vacancies. Careers is email-only; no application form or CV upload is provided."
+    }
+  }
+}
