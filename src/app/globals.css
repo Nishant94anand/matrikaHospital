@@ -1,7 +1,7 @@
 /* Shared semantic tokens — docs/design/COLOR_PALETTE.md */
 :root{--brand-teal:#70adad;--brand-lavender:#9788a9;--primary:#326d6b;--primary-hover:#285957;--secondary:#665573;--surface:#fff;--background:#f8faf9;--surface-teal:#f2f8f7;--surface-lavender:#f5f2f8;--text:#263c3b;--muted:#526563;--border:#dce8e6;--control-border:#718b89;--max-width:90rem;--gutter:clamp(1rem,3vw,2.5rem);--radius:.625rem;--motion:200ms;--footer:#285957;--footer-deep:#203f3e}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky-header-height, 0px) + .5rem)}
 body{margin:0;color:var(--text);background:var(--surface);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1rem;line-height:1.6;display:flex;min-height:100vh;flex-direction:column}
 main{flex:1;min-width:0}
 h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.22;color:var(--primary);overflow-wrap:anywhere}h1{font-size:clamp(1.8rem,3vw,2.5rem)}h2{font-size:clamp(1.45rem,2.2vw,2rem)}h3{font-size:1.2rem}
@@ -9,6 +9,8 @@ a{color:var(--primary);text-underline-offset:.2em;overflow-wrap:anywhere}button{
 img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{padding:0;list-style:none}.container{width:100%;max-width:var(--max-width);margin-inline:auto;padding-inline:var(--gutter)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:fixed;top:.5rem;left:1rem;transform:translateY(-200%);padding:.8rem;background:#fff;z-index:100}.skip-link:focus{transform:none}
+.site-header{position:sticky;top:0;z-index:40;flex-shrink:0;width:100%;background:var(--surface);transition:box-shadow var(--motion)}
+.site-header.is-compact{box-shadow:0 3px 12px #263c3b20}
 .branding{display:grid;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1rem;padding-block:.45rem}.branding .tagline{justify-self:center;max-width:100%}
 .brand-link{display:inline-flex;justify-self:start;align-items:center;width:100%;min-width:0}.brand-link img{display:block;width:100%;max-width:24rem;height:auto;aspect-ratio:auto 3/1;object-fit:contain}
 .tagline{display:flex;flex-direction:column;text-align:center;color:var(--secondary);font-size:clamp(.85rem,1.35vw,1.15rem);font-weight:550;line-height:1.45}
@@ -16,7 +18,7 @@ img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{paddin
 .primary-nav{background:var(--primary);color:white;position:relative;z-index:20}.desktop-nav{display:none}.mobile-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;position:relative;min-height:3rem}
 .primary-nav a,.primary-nav button{color:white}.primary-nav :focus-visible,.site-footer :focus-visible{outline-color:white;outline-offset:-3px}
 .menu-toggle{display:flex;align-items:center;gap:.5rem;background:transparent;border:0;min-height:44px;padding:.5rem 0;font-weight:600}.menu-toggle span{font-size:1.4rem}.mobile-current{font-size:.875rem}
-.mobile-menu{position:absolute;top:100%;left:0;right:0;background:var(--primary-hover);max-height:min(65vh,32rem);max-height:min(65dvh,32rem);overflow-y:auto;overscroll-behavior:contain;padding:.5rem var(--gutter) 1rem;box-shadow:0 10px 20px #263c3b22}
+.mobile-menu{position:absolute;top:100%;left:0;right:0;background:var(--primary-hover);max-height:min(65vh,32rem);max-height:min(65dvh,32rem,max(0px,calc(100dvh - var(--sticky-header-height, 9rem) - .5rem)));overflow-y:auto;overscroll-behavior:contain;padding:.5rem var(--gutter) 1rem;box-shadow:0 10px 20px #263c3b22}
 .mobile-group-row{display:flex;align-items:stretch;gap:.5rem;border-bottom:1px solid #ffffff35}.mobile-group-row a{flex:1;padding:.65rem 0;min-height:44px;text-decoration:none}.mobile-group-row button{background:transparent;border:0;min-width:44px;min-height:44px;font-size:1.4rem}.mobile-children{display:flex;flex-direction:column;padding-left:1rem}.mobile-children a{padding:.65rem;min-height:44px;font-size:.9rem;text-decoration:none}.mobile-menu [aria-current=page]{font-weight:700;text-decoration:underline}
 .preview-notice{background:var(--surface-lavender);color:var(--secondary);text-align:center;font-size:.78rem;padding:.45rem var(--gutter);overflow-wrap:anywhere}
 .hero-section{width:100%;min-width:0}.hero-frame{position:relative;width:100%;aspect-ratio:4/3;background:var(--surface-teal);overflow:hidden;isolation:isolate}
@@ -55,3 +57,25 @@ img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{paddin
 .site-footer .contact-icon{color:#b9dbd8}
 @media(max-width:39.99rem){.header-contact .contact-row{gap:.3rem;min-height:28px;align-items:center}.header-contact .contact-icon{width:.95rem;height:.95rem}.header-contact .contact-phone span{white-space:normal}}
 @media(pointer:coarse){.contact-row{min-height:44px;align-items:center}}
+
+/* Sticky branding and ribbon: compact together after scrolling, restore at the top. */
+.site-header .branding{transition:padding var(--motion),row-gap var(--motion)}
+.site-header .brand-link img{transition:max-width var(--motion)}
+.site-header .tagline{transition:font-size var(--motion),opacity var(--motion),max-height var(--motion)}
+.site-header .desktop-nav a{transition:min-height var(--motion),padding var(--motion),background var(--motion)}
+.site-header .mobile-nav{transition:min-height var(--motion)}
+.site-header .menu-toggle{transition:padding var(--motion)}
+.site-header.is-compact .branding{padding-block:.2rem}
+.site-header.is-compact .brand-link img{max-width:16rem}
+.site-header.is-compact .tagline{font-size:.95rem}
+.site-header.is-compact .desktop-nav a{min-height:44px;padding-block:.4rem}
+.site-header.is-compact .mobile-nav{min-height:44px}
+.site-header.is-compact .menu-toggle{padding-block:.25rem}
+@media(max-width:63.99rem){
+  .site-header.is-compact .brand-link img{max-width:11.5rem}
+}
+@media(max-width:39.99rem){
+  .site-header .branding .tagline{min-height:0;max-height:8rem;overflow:hidden}
+  .site-header.is-compact .branding{row-gap:0}
+  .site-header.is-compact .branding .tagline{max-height:0;opacity:0;font-size:.85rem}
+}

@@ -12,6 +12,30 @@ export default function Header({ site }: { site: SiteContent }) {
   const [open, setOpen] = useState(false);
   const [group, setGroup] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    // Separate enter/exit thresholds prevent the shrinking header from toggling itself.
+    let compact = false;
+    const onScroll = () => {
+      const next = compact ? window.scrollY > 16 : window.scrollY > 120;
+      if (next !== compact) { compact = next; setScrolled(next); }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    // Keep anchor targets and the mobile menu clear of the actual sticky header height.
+    const root = document.documentElement;
+    const updateHeight = () => root.style.setProperty('--sticky-header-height', `${header.offsetHeight}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => { observer.disconnect(); root.style.removeProperty('--sticky-header-height'); };
+  }, []);
   useEffect(() => { setOpen(false); setGroup(null); }, [pathname]);
   useEffect(() => {
     const query = window.matchMedia('(min-width: 64rem)');
@@ -20,7 +44,7 @@ export default function Header({ site }: { site: SiteContent }) {
     return () => query.removeEventListener('change', reset);
   }, []);
   function close(returnFocus = false) { setOpen(false); setGroup(null); if (returnFocus) toggle.current?.focus(); }
-  return <header className="site-header">
+  return <header ref={headerRef} className={scrolled ? "site-header is-compact" : "site-header"}>
     <div className="container branding">
       <Link href="/" className="brand-link" aria-label={site.logo.alt + ' — home'}><img src={site.logo.src} alt={site.logo.alt} width={160} height={114} /></Link>
       <div className="tagline">{site.tagline.map(line => <span key={line}>{line}</span>)}</div>
