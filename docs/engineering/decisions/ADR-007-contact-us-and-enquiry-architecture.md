@@ -1,82 +1,52 @@
 # ADR-007: Contact Us and Enquiry Management Architecture
 
-- Status: Accepted
+- Status: Accepted (revised by owner)
 - Date: 2026-12-14
-- Scope: Phase 1 Contact Us page and general enquiry submission
-- Related: [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-004](ADR-004-about-us-page-architecture.md)
+- Last revised: 2026-12-15
+- Scope: Phase 1 direct contact; Phase 2 first-party enquiry management
+- Related: [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-011](ADR-011-phase-2-backend-and-data-architecture.md)
 
 ## Context
 
-Visitors need a simple way to find the hospital's contact details and submit general enquiries. The hospital should be able to review those enquiries using a private Google Sheet, without a dedicated database or custom administration portal. The submission experience should resemble Google Forms in functionality while preserving Matrika's own website design.
+The original Phase 1 proposal used a custom enquiry form and a private Google Sheet. After considering Sheets API, Apps Script and external form services, the owner explicitly chose to defer all website enquiry collection to Phase 2, prioritizing patient privacy and simplicity.
 
-## Accepted decision
+## Accepted decision — Phase 1
 
-- Provide a standalone Contact Us page at /contact with the global website header and footer. Do not use the persistent side-navigation layout on this page.
-- Display the institution-approved postal address, mobile/telephone number and email address. Support click-to-call and click-to-email links.
-- Provide a simple, responsive, accessible enquiry form styled consistently with the Matrika website, rather than embedding a Google Form.
-- A successful form submission creates a new enquiry row in a separate private Google Sheet. Authorized hospital staff review entries and follow up manually.
-- No dedicated application database, enquiry administration portal, appointment booking, payment processing or automatic outbound email workflow is required for this feature in Phase 1.
-- A location map and visiting hours may be included if approved; they are not mandatory Contact Us requirements.
+- Standalone responsive Contact Us page at /contact, with shared header/footer and no section sidebar.
+- Display a clickable Google Maps preview and address, followed by email (mailto:), telephone (tel:) and a prominent “Need immediate assistance? Chat with us” WhatsApp click-to-chat action (wa.me). The map preview opens the existing place-ID search link; exact pin confirmation remains required.
+- Use existing shared address and telephone, and JSON configuration for page copy and contact destinations. Development-only email and WhatsApp contacts supplied by the owner must be labeled DEV and kept separate from official contacts; replace them before production. If an approved destination is missing, show a pending state rather than inventing one.
+- No enquiry form, submission endpoint, Google Sheet enquiry register, Apps Script, automated email sending, WhatsApp Business API, Formspree or other third-party form processor. No website collection or persistence of enquiry messages.
+- Native links open external mail, phone, Maps or WhatsApp clients. Visitors decide what to send and send messages manually. A generic prefilled WhatsApp greeting contains no patient information. Do not claim that the website sent or stored a message.
+- Direct contact is for general enquiries, not emergencies. Discourage sharing confidential clinical records or sensitive health information through ordinary email/WhatsApp. Third-party services have their own privacy terms. Do not promise response times or imply an appointment is confirmed.
+- The public editorial CMS workflow under ADR-003 is separate and unchanged; it must not be used for patient enquiries.
 
-## User experience and proposed form fields
+## Accepted direction — Phase 2
 
-The intended desktop layout places contact information and the enquiry form alongside each other, with a stacked responsive layout on smaller screens. The detailed visual design is deferred.
+Implement a first-party custom enquiry form, a secure Node.js-based backend and a dedicated relational SQL enquiry table under ADR-011. Authorized hospital staff will review and manage enquiries in the authenticated hospital admin portal. Do not route patient enquiries through third-party form processors or a public CMS.
 
-Illustrative fields: full name, mobile number, email address, subject and message. Name, mobile and message were proposed as required fields; email and subject as optional. Exact fields, required/optional status, validation limits and wording remain open. Collect only information needed for a general enquiry, not clinical records or sensitive medical details.
+Visitor -> Matrika enquiry form -> first-party server endpoint -> private SQL enquiry table -> authenticated hospital admin portal.
 
-On submission:
-1. Validate the form and provide clear field-level errors when needed.
-2. Show an in-progress state and prevent accidental repeated submissions while the request is pending.
-3. Append a new row to the private enquiry sheet through an authorized server-side integration.
-4. Confirm success only after the write has succeeded. On failure, give a clear retryable error and retain the visitor's input where practical.
+The public submission endpoint need not require a patient account; staff access must be authenticated and authorized. Final fields, status workflow, schema, API, hosting, role permissions and retention policy remain subject to detailed design.
 
-Do not imply an appointment is confirmed, guarantee a staff response time, or represent the form as an emergency service.
+## Privacy and reliability requirements for Phase 2
 
-## Proposed integration boundary
+- Collect only necessary information; discourage sensitive clinical details and attachments unless a separate approved workflow requires them.
+- Server-side validation, request limits, spam/abuse protection, duplicate handling and clear error feedback.
+- Confirm submission only after durable persistence. Never expose existing enquiries through a public endpoint.
+- Protect data in transit and at rest, enforce least privilege, minimize sensitive logs, manage retention/deletion, backups and incident handling.
+- Keep private operational records and secrets out of Git, public JSON, public buckets and public CMS folders. Assess applicable privacy obligations before launch.
 
-Conceptual flow:
+## Acceptance criteria — Phase 1
 
-Visitor -> custom Contact Us form -> server-side submission endpoint (e.g., POST /api/contact) -> authorized Google integration -> private Google Sheet -> authorized hospital staff.
+1. /contact is directly accessible, responsive and has no sidebar.
+2. The map preview opens Google Maps; address is visible independently of embed loading.
+3. Email and telephone links open the appropriate client; WhatsApp opens the configured chat.
+4. Preview contacts are clearly marked and not selected when preview mode is off.
+5. No enquiry submission form, API or third-party form processing/storage exists.
+6. General-enquiry and urgent-care guidance is visible.
 
-The technical implementation remains deferred. Options discussed:
+## Decision history
 
-- Cloudflare serverless function with a narrowly scoped authorized Google identity (e.g., service account with access to the target spreadsheet).
-- Google Apps Script executing under an authorized account, subject to institutional Workspace policies, with appropriate request authentication and abuse controls.
-
-Choose a secure integration that does not expose write credentials or permit unauthorized direct access to the spreadsheet. Google API keys alone cannot authorize writes to a private spreadsheet. The public CMS API-key approach in ADR-003 remains unchanged: this is a separate, narrowly scoped write workflow and does not require adding a dedicated application backend or database in Phase 1.
-
-The endpoint path, credential type, execution environment, request authentication between services and exact Google configuration are not finalized by this ADR.
-
-## Private enquiry register
-
-- Store responses in a separate, restricted Google Sheet, outside the publicly readable website CMS folder and its inherited sharing permissions.
-- Allow only authorized hospital staff and the chosen submission identity to access it as required. Public visitors can submit new enquiries only; they cannot read, edit or delete existing entries.
-- Proposed columns: enquiry ID, server-generated timestamp, name, mobile, email, subject, message and status. A staff-managed status column (e.g., New / Contacted) is optional; exact schema and workflow remain open.
-- Store untrusted text safely as literal values, avoiding spreadsheet formula injection and preserving phone number formatting.
-- Use institution-controlled accounts and permissions where feasible.
-
-## Security, privacy and reliability requirements
-
-- Validate and limit input on the server; use spam protection, rate limiting and suitable request size limits.
-- Store credentials only in secure server-side configuration. Never expose them in browser code, public CMS, repository, logs or responses.
-- Keep enquiry information confidential, minimize sensitive logging and avoid exposing existing rows or internal errors in API responses.
-- Provide a concise privacy notice explaining collection and intended use, and establish an institution-approved access and retention/deletion policy before launch.
-- Clearly discourage submission of prescriptions, medical records and sensitive clinical details. Provide appropriate guidance for urgent medical needs; the general enquiry form is not an emergency channel.
-- Address duplicate submission/retry behavior and upstream failure handling during implementation. Report success only after confirmed persistence.
-- Assess applicable privacy obligations and Workspace restrictions before production use.
-
-## Acceptance criteria
-
-1. /contact is directly accessible and has no section side pane.
-2. Approved address, telephone/mobile and email are displayed, with functional call and email links.
-3. Visitors can complete and submit a responsive, accessible custom enquiry form.
-4. A successful submission creates a new row in the private Google Sheet and shows a success confirmation.
-5. Invalid submissions and failed writes produce appropriate feedback without false success.
-6. Existing enquiry data and write credentials are not exposed to public visitors.
-7. Authorized staff can access the private enquiry register without a custom administration portal.
-
-## Deferred
-
-Exact form fields, required/optional rules, approved contact details, final UI design, optional map, spreadsheet schema, submission endpoint implementation, authorized Google integration, anti-spam mechanism, retention policy and operational workflow will be discussed separately.
-
-Documentation only; no application code, Google Sheet, permissions, credentials, Apps Script or deployment configuration has been created by this ADR.
+- 2026-12-14: Proposed custom enquiry form with private Google Sheet storage.
+- 2026-12-15: Superseded by explicit owner decision: direct contact only in Phase 1 (map, email, phone, WhatsApp); first-party SQL enquiry management and authenticated admin portal in Phase 2. No Formspree or intermediary enquiry service.
+- 2026-12-15: Implemented local JSON-backed Contact Us development page. Production contacts, preview access protection, browser QA and deployment confirmation remain pending.

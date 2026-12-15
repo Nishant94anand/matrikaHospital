@@ -104,3 +104,11 @@ test('Doctors directory has ordered groups, unique routes and complete local pre
   assert.equal(rahul.expertise.length, 0);
   assert.ok(doctors.draftLabel.includes('DEV'));
 });
+
+test('Contact Us configuration separates temporary and official destinations', () => {
+  const contact = read('src/content/contact.json');
+  for (const email of [contact.development.email, site.email]) assert.ok(email === null || /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email));
+  for (const number of [contact.development.whatsapp, contact.production.whatsapp]) assert.ok(number === null || /^\+[1-9]\d{6,14}$/.test(number));
+  assert.ok(contact.devNotice.includes('DEV'));
+  assert.ok(contact.privacyNote && contact.chatMessage && contact.chatLabel);
+});

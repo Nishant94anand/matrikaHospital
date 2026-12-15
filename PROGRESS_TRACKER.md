@@ -35,7 +35,8 @@ Suggested new-session prompt:
 | Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
 | Services | Navigation placeholders | Six service routes exist; full page implementation pending |
 | Gallery | Navigation placeholders | Three gallery routes exist; full page implementation pending |
-| Contact Us and policies | Navigation placeholders | Shared contact details exist; dedicated page and approved policies pending |
+| Contact Us | Implemented for development preview | Clickable map, address, email, telephone and WhatsApp; temporary contacts pending replacement |
+| Policies | Navigation placeholders | Approved policy text pending |
 | Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
 | Backend, database, admin portal | Not implemented | Phase 2 direction accepted; concrete technology choices and feature scope remain open |
 | Official domain and production launch | Not started | No production approval; no merge to main authorized |
@@ -125,6 +126,13 @@ The old shared parent layout generated parameters for sections without children 
 - Static metadata, content tests and export checks for the overview and four profiles added. Canonical production URLs/sitemap and final CMS integration remain deferred until approved launch. Actual build/browser/deployment verification pending.
 - See `src/components/doctors/`, `public/media/doctors/`, [Doctors requirements](docs/requirements/DOCTORS.md) and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 
+### Contact Us — implemented (2026-12-15)
+
+- `/contact` is a standalone JSON-driven page: clickable Google Maps preview, written address, email, phone, and WhatsApp CTA, in that order. Map uses the existing embed and place-ID link; map iframe is a preview rather than an interactive in-page map so the full surface opens Maps. No form or enquiry API. Native mailto/tel and wa.me links; generic greeting only, no automatic message sending.
+- Owner supplied temporary DEV email and WhatsApp contacts in `src/content/contact.json`; only the Contact Us page selects them when preview mode is enabled. Shared official email remains unset and official WhatsApp remains null. Replace temporary contacts before launch. DEV warning and urgent-care/privacy guidance shown. Public preview and repository history are not access-controlled merely by DEV labels/noindex; restrict staging access and do not use for actual patient enquiries.
+- ADR-007 revised: Phase 1 direct contact only; Google Sheets enquiry register, Apps Script, Formspree and all website enquiry collection removed from scope. Phase 2 first-party enquiry form + private SQL table + authenticated hospital admin portal. Editorial CMS decision unchanged.
+- Tests for static links, preview contact selection and lack of a form added; actual build, deployment, map pin and client launch behavior still need verification.
+
 ## 6. Actual cloud deployment — Cloudflare Pages
 
 Owner completed the GitHub-integrated deployment on **2026-12-15** and confirmed that the website is running at [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/). This is a real hosted development site, not localhost. The configuration below was reviewed from the owner's Cloudflare setup screenshot before deployment.
@@ -197,9 +205,9 @@ Existing route shells must not be mistaken for completed feature pages.
 - **Our Doctors:** implementation complete for development preview; confirm missing biographies, photos, credentials and institutional approval, especially Dr. Rahul Kashyap. See the Doctors implementation note below and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 - **Services:** Obstetrics & Gynaecology, IVF & Infertility, OBGYN USG & Imaging, Orthopaedics & Sports Injuries, Pharmacy – Dawa Ghar, Pathology. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md). Use verified content only.
 - **Gallery:** 35 Years of Healthcare, Diwali 2026 – Rangoli, Patient Stories. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md). Approved media and patient consent required.
-- **Contact Us:** dedicated page and enquiry functionality remain pending; shared preview contact block is implemented. See [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
+- **Contact Us:** direct-contact page implemented; confirm final official email/WhatsApp, map pin and phone, and verify link behavior. No Phase 1 enquiry form. First-party SQL enquiry management is Phase 2 per revised [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
 - **CMS:** ADR-003's Phase 1 Google Drive/Sheets approach remains accepted but deferred in this implementation slice. No Drive integration, serverless proxy, API keys or database provisioned. Preserve the typed content boundary. A future same-origin endpoint can return the homepage media manifest contract without exposing credentials.
-- **Phase 2:** [ADR-011](docs/engineering/decisions/ADR-011-phase-2-backend-and-data-architecture.md) accepts Node.js-based backend, JSON/NoSQL-style editorial documents and relational SQL for transactional/operational data. Separate NoSQL database is not mandatory. Potential admin portal, appointments, enquiry management, doctor scheduling, counters and payments are future scope, not implemented commitments. Runtime/provider, framework, SQL engine, durable JSON storage, object storage, authentication and security design remain open. Keep deployment portable and patient data private.
+- **Phase 2:** [ADR-011](docs/engineering/decisions/ADR-011-phase-2-backend-and-data-architecture.md) accepts Node.js-based backend, JSON/NoSQL-style editorial documents and relational SQL for transactional/operational data. Separate NoSQL database is not mandatory. First-party enquiry management (SQL table and authenticated admin portal) is accepted Phase 2 scope. Appointments, doctor scheduling, counters and payments remain potential future scope. Runtime/provider, framework, SQL engine, durable JSON storage, object storage, authentication and security design remain open. Keep deployment portable and patient data private.
 
 ## 9. Suggested next steps (not a new authorization or fixed priority)
 
@@ -211,6 +219,7 @@ Existing route shells must not be mistaken for completed feature pages.
 - [ ] Verify Doctors overview, grouped card swiping, image viewer, links, active sidebar and all four profiles; obtain approved portraits and Dr. Rahul's details. Agree on next implementation slice with owner.
 - [ ] Implement remaining page groups and approved CMS integration incrementally.
 - [ ] Complete NFR, privacy, accessibility, SEO, content and production launch checks; confirm domain ownership/DNS and explicit merge authorization.
+- [ ] Verify Contact Us on desktop/mobile: Maps, mailto, tel, WhatsApp; replace DEV contacts with approved official destinations and protect staging access.
 - [ ] Evaluate Workers and Node.js backend deployment options when Phase 2 is authorized.
 
 ## 10. Milestones and references
@@ -224,6 +233,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Responsive homepage media refined: one review on mobile, two on tablet, three on desktop; uncropped hero, 2.5-second rotation and shorter smooth crossfade |
 | 2026-12-15 | Mobile homepage map reliability: explicit frame sizing, near-viewport loading, manual reload and directions fallback |
 | 2026-12-15 | Doctors directory and four JSON-backed profiles implemented, with responsive cards and clearly marked portrait/content placeholders |
+| 2026-12-15 | Contact Us direct-contact page implemented; enquiry capture deferred to first-party Phase 2 SQL/admin portal |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 

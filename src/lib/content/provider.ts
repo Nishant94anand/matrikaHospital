@@ -2,9 +2,10 @@ import site from '@/content/site.json';
 import home from '@/content/homepage.json';
 import about from '@/content/about.json';
 import doctors from '@/content/doctors.json';
+import contact from '@/content/contact.json';
 import initialMedia from '../../../public/content/homepage-media.json';
 import config from '@/content/config.json';
-import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent } from './types';
+import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent, ContactContent } from './types';
 
 // Local build-time adapter. Keep UI independent from the storage location.
 export const getDoctorsContent = (): DoctorsContent => doctors;
@@ -30,3 +31,5 @@ export const getAboutSection = (slug?: string) => {
   const key = slug ?? content.defaultSection;
   return Object.hasOwn(content.sections, key) ? content.sections[key] : undefined;
 };
+
+export const getContactContent = (): ContactContent => contact;

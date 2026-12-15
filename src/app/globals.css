@@ -158,3 +158,38 @@ img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{paddin
 @media(min-width:48rem){
   .doctor-profile-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 }
+
+/* Contact Us — static, direct-contact actions only. */
+.contact-page{max-width:66rem;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(1rem,2.5vw,1.65rem);min-width:0}
+.contact-page-heading{text-align:center;display:grid;gap:.65rem;padding-bottom:.5rem}
+.contact-page-heading p{max-width:60ch;margin-inline:auto;color:var(--muted);line-height:1.7}
+.contact-dev-note{background:var(--surface-lavender);color:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);font-size:.84rem;padding:.8rem 1rem}
+.contact-visit{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.contact-map-preview{position:relative;isolation:isolate;height:clamp(17rem,56vw,24rem);background:var(--surface-teal)}
+.contact-map-preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.contact-map-link{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:1rem;text-decoration:none}
+.contact-map-link:focus-visible{outline-offset:-4px}
+.contact-map-action{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.7rem 1rem;background:var(--primary);color:white;border-radius:var(--radius);font-weight:600;box-shadow:0 2px 12px #203f3e35}
+.contact-map-link:hover .contact-map-action{background:var(--primary-hover)}
+.contact-map-action .contact-icon{color:currentColor}
+.contact-visit-address{display:flex;align-items:flex-start;gap:1rem;padding:clamp(1rem,3vw,1.65rem)}
+.contact-visit-address h2{font-size:1rem;margin-bottom:.4rem}
+.contact-visit-address address{font-style:normal;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.contact-institution{font-weight:650;line-height:1.6}
+.contact-methods{display:grid;gap:.85rem}
+.contact-method{min-width:0;display:flex;align-items:center;gap:1rem;padding:clamp(1rem,2.5vw,1.35rem);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none}
+a.contact-method:hover{background:var(--surface-teal);border-color:var(--brand-teal)}
+.contact-method-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;background:var(--surface-teal);color:var(--primary);border-radius:50%}
+.contact-method-icon .contact-icon{margin:0;color:currentColor}
+.contact-method-copy{display:grid;gap:.25rem;min-width:0;flex:1;overflow-wrap:anywhere}
+.contact-method-label{font-size:.85rem;color:var(--muted);font-weight:600}
+.contact-method-value{font-weight:650}
+.contact-method-arrow{color:var(--primary);flex:none;font-size:1.15rem}
+.contact-chat{display:flex;flex-direction:column;gap:1.1rem;align-items:flex-start;justify-content:space-between;background:var(--surface-teal);border:1px solid var(--border);border-left:4px solid var(--brand-teal);border-radius:var(--radius);padding:clamp(1.15rem,3vw,2rem)}
+.contact-chat h2{font-size:clamp(1.15rem,2.5vw,1.45rem);text-transform:uppercase;letter-spacing:.02em}
+.contact-chat p{margin-top:.45rem;color:var(--muted);line-height:1.6}
+.contact-chat-button{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:48px;padding:.75rem 1.25rem;border-radius:var(--radius);background:#167448;color:white;text-decoration:none;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.contact-chat-button:hover{background:#115b39}
+.contact-privacy{font-size:.84rem;color:var(--muted);line-height:1.6}
+@media(min-width:48rem){.contact-chat{flex-direction:row;align-items:center}}
+@media(max-width:39.99rem){.contact-chat-button{width:100%}.contact-map-link{justify-content:center}.contact-method{gap:.75rem}.contact-visit-address{gap:.75rem}}

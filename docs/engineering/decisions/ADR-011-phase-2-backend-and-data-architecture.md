@@ -32,6 +32,10 @@ Use SQL for changing operational records requiring reliable persistence, queries
 - Introduce only the storage services and dependencies that are needed. Keep design extensible at real boundaries without building unused adapters or capabilities prematurely.
 - Simplicity does not justify omitting validation, secure access, persistence guarantees, testing, backups or required safeguards. Prefer the least complicated correct implementation.
 
+## Enquiry management — accepted Phase 2 scope
+
+Owner decision (2026-12-15): first-party enquiry form, dedicated SQL enquiry table and authenticated hospital admin management are Phase 2. Phase 1 only offers direct contact links; no Google Sheets enquiry register, third-party form service or enquiry API. See revised ADR-007. Design detailed data fields, staff roles, validation, retention and security before implementation.
+
 ## Phase boundary and migration
 
 Do not convert the current Phase 1 static implementation or Google Drive/Sheets workflows merely because this Phase 2 decision is accepted. Preserve the public content contract and UI components. Evaluate and approve any migration of existing CMS content or private enquiry records separately; use a verified migration and rollback plan. Do not place patient information, credentials or private operational records in public JSON, public buckets or Git.

@@ -42,3 +42,13 @@ export type DoctorsContent = {
   expertiseHeading: string; experienceHeading: string; qualificationsHeading: string; aboutHeading: string;
   draftLabel: string; placeholderLabel: string; introNote: string; groups: DoctorGroup[];
 };
+
+export type ContactContent = {
+  title: string; description: string; intro: string;
+  mapTitle: string; mapAction: string; addressLabel: string;
+  emailLabel: string; phoneLabel: string; emailPending: string; phonePending: string;
+  chatHeading: string; chatIntro: string; chatLabel: string; chatPending: string; chatMessage: string;
+  privacyNote: string; devNotice: string;
+  production: { whatsapp: string | null };
+  development: { email: string | null; whatsapp: string | null };
+};

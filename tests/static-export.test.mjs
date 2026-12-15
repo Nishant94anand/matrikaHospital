@@ -59,3 +59,23 @@ for (const doctor of doctors.groups.flatMap(group => group.doctors)) {
     assert.ok(html.includes(escapeHtml(doctors.draftLabel)));
   });
 }
+
+test('Contact Us static export has ordered direct-contact links and no enquiry form', () => {
+  const contact = JSON.parse(read('src/content/contact.json'));
+  const html = exportHtml('/contact');
+  assert.ok(html.includes('<h1>' + escapeHtml(contact.title) + '</h1>'));
+  const map = html.indexOf('class="contact-map-link"');
+  const email = site.preview.enabled ? contact.development.email ?? site.email : site.email;
+  const phone = site.phone;
+  const whatsapp = site.preview.enabled ? contact.development.whatsapp ?? contact.production.whatsapp : contact.production.whatsapp;
+  assert.ok(map >= 0);
+  assert.ok(html.includes('href="' + escapeHtml(site.directionsUrl) + '"'));
+  const mailLink = email ? html.indexOf('href="mailto:' + email + '"', map) : -1;
+  const phoneLink = phone ? html.indexOf('href="tel:' + phone.replace(/[^+\d]/g, '') + '"', map) : -1;
+  const chatLink = whatsapp ? html.indexOf('href="https://wa.me/' + whatsapp.replace(/\D/g, '') + '?text=', map) : -1;
+  if (email) assert.ok(mailLink > map);
+  if (phone) assert.ok(phoneLink > Math.max(map, mailLink));
+  if (whatsapp) assert.ok(chatLink > Math.max(map, mailLink, phoneLink));
+  if (site.preview.enabled) assert.ok(html.includes(escapeHtml(contact.devNotice)));
+  assert.ok(!/<form(?:\s|>)/i.test(html), 'No website enquiry submission form in Phase 1');
+});

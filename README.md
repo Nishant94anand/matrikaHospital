@@ -1,6 +1,6 @@
 # Matrika — Manjula Nursing Home
 
-Development preview: local-content homepage, all six About Us pages and Doctors directory with four profiles, no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
+Development preview: local-content homepage, all six About Us pages and Doctors directory with four profiles, and Contact Us direct-contact page; no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
 
 ## Run locally
 
@@ -16,6 +16,7 @@ Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm
 ## Content and components
 
 - `src/content/site.json`: shared branding, contact, navigation, footer and verified/pending links.
+- `src/content/contact.json`: Contact Us copy, temporary DEV email/WhatsApp and official WhatsApp destination; official email/address/phone remain in site.json.
 - `src/content/homepage.json`: homepage section text and carousel interval.
 - `src/content/doctors.json`: doctor groups, profile details, qualifications, biographies, photo paths, draft notes and directory copy; provider derives doctor navigation from this file.
 - `src/content/about.json`: all About Us page copy, descriptions, image metadata, cards, editorial review labels and Careers email configuration.
@@ -24,7 +25,7 @@ Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm
 - `public/media/`: original Matrika logo and explicitly labeled preview illustrations.
 - `src/lib/content/`: typed local build-time provider and runtime manifest loader.
 - `src/components/`: shared shell, responsive navigation, media viewer, carousel, testimonials and map.
-- `src/app/`: route composition; homepage, About Us and Doctors are implemented, other routes remain labeled development placeholders.
+- `src/app/`: route composition; homepage, About Us, Doctors and Contact Us are implemented, other routes remain labeled development placeholders.
 
 ### Future storage switch
 
@@ -32,7 +33,7 @@ For homepage media, expose the same JSON contract (`hero` and `testimonials` arr
 
 ### Scope and outstanding verification
 
-This is a development preview only, marked noindex/nofollow. The original logo is reused from the repository. Hero artwork and testimonial cards are clearly labeled placeholders, not actual hospital photos or reviews. The public Maps listing and matching directories supply the preview address and telephone (checked 2026-12-15). Email and social accounts remain unset pending institutional confirmation. The directions/reviews link targets the listed Google place ID; the iframe uses a name-and-address search and its exact pin must still be visually verified. Confirm all institutional contact details before production. Other inner routes and policy pages remain navigation placeholders. About Us copy based on the supplied PDF is adapted for the preview; missing copy and illustrations are explicitly marked as unverified AI drafts. Careers mailto is disabled until an approved recipient is configured. No contact form, Drive, Google credentials, serverless proxy or real patient/review content has been implemented.
+This is a development preview only, marked noindex/nofollow. The original logo is reused from the repository. Hero artwork and testimonial cards are clearly labeled placeholders, not actual hospital photos or reviews. The public Maps listing and matching directories supply the preview address and telephone (checked 2026-12-15). Official email and social accounts remain unset pending institutional confirmation. Contact Us uses owner-supplied temporary email and WhatsApp only in preview mode; replace before launch. Noindex is not access control; temporary contact details are visible in the public preview/repository. The directions/reviews link targets the listed Google place ID; the iframe uses a name-and-address search and its exact pin must still be visually verified. Confirm all institutional contact details before production. Other inner routes and policy pages remain navigation placeholders. About Us copy based on the supplied PDF is adapted for the preview; missing copy and illustrations are explicitly marked as unverified AI drafts. Careers mailto is disabled until an approved recipient is configured. No contact form, Drive, Google credentials, serverless proxy or real patient/review content has been implemented.
 
 This iteration uses Next.js App Router, React, TypeScript, static export and shared plain CSS design tokens (no additional UI framework, animation or carousel dependency). Tailwind was proposed earlier; it is not introduced here to keep this first slice simple. Verify the build, browser navigation, portrait/landscape, keyboard, image viewer, carousel, map, accessibility and performance before deployment. Do not publish the preview as the hospital website.
 
@@ -43,3 +44,7 @@ Edit `src/content/about.json` for text, image paths/dimensions/alt text/captions
 ### Editing Doctors
 
 Edit `src/content/doctors.json` to change the ordered department groups, add a profile, update the text or replace the media reference. Put approved portraits in `public/media/doctors/`. Doctor navigation and static profile URLs derive from the ordered records through the shared provider; do not duplicate the doctor links in `site.json`. All current content is a DEV preview, with abstract illustrated placeholders rather than actual doctor photographs. Obtain institutional approval and Dr. Rahul's actual details before publication. Rebuild to publish changes.
+
+### Contact Us and enquiries
+
+Edit `src/content/contact.json` for page copy and WhatsApp settings. Edit `src/content/site.json` for approved shared contact information. The Contact Us preview selects temporary email and WhatsApp when `site.preview.enabled` is true; when false, it selects only official destinations. The map, mailto, tel and wa.me actions are direct links. No form or submission service is used. Enquiry persistence and staff management are deferred to a first-party SQL backend and authenticated admin portal in Phase 2 (ADR-007). Do not use the preview for real patient enquiries.

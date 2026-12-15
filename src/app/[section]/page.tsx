@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent } from '@/lib/content/provider';
+import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getContactContent } from '@/lib/content/provider';
 import AboutPage from '@/components/about/AboutPage';
 import DoctorsDirectory from '@/components/doctors/DoctorsDirectory';
+import ContactPage from '@/components/contact/ContactPage';
 import PreviewPage from '@/components/layout/PreviewPage';
 type Props = { params: Promise<{ section: string }> };
 // Generate only single-segment pages here, not in the shared layout.
@@ -21,6 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const content = getDoctorsContent();
     return { title: content.title, description: content.description };
   }
+  if (section === 'contact') {
+    const content = getContactContent();
+    return { title: content.title, description: content.description };
+  }
   const item = [...site.navigation, ...site.policies].find(link => link.href === '/' + section);
   return { title: item?.label ?? site.preview.pageHeading };
 }
@@ -33,6 +38,7 @@ export default async function Page({ params }: Props) {
     return <AboutPage content={getAboutContent()} section={page}/>;
   }
   if (section === 'doctors') return <DoctorsDirectory content={getDoctorsContent()}/>;
+  if (section === 'contact') return <ContactPage site={site} content={getContactContent()}/>;
   const group = site.navigation.find(item => item.href === '/' + section);
   const item = group ?? site.policies.find(item => item.href === '/' + section);
   if (!item) notFound();
