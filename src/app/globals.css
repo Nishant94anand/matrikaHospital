@@ -265,3 +265,6 @@ a.contact-method:hover{background:var(--surface-teal);border-color:var(--brand-t
 @media(min-width:64rem){.gallery-album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:39.99rem){.gallery-event-heading{flex-wrap:wrap}.gallery-view-all{align-self:start}}
 @media(prefers-reduced-motion:reduce){.gallery-image{transition:none}}
+
+/* Footer policy pages reuse the existing typography and review notice. */
+.policy-page{max-width:58rem;margin-inline:auto}.policy-section{display:grid;gap:.65rem}.policy-section h2{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--primary);line-height:1.4}

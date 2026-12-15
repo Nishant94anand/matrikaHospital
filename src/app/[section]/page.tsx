@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getContactContent, getServicesContent, getGalleryContent } from '@/lib/content/provider';
+import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getContactContent, getServicesContent, getGalleryContent, getPoliciesContent, getPolicyPage } from '@/lib/content/provider';
 import AboutPage from '@/components/about/AboutPage';
 import DoctorsDirectory from '@/components/doctors/DoctorsDirectory';
 import ContactPage from '@/components/contact/ContactPage';
@@ -8,6 +8,7 @@ import ServicesOverview from '@/components/services/ServicesOverview';
 import GalleryOverview from '@/components/gallery/GalleryOverview';
 import { readAlbumImages } from '@/lib/content/gallery-files.mjs';
 import PreviewPage from '@/components/layout/PreviewPage';
+import PolicyPage from '@/components/layout/PolicyPage';
 type Props = { params: Promise<{ section: string }> };
 // Generate only single-segment pages here, not in the shared layout.
 export function generateStaticParams() {
@@ -37,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const content = getContactContent();
     return { title: content.title, description: content.description };
   }
+  const policy = getPolicyPage(section);
+  if (policy && site.policies.some(link => link.href === '/' + section)) return { title: policy.title, description: policy.description, robots: { index: false, follow: false } };
   const item = [...site.navigation, ...site.policies].find(link => link.href === '/' + section);
   return { title: item?.label ?? site.preview.pageHeading };
 }
@@ -56,6 +59,8 @@ export default async function Page({ params }: Props) {
     return <GalleryOverview content={content} albums={albums}/>;
   }
   if (section === 'contact') return <ContactPage site={site} content={getContactContent()}/>;
+  const policy = getPolicyPage(section);
+  if (policy && site.policies.some(link => link.href === '/' + section)) return <PolicyPage content={getPoliciesContent()} policy={policy}/>;
   const group = site.navigation.find(item => item.href === '/' + section);
   const item = group ?? site.policies.find(item => item.href === '/' + section);
   if (!item) notFound();

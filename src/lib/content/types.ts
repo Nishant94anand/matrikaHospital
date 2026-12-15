@@ -77,3 +77,6 @@ export type GalleryContent = {
   albums: GalleryAlbum[];
 };
 export type GalleryAlbumWithImages = GalleryAlbum & { images: MediaItem[] };
+
+export type PolicyPageContent = { slug: string; title: string; description: string; intro: string; sections: { heading: string; paragraphs: string[] }[] };
+export type PoliciesContent = { eyebrow: string; draftLabel: string; contactLabel: string; pages: PolicyPageContent[] };

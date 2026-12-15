@@ -152,3 +152,16 @@ test('Homepage carousel has centered pagination without visible captions or play
     assert.ok(!html.includes('aria-label="Resume slideshow"'));
   }
 });
+
+const policies = JSON.parse(read('src/content/policies.json'));
+for (const policy of policies.pages) {
+  test('Policy exports draft content rather than an under-development placeholder: ' + policy.slug, () => {
+    const html = exportHtml('/' + policy.slug);
+    assert.ok(html.includes('<h1>' + escapeHtml(policy.title) + '</h1>'));
+    assert.ok(html.includes(escapeHtml(policy.intro)));
+    assert.ok(html.includes(escapeHtml(policies.draftLabel)));
+    for (const section of policy.sections) assert.ok(html.includes('<h2>' + escapeHtml(section.heading) + '</h2>'));
+    assert.ok(!html.includes('class="preview-page"'));
+    assert.ok(/<meta name="robots" content="[^"]*noindex/.test(html));
+  });
+}

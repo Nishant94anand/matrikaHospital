@@ -183,3 +183,19 @@ test('Gallery automatically discovers new photos, filters non-images, sorts natu
     assert.throws(()=>readAlbumImages({...album,folder:'/media/gallery/../../private'},root));
   } finally { rmSync(root,{recursive:true,force:true}); }
 });
+
+const policies = read('src/content/policies.json');
+test('Existing footer policy links each have one complete draft and no new routes', () => {
+  assert.equal(policies.pages.length, 3);
+  assert.deepEqual(policies.pages.map(page => ({ label: page.title, href: '/' + page.slug })), site.policies);
+  assert.ok(policies.draftLabel.includes('not an approved policy'));
+  for (const page of policies.pages) {
+    assert.ok(page.description.trim() && page.intro.trim());
+    assert.ok(page.sections.length >= 4);
+    assert.equal(new Set(page.sections.map(section => section.heading)).size, page.sections.length);
+    for (const section of page.sections) {
+      assert.ok(section.heading.trim() && section.paragraphs.length);
+      assert.ok(section.paragraphs.every(paragraph => typeof paragraph === 'string' && paragraph.trim()));
+    }
+  }
+});

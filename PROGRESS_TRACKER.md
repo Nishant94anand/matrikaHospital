@@ -27,7 +27,7 @@ Suggested new-session prompt:
 **Milestone: all six primary website sections implemented for local-content development review.** Owner expressed satisfaction with the website and latest Gallery styling. This is stakeholder feedback, not formal production acceptance or comprehensive test certification.
 
 - Application checkpoint: [4233a78](https://github.com/Nishant94anand/matrikaHospital/commit/4233a78d35402a5162db06bcf647cd5b54761683). All work remains on the development branch; PR #1 is not merged.
-- Home, About Us, Our Doctors, Services, Gallery and Contact Us are implemented. Current inventory: 28 configured URLs including three policy placeholders and the About Us entry/default Journey duplication (25 implemented URLs, 24 distinct functional pages).
+- Home, About Us, Our Doctors, Services, Gallery and Contact Us are implemented. Current inventory: 28 configured URLs, including three policy drafts now implemented and the About Us entry/default Journey duplication (27 distinct pages).
 - Today's final refinements: stable centered homepage pagination without visible captions or Play/Pause, automatic mouse-hover pause/resume; Gallery folder discovery and optional photo stories, swipe viewer, uniform soft-teal event cards and solid View All links; Contact Us desktop information pane and direct Maps/email/phone/WhatsApp actions.
 - Owner reviewed live screens during the session, including Gallery and Contact Us. Exact latest deployed SHA and complete build/postbuild, accessibility and device QA remain unconfirmed independently.
 - Next work: approve real imagery and medical/institutional copy, confirm official contacts and map, finish policies, approved Phase 1 editorial CMS integration, staging protection, SEO/performance and production-readiness review. No production launch or merge authorized.
@@ -48,7 +48,7 @@ Suggested new-session prompt:
 | Services | Implemented for development preview | Linked overview and six data-driven detail pages; service scope and photos awaiting approval |
 | Gallery | Implemented for development preview | Three folder-driven albums, responsive previews and full album viewer; approved media pending |
 | Contact Us | Implemented for development preview | Clickable map, address, email, telephone and WhatsApp; temporary contacts pending replacement |
-| Policies | Navigation placeholders | Approved policy text pending |
+| Policies | Three sample drafts implemented | Existing footer links retained; client/legal review and approval pending |
 | Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
 | Backend, database, admin portal | Not implemented | Phase 2 direction accepted; concrete technology choices and feature scope remain open |
 | Official domain and production launch | Not started | No production approval; no merge to main authorized |
@@ -175,6 +175,12 @@ Cloudflare build of cd7c856 compiled but failed TypeScript TS2322 in provider.ts
 - ADR-007 revised: Phase 1 direct contact only; Google Sheets enquiry register, Apps Script, Formspree and all website enquiry collection removed from scope. Phase 2 first-party enquiry form + private SQL table + authenticated hospital admin portal. Editorial CMS decision unchanged.
 - Tests for static links, preview contact selection and lack of a form added; actual build, deployment, map pin and client launch behavior still need verification.
 
+### Footer policy drafts — implemented (2026-12-15)
+
+Owner requested sample content for the three existing footer links only, to review with the client and then edit or remove. `/privacy-policy`, `/disclaimer` and `/terms-of-use` now render one reusable static `PolicyPage` template with content in `src/content/policies.json` via the typed provider. No new links, routes, third-party services, forms or dependencies. The previous placeholder has been replaced with readable English drafts and an explicit not-approved notice; policy routes remain noindex/nofollow even if preview mode changes, until separately approved. Existing footer, layout and route inventory unchanged. Content and static-export regression checks added; build and live review pending.
+
+Reference themes reviewed: [Max privacy](https://www.maxhealthcare.in/privacy-policy), [Max disclaimer](https://www.maxhealthcare.in/disclaimer), [Max terms](https://www.maxhealthcare.in/terms-and-conditions), [Fortis privacy](https://www.fortishealthcare.com/privacy-policy). Original wording tailored to informational Phase 1, not copied corporate terms. No claim of legal compliance, no invented grievance officer, response SLA, retention period or security guarantee. Actual hospital practices, approved privacy contact, cookie/logging arrangements, applicable obligations and wording require client/legal confirmation. Keep review notice until approval; reconsider whether to retain all three links with client.
+
 ## 6. Actual cloud deployment — Cloudflare Pages
 
 Owner completed the GitHub-integrated deployment on **2026-12-15** and confirmed that the website is running at [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/). This is a real hosted development site, not localhost. The configuration below was reviewed from the owner's Cloudflare setup screenshot before deployment.
@@ -247,7 +253,7 @@ Existing route shells must not be mistaken for completed feature pages.
 - **Our Doctors:** implementation complete for development preview; confirm missing biographies, photos, credentials and institutional approval, especially Dr. Rahul Kashyap. See the Doctors implementation note below and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 - **Services:** overview and six detail pages implemented for development preview. Review service descriptions and approve actual photographs, particularly imaging, pharmacy and pathology scope; verify all six routes. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md).
 - **Gallery:** overview and three album pages implemented. Replace illustrative placeholders with approved media and patient consent as required; verify folder discovery and viewer on mobile/desktop. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md).
-- **Contact Us:** direct-contact page implemented; confirm final official email/WhatsApp, map pin and phone, and verify link behavior. No Phase 1 enquiry form. First-party SQL enquiry management is Phase 2 per revised [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
+- **Contact Us:** direct-contact page implemented; confirm final official email/WhatsApp, map pin and phone, and verify link behavior. No Phase 1 enquiry form. First-party SQL enquiry management is Phase 2 per revised [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use now contain sample website-specific drafts pending approved wording or removal by the client.
 - **CMS:** ADR-003's Phase 1 Google Drive/Sheets approach remains accepted but deferred in this implementation slice. No Drive integration, serverless proxy, API keys or database provisioned. Preserve the typed content boundary. A future same-origin endpoint can return the homepage media manifest contract without exposing credentials.
 - **Phase 2:** [ADR-011](docs/engineering/decisions/ADR-011-phase-2-backend-and-data-architecture.md) accepts Node.js-based backend, JSON/NoSQL-style editorial documents and relational SQL for transactional/operational data. Separate NoSQL database is not mandatory. First-party enquiry management (SQL table and authenticated admin portal) is accepted Phase 2 scope. Appointments, doctor scheduling, counters and payments remain potential future scope. Runtime/provider, framework, SQL engine, durable JSON storage, object storage, authentication and security design remain open. Keep deployment portable and patient data private.
 
@@ -259,7 +265,7 @@ Existing route shells must not be mistaken for completed feature pages.
 - [ ] Run complete local content/type/build checks; generate and commit a verified dependency lockfile.
 - [ ] Review and approve actual homepage imagery, testimonials, institutional contact/map pin, About Us text and photographs; obtain approved Careers email.
 - [ ] Verify Doctors overview, grouped card swiping, image viewer, links, active sidebar and all four profiles; obtain approved portraits and Dr. Rahul's details. Agree on next implementation slice with owner.
-- [ ] Verify all six primary sections, finalize policy pages, approve content/media and implement approved CMS integration incrementally.
+- [ ] Verify all six primary sections, review/approve or remove the three sample policy pages, approve content/media and implement approved CMS integration incrementally.
 - [ ] Complete NFR, privacy, accessibility, SEO, content and production launch checks; confirm domain ownership/DNS and explicit merge authorization.
 - [ ] Verify Contact Us on desktop/mobile: Maps, mailto, tel, WhatsApp; replace DEV contacts with approved official destinations and protect staging access.
 - [ ] Evaluate Workers and Node.js backend deployment options when Phase 2 is authorized.
@@ -284,6 +290,8 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Visible hero Play/Pause removed; automatic hover/focus pause-resume and centered pagination |
 | 2026-12-15 | Cloudflare gallery build TS2322 fixed: sparse optional caption keys modeled with Partial<Record>; targeted TypeScript reproduction passes |
 | 2026-12-15 | All six primary sections implemented; owner expressed satisfaction; consolidated session-close handover and pending SEO/production checklist recorded |
+
+| 2026-12-15 | Three existing footer policy placeholders replaced with JSON-backed review drafts; no new routes or links |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 
