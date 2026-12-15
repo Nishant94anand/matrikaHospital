@@ -34,7 +34,7 @@ Suggested new-session prompt:
 | Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
 | Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
 | Services | Implemented for development preview | Linked overview and six data-driven detail pages; service scope and photos awaiting approval |
-| Gallery | Navigation placeholders | Three gallery routes exist; full page implementation pending |
+| Gallery | Implemented for development preview | Three folder-driven albums, responsive previews and full album viewer; approved media pending |
 | Contact Us | Implemented for development preview | Clickable map, address, email, telephone and WhatsApp; temporary contacts pending replacement |
 | Policies | Navigation placeholders | Approved policy text pending |
 | Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
@@ -133,6 +133,13 @@ The old shared parent layout generated parameters for sections without children 
 - PDF-derived drafts: IVF/infertility (p. 9), orthopaedics (p. 10), obstetrics/gynaecology (mission and doctor bios, pp. 4, 7), fetal ultrasound reference (p. 2). Imaging additional details, pharmacy and pathology are explicitly DEV drafts; no unverified equipment, licence, accreditation, stock, outcome or test-menu claims. Advanced andrology availability remains in-house or partner as stated in the source, pending confirmation. Twelve original SVG illustrations are not real facility/patient photographs. Replace with approved photos and verify service scope before launch.
 - Content/export regression tests extended; actual Next.js build and responsive browser verification pending. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md).
 
+### Gallery — implemented (2026-12-15)
+
+- `/gallery` introduces the gallery and lists events vertically, with up to three preview thumbnails on tablet/desktop and one on phone; View All and shared sidebar links open the same album detail. All Albums return link, active navigation and mobile menu reused.
+- Existing three albums have a reusable detail template with all discovered files, three columns on desktop, two on tablet and one on phone. Click/tap opens shared image viewer scoped to that album; arrows, keyboard, mobile swipe, counter, close and focus restoration. Original aspect ratio retained in viewer; uniform thumbnail crop only.
+- `src/content/gallery.json` defines album names, descriptions, folders, ordering and optional filename-keyed `captions` (alt and/or caption). `src/lib/content/gallery-files.mjs` discovers direct image files at build time, naturally sorted by filename, supported JPEG/PNG/WebP/AVIF/GIF/SVG, ignores hidden files, directories and unsupported types. Adding/removing a photo requires commit/push and rebuild, not code or JSON change. Captions are optional and shown only when nonempty, both below thumbnail and in expanded viewer. Optional alt metadata recommended for approved photographs. No client-side filesystem access, runtime server or API. Full-size images currently lazy-loaded; separate optimized thumbnails deferred.
+- Six original illustrative SVGs per album (18 total), clearly DEV-marked, no actual event/patient photos or fictional testimonials. Replace with approved photos and consent before launch. Only direct files in configured folder are discovered. Tests cover discovery after file addition/removal, order, format filtering, captions, empty folder and route exports. Actual build and browser verification pending.
+
 ### Contact Us — implemented (2026-12-15)
 
 - Owner-approved desktop refinement (Option B): at 64rem (1024px) and wider, use the full existing site container with a standalone contact-information pane styled like the inner-page sidebar on the left (email, telephone), and map/address plus WhatsApp CTA on the right. This is not the shared navigation sidebar. Below 64rem retain the previous stacked layout, spacing and contact order. No link destinations, map behavior, privacy copy or DEV contacts changed. Future Phase 2 enquiry form remains deferred; the main column can accommodate it.
@@ -213,7 +220,7 @@ Existing route shells must not be mistaken for completed feature pages.
 
 - **Our Doctors:** implementation complete for development preview; confirm missing biographies, photos, credentials and institutional approval, especially Dr. Rahul Kashyap. See the Doctors implementation note below and [ADR-002](docs/engineering/decisions/ADR-002-doctors-page-architecture.md).
 - **Services:** overview and six detail pages implemented for development preview. Review service descriptions and approve actual photographs, particularly imaging, pharmacy and pathology scope; verify all six routes. See [ADR-005](docs/engineering/decisions/ADR-005-services-page-architecture.md).
-- **Gallery:** 35 Years of Healthcare, Diwali 2026 – Rangoli, Patient Stories. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md). Approved media and patient consent required.
+- **Gallery:** overview and three album pages implemented. Replace illustrative placeholders with approved media and patient consent as required; verify folder discovery and viewer on mobile/desktop. See [ADR-006](docs/engineering/decisions/ADR-006-gallery-page-architecture.md).
 - **Contact Us:** direct-contact page implemented; confirm final official email/WhatsApp, map pin and phone, and verify link behavior. No Phase 1 enquiry form. First-party SQL enquiry management is Phase 2 per revised [ADR-007](docs/engineering/decisions/ADR-007-contact-us-and-enquiry-architecture.md). Privacy Policy, Medical Disclaimer and Terms of Use are placeholders pending approved wording.
 - **CMS:** ADR-003's Phase 1 Google Drive/Sheets approach remains accepted but deferred in this implementation slice. No Drive integration, serverless proxy, API keys or database provisioned. Preserve the typed content boundary. A future same-origin endpoint can return the homepage media manifest contract without exposing credentials.
 - **Phase 2:** [ADR-011](docs/engineering/decisions/ADR-011-phase-2-backend-and-data-architecture.md) accepts Node.js-based backend, JSON/NoSQL-style editorial documents and relational SQL for transactional/operational data. Separate NoSQL database is not mandatory. First-party enquiry management (SQL table and authenticated admin portal) is accepted Phase 2 scope. Appointments, doctor scheduling, counters and payments remain potential future scope. Runtime/provider, framework, SQL engine, durable JSON storage, object storage, authentication and security design remain open. Keep deployment portable and patient data private.
@@ -226,7 +233,7 @@ Existing route shells must not be mistaken for completed feature pages.
 - [ ] Run complete local content/type/build checks; generate and commit a verified dependency lockfile.
 - [ ] Review and approve actual homepage imagery, testimonials, institutional contact/map pin, About Us text and photographs; obtain approved Careers email.
 - [ ] Verify Doctors overview, grouped card swiping, image viewer, links, active sidebar and all four profiles; obtain approved portraits and Dr. Rahul's details. Agree on next implementation slice with owner.
-- [ ] Implement remaining page groups and approved CMS integration incrementally.
+- [ ] Verify all six primary sections, finalize policy pages, approve content/media and implement approved CMS integration incrementally.
 - [ ] Complete NFR, privacy, accessibility, SEO, content and production launch checks; confirm domain ownership/DNS and explicit merge authorization.
 - [ ] Verify Contact Us on desktop/mobile: Maps, mailto, tel, WhatsApp; replace DEV contacts with approved official destinations and protect staging access.
 - [ ] Evaluate Workers and Node.js backend deployment options when Phase 2 is authorized.
@@ -245,6 +252,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Contact Us direct-contact page implemented; enquiry capture deferred to first-party Phase 2 SQL/admin portal |
 | 2026-12-15 | Contact Us Option B desktop layout: independent left contact pane, map/address and WhatsApp in main column; narrow layout retained |
 | 2026-12-15 | Services overview and six JSON-backed service pages implemented with expandable illustrative media |
+| 2026-12-15 | Gallery overview, three folder-driven albums, optional photo stories and swipe-enabled viewer implemented |
 
 Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/TECH_STACK.md), [repository structure](docs/engineering/REPOSITORY_STRUCTURE.md), [all ADRs](docs/engineering/decisions/), [design documents](docs/design/) and [reference materials](docs/engineering/references/) for the complete context.
 

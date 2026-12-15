@@ -66,20 +66,7 @@
     {
       "label": "Gallery",
       "href": "/gallery",
-      "children": [
-        {
-          "label": "35 Years of Healthcare",
-          "href": "/gallery/35-years"
-        },
-        {
-          "label": "Diwali 2026 – Rangoli",
-          "href": "/gallery/diwali-2026"
-        },
-        {
-          "label": "Patient Stories",
-          "href": "/gallery/patient-stories"
-        }
-      ]
+      "children": []
     },
     {
       "label": "Contact Us",

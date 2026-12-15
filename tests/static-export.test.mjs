@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readAlbumImages } from '../src/lib/content/gallery-files.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const site = JSON.parse(read('src/content/site.json'));
@@ -12,6 +13,11 @@ const services = JSON.parse(read('src/content/services.json'));
 const serviceGroup = site.navigation.find(group => group.href === '/services');
 assert.deepEqual(serviceGroup.children, [], 'Service links must derive from services.json');
 serviceGroup.children = services.services.map(service => ({ label: service.name, href: '/services/' + service.slug }));
+const gallery = JSON.parse(read('src/content/gallery.json'));
+const galleryGroup = site.navigation.find(group => group.href === '/gallery');
+assert.deepEqual(galleryGroup.children, [], 'Album links must derive from gallery.json');
+galleryGroup.children = gallery.albums.map(album => ({ label: album.name, href: '/gallery/' + album.slug }));
+
 
 
 const about = JSON.parse(read('src/content/about.json'));
@@ -105,5 +111,29 @@ for (const service of services.services) {
     assert.ok(html.includes(escapeHtml(services.draftLabel)));
     for (const image of service.images) assert.ok(html.includes('src="' + escapeHtml(image.src) + '"'));
     assert.ok(html.includes('href="/contact/"'));
+  });
+}
+
+test('Gallery overview links to each album and renders at most three preview thumbnails per album', () => {
+  const html = exportHtml('/gallery');
+  assert.ok(html.includes('<h1>' + escapeHtml(gallery.title) + '</h1>'));
+  for (const album of gallery.albums) {
+    assert.ok(html.includes('href="/gallery/' + album.slug + '/"'));
+    const items = readAlbumImages(album);
+    for (const item of items.slice(0,3)) assert.ok(html.includes('src="' + escapeHtml(item.src) + '"'));
+  }
+  assert.equal((html.match(/class="gallery-photo-button"/g) ?? []).length,gallery.albums.reduce((sum,album)=>sum+Math.min(3,readAlbumImages(album).length),0));
+});
+for (const album of gallery.albums) {
+  test('Gallery album exports every discovered photo and optional stories: ' + album.slug, () => {
+    const html = exportHtml('/gallery/' + album.slug);
+    const items = readAlbumImages(album);
+    assert.ok(html.includes('<h1>' + escapeHtml(album.name) + '</h1>'));
+    assert.equal((html.match(/class="gallery-photo-button"/g) ?? []).length,items.length);
+    for (const item of items) {
+      assert.ok(html.includes('src="' + escapeHtml(item.src) + '"'),item.src);
+      if (item.caption) assert.ok(html.includes('<figcaption>' + escapeHtml(item.caption) + '</figcaption>'));
+    }
+    assert.equal((html.match(/<figcaption>/g) ?? []).length,items.filter(item=>item.caption).length);
   });
 }

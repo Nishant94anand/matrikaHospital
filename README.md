@@ -1,6 +1,6 @@
 # Matrika — Manjula Nursing Home
 
-Development preview: local-content homepage, all six About Us pages and Doctors directory with four profiles, Services overview with six detail pages, and Contact Us direct-contact page; no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
+Development preview: local-content homepage, all six About Us pages and Doctors directory with four profiles, Services overview with six detail pages, folder-driven Gallery, and Contact Us direct-contact page; no Google Drive integration. See [architecture decisions](docs/engineering/decisions/) and [quality requirements](docs/engineering/NON_FUNCTIONAL_REQUIREMENTS.md).
 
 ## Run locally
 
@@ -17,6 +17,7 @@ Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm
 
 - `src/content/site.json`: shared branding, contact, navigation, footer and verified/pending links.
 - `src/content/services.json`: ordered service records, introduction, linked summaries, detailed care areas, draft notes and media; provider derives service links from these records.
+- `src/content/gallery.json`: album ordering, descriptions, public folder paths and optional filename-keyed captions/alt text.
 - `src/content/contact.json`: Contact Us copy, temporary DEV email/WhatsApp and official WhatsApp destination; official email/address/phone remain in site.json.
 - `src/content/homepage.json`: homepage section text and carousel interval.
 - `src/content/doctors.json`: doctor groups, profile details, qualifications, biographies, photo paths, draft notes and directory copy; provider derives doctor navigation from this file.
@@ -26,7 +27,7 @@ Open http://localhost:3000. Check the content fixtures with `npm test`, run `npm
 - `public/media/`: original Matrika logo and explicitly labeled preview illustrations.
 - `src/lib/content/`: typed local build-time provider and runtime manifest loader.
 - `src/components/`: shared shell, responsive navigation, media viewer, carousel, testimonials and map.
-- `src/app/`: route composition; homepage, About Us, Doctors, Services and Contact Us are implemented, other routes remain labeled development placeholders.
+- `src/app/`: route composition; all six primary sections are implemented, other routes remain labeled development placeholders.
 
 ### Future storage switch
 
@@ -53,3 +54,7 @@ Edit `src/content/contact.json` for page copy and WhatsApp settings. Edit `src/c
 ### Editing Services
 
 Edit `src/content/services.json` to update overview copy, order, service details, care areas and image paths. Approved photos can replace SVG placeholders under `public/media/services/`. The typed provider derives service navigation and static route generation from the same records; do not duplicate service links in `site.json`. Review all claims and facility scope, replace DEV artwork and rebuild before publication.
+
+### Editing Gallery
+
+Each album in `src/content/gallery.json` points to a folder under `public/media/gallery/`. Drop approved JPEG, PNG, WebP, AVIF, GIF or SVG images directly into that folder. The build discovers them automatically, in natural filename order (e.g. 01, 02, 10); commit/push to trigger a fresh static deployment. No per-photo JSON entry required. Remove old placeholders when replacing them. For an optional photo story, add an exact filename key to the album's `captions` object, such as `"07-celebration.jpg": { "alt": "Staff celebrating the anniversary", "caption": "First line.\nSecond line." }` (use escaped newlines in JSON). Either field can be omitted; missing caption means no caption rendered. Supply descriptive alt text for approved photos. New albums require one JSON record and a folder, not a page component. Only direct files are scanned; unsupported formats and hidden files ignored. Missing folder is an empty album. All sample illustrations are DEV only; obtain publication consent and remove private/unapproved material before pushing to the public media directory. No separate thumbnail pipeline yet; resize/optimize real photos before committing.

@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getDoctor, getServicesContent, getService } from '@/lib/content/provider';
+import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getDoctor, getServicesContent, getService, getGalleryContent, getGalleryAlbum } from '@/lib/content/provider';
 import AboutPage from '@/components/about/AboutPage';
 import DoctorProfile from '@/components/doctors/DoctorProfile';
 import ServiceDetail from '@/components/services/ServiceDetail';
+import GalleryAlbumPage from '@/components/gallery/GalleryAlbumPage';
+import { readAlbumImages } from '@/lib/content/gallery-files.mjs';
 import PreviewPage from '@/components/layout/PreviewPage';
 type Props = { params: Promise<{ section: string; item: string }> };
 export const dynamicParams = false;
@@ -33,6 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!service) notFound();
     return { title: service.name, description: service.description };
   }
+  if (section === 'gallery') {
+    const album = getGalleryAlbum(item);
+    if (!album) notFound();
+    return { title: album.name, description: album.description };
+  }
   const link = getSiteContent().navigation.flatMap(group => group.children).find(link => link.href === '/' + section + '/' + item);
   return { title: link?.label ?? 'Page not found' };
 }
@@ -55,6 +62,11 @@ export default async function Page({ params }: Props) {
     const service = getService(item);
     if (!service) notFound();
     return <ServiceDetail service={service} copy={getServicesContent()}/>;
+  }
+  if (section === 'gallery') {
+    const album = getGalleryAlbum(item);
+    if (!album) notFound();
+    return <GalleryAlbumPage album={{ ...album, images: readAlbumImages(album) }} copy={getGalleryContent()}/>;
   }
   return <PreviewPage label={link.label} site={site}/>;
 }

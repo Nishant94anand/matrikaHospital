@@ -64,3 +64,15 @@ export type ServicesContent = {
   contactHeading: string; contactText: string; contactLabel: string;
   draftLabel: string; overviewNote: string; services: Service[];
 };
+
+export type GalleryAlbum = {
+  slug: string; name: string; description: string; folder: string; draft: boolean;
+  captions?: Record<string, { alt?: string; caption?: string }>;
+};
+export type GalleryContent = {
+  title: string; eyebrow: string; description: string; intro: string;
+  overviewLabel: string; backLabel: string; viewAllLabel: string; expandLabel: string;
+  photoLabel: string; emptyLabel: string; draftLabel: string; draftNote: string;
+  albums: GalleryAlbum[];
+};
+export type GalleryAlbumWithImages = GalleryAlbum & { images: MediaItem[] };

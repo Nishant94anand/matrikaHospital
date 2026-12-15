@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getContactContent, getServicesContent } from '@/lib/content/provider';
+import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getContactContent, getServicesContent, getGalleryContent } from '@/lib/content/provider';
 import AboutPage from '@/components/about/AboutPage';
 import DoctorsDirectory from '@/components/doctors/DoctorsDirectory';
 import ContactPage from '@/components/contact/ContactPage';
 import ServicesOverview from '@/components/services/ServicesOverview';
+import GalleryOverview from '@/components/gallery/GalleryOverview';
+import { readAlbumImages } from '@/lib/content/gallery-files.mjs';
 import PreviewPage from '@/components/layout/PreviewPage';
 type Props = { params: Promise<{ section: string }> };
 // Generate only single-segment pages here, not in the shared layout.
@@ -27,6 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const content = getServicesContent();
     return { title: content.title, description: content.description };
   }
+  if (section === 'gallery') {
+    const content = getGalleryContent();
+    return { title: content.title, description: content.description };
+  }
   if (section === 'contact') {
     const content = getContactContent();
     return { title: content.title, description: content.description };
@@ -44,6 +50,11 @@ export default async function Page({ params }: Props) {
   }
   if (section === 'doctors') return <DoctorsDirectory content={getDoctorsContent()}/>;
   if (section === 'services') return <ServicesOverview content={getServicesContent()}/>;
+  if (section === 'gallery') {
+    const content = getGalleryContent();
+    const albums = content.albums.map(album => ({ ...album, images: readAlbumImages(album) }));
+    return <GalleryOverview content={content} albums={albums}/>;
+  }
   if (section === 'contact') return <ContactPage site={site} content={getContactContent()}/>;
   const group = site.navigation.find(item => item.href === '/' + section);
   const item = group ?? site.policies.find(item => item.href === '/' + section);

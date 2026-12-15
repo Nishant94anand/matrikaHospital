@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readAlbumImages } from '../src/lib/content/gallery-files.mjs';
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const site = read('src/content/site.json');
 const doctors = read('src/content/doctors.json');
@@ -11,6 +14,11 @@ const services = read('src/content/services.json');
 const serviceGroup = site.navigation.find(group => group.href === '/services');
 assert.deepEqual(serviceGroup.children, [], 'Service links must derive from services.json');
 serviceGroup.children = services.services.map(service => ({ label: service.name, href: '/services/' + service.slug }));
+const gallery = read('src/content/gallery.json');
+const galleryGroup = site.navigation.find(group => group.href === '/gallery');
+assert.deepEqual(galleryGroup.children, [], 'Album links must derive from gallery.json');
+galleryGroup.children = gallery.albums.map(album => ({ label: album.name, href: '/gallery/' + album.slug }));
+
 
 
 const home = read('src/content/homepage.json');
@@ -133,4 +141,43 @@ test('Services records preserve initial routes and contain complete preview cont
       assert.ok(existsSync(new URL('../public' + image.src, import.meta.url)), image.src);
     }
   }
+});
+
+test('Gallery album configuration and discovered media are valid', () => {
+  const slugs = gallery.albums.map(album => album.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.deepEqual(slugs.slice(0,3), ['35-years','diwali-2026','patient-stories']);
+  for (const album of gallery.albums) {
+    const items = readAlbumImages(album);
+    assert.ok(album.name && album.description && album.folder);
+    assert.equal(new Set(items.map(item => item.id)).size, items.length);
+    for (const item of items) assert.ok(item.alt && existsSync(new URL('../public' + item.src, import.meta.url)));
+    for (const [name, meta] of Object.entries(album.captions ?? {})) {
+      assert.ok(items.some(item => item.id === album.slug + ':' + name), 'Caption refers to missing file: ' + name);
+      assert.ok(meta.alt || meta.caption);
+    }
+  }
+});
+test('Gallery automatically discovers new photos, filters non-images, sorts naturally and supports optional stories', () => {
+  const root = mkdtempSync(join(tmpdir(), 'matrika-gallery-'));
+  try {
+    const folder = join(root,'media','gallery','test');
+    mkdirSync(folder,{recursive:true});
+    const album = {slug:'test',name:'Test album',folder:'/media/gallery/test',captions:{'2-photo.jpg':{caption:'Two lines\nA sample story.'}}};
+    for (const name of ['10-photo.JPG','2-photo.jpg','ignore.txt','.hidden.png']) writeFileSync(join(folder,name),'fixture');
+    mkdirSync(join(folder,'nested.png'));
+    let items = readAlbumImages(album,root);
+    assert.deepEqual(items.map(item=>item.src), ['/media/gallery/test/2-photo.jpg','/media/gallery/test/10-photo.JPG']);
+    assert.equal(items[0].caption,'Two lines\nA sample story.');
+    assert.equal(items[1].caption,'');
+    assert.ok(items.every(item=>item.alt));
+    writeFileSync(join(folder,'3 new photo.webp'),'fixture');
+    items = readAlbumImages(album,root);
+    assert.equal(items.length,3);
+    assert.ok(items[1].src.endsWith('3%20new%20photo.webp'));
+    rmSync(join(folder,'2-photo.jpg'));
+    assert.equal(readAlbumImages(album,root).length,2);
+    assert.deepEqual(readAlbumImages({...album,folder:'/media/gallery/missing'},root),[]);
+    assert.throws(()=>readAlbumImages({...album,folder:'/media/gallery/../../private'},root));
+  } finally { rmSync(root,{recursive:true,force:true}); }
 });
