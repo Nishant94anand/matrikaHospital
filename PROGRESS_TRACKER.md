@@ -135,6 +135,8 @@ The old shared parent layout generated parameters for sections without children 
 
 ### Gallery — implemented (2026-12-15)
 
+- Owner-approved overview visual refinement: uniform light teal event cards using existing theme tokens, subtle 3px teal top border, rounded corners, responsive 14–24px padding and 24–32px separation; replaced thin divider with white space between cards. View All uses the existing solid primary teal button. No alternating lavender backgrounds. Detail pages, white photo cards, viewer, folder discovery, captions and responsive photo counts unchanged. Static-export regression assertions added; live rendering/build verification pending.
+
 - `/gallery` introduces the gallery and lists events vertically, with up to three preview thumbnails on tablet/desktop and one on phone; View All and shared sidebar links open the same album detail. All Albums return link, active navigation and mobile menu reused.
 - Existing three albums have a reusable detail template with all discovered files, three columns on desktop, two on tablet and one on phone. Click/tap opens shared image viewer scoped to that album; arrows, keyboard, mobile swipe, counter, close and focus restoration. Original aspect ratio retained in viewer; uniform thumbnail crop only.
 - `src/content/gallery.json` defines album names, descriptions, folders, ordering and optional filename-keyed `captions` (alt and/or caption). `src/lib/content/gallery-files.mjs` discovers direct image files at build time, naturally sorted by filename, supported JPEG/PNG/WebP/AVIF/GIF/SVG, ignores hidden files, directories and unsupported types. Adding/removing a photo requires commit/push and rebuild, not code or JSON change. Captions are optional and shown only when nonempty, both below thumbnail and in expanded viewer. Optional alt metadata recommended for approved photographs. No client-side filesystem access, runtime server or API. Full-size images currently lazy-loaded; separate optimized thumbnails deferred.
@@ -265,6 +267,7 @@ Existing route shells must not be mistaken for completed feature pages.
 | 2026-12-15 | Contact Us Option B desktop layout: independent left contact pane, map/address and WhatsApp in main column; narrow layout retained |
 | 2026-12-15 | Services overview and six JSON-backed service pages implemented with expandable illustrative media |
 | 2026-12-15 | Gallery overview, three folder-driven albums, optional photo stories and swipe-enabled viewer implemented |
+| 2026-12-15 | Gallery overview event cards styled with uniform soft teal, clearer spacing and filled View All buttons |
 | 2026-12-15 | Homepage hero caption removed; pagination centered independently of slide text and fixed-width playback control |
 | 2026-12-15 | Visible hero Play/Pause removed; automatic hover/focus pause-resume and centered pagination |
 | 2026-12-15 | Cloudflare gallery build TS2322 fixed: sparse optional caption keys modeled with Partial<Record>; targeted TypeScript reproduction passes |

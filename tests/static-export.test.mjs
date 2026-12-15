@@ -117,6 +117,9 @@ for (const service of services.services) {
 test('Gallery overview links to each album and renders at most three preview thumbnails per album', () => {
   const html = exportHtml('/gallery');
   assert.ok(html.includes('<h1>' + escapeHtml(gallery.title) + '</h1>'));
+  assert.ok(html.includes('class="about-page gallery-page gallery-overview"'));
+  assert.equal((html.match(/class="primary-button gallery-view-all"/g) ?? []).length, gallery.albums.length);
+  assert.equal((html.match(/class="gallery-event"/g) ?? []).length, gallery.albums.length);
   for (const album of gallery.albums) {
     assert.ok(html.includes('href="/gallery/' + album.slug + '/"'));
     const items = readAlbumImages(album);

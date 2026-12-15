@@ -237,13 +237,14 @@ a.contact-method:hover{background:var(--surface-teal);border-color:var(--brand-t
 @media(min-width:48rem){.service-contact{flex-direction:row;align-items:center;justify-content:space-between}.service-contact .primary-button{flex:none}}
 
 /* Folder-driven Gallery — shared inner-page shell and generous thumbnails. */
-.gallery-event{display:grid;gap:1rem;padding-bottom:clamp(1.25rem,3vw,2rem);border-bottom:1px solid var(--border);min-width:0}
+.gallery-overview{gap:clamp(1.5rem,2.5vw,2rem)}
+.gallery-event{display:grid;gap:1rem;padding:clamp(.875rem,2vw,1.5rem);border:1px solid var(--border);border-top:3px solid var(--brand-teal);border-radius:var(--radius);background:var(--surface-teal);min-width:0}
 .gallery-event-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
 .gallery-event-heading>div{min-width:0}
 .gallery-event-heading h2{font-size:clamp(1.2rem,2.1vw,1.6rem);color:var(--primary)}
 .gallery-event-heading p{margin-top:.45rem;color:var(--muted);line-height:1.55}
 .gallery-count{font-size:.85rem;color:var(--muted);font-weight:600}
-.gallery-view-all{flex:none;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+.gallery-view-all{flex:none;text-transform:uppercase;font-size:.85rem;font-weight:700;white-space:nowrap}
 .gallery-event>.about-draft-label{justify-self:start}
 .gallery-photo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.85rem,2vw,1.25rem);align-items:start}
 .gallery-photo{margin:0;min-width:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:0 3px 12px #263c3b0b}
