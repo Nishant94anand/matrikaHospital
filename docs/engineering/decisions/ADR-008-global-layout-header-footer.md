@@ -56,6 +56,10 @@ Keep both the global branding header and primary navigation ribbon sticky as a s
 
 Adapt the three-part branding header to narrower screens rather than shrinking the desktop design. Use a compact logo/identity arrangement and an accessible responsive primary menu, preserving access to essential contact actions. On narrow screens, the primary ribbon contains expandable nested section groups for About Us, Doctors, Services and Gallery; selecting a destination closes the menu, and no separate sidebar remains visible. Follow ADR-010. Exact tagline placement, breakpoints, visual menu styling and dimensions remain open. Ensure keyboard access, visible focus, adequate touch targets and accessible labels, including for icon-only links.
 
+## Delivery celebration modal trial (2026-12-18)
+
+DEV-only client comparison: one responsive native modal on initial document load, closeable immediately by X, Continue or Escape. Reuse existing configured delivery calculation, show sample-figure notice in the preview, and do not add timers, persistent storage or additional dependencies. Keep footer counter independent. This trial is separately revertable.
+
 ## Accepted footer direction
 
 Use a shared institutional footer, in the agreed dark-teal design direction, with organized links and contact information. Include an Instagram, Facebook and X social-media icon section linking to verified official profiles. Do not create a separate top-level Social Media navigation item.

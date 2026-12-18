@@ -88,6 +88,10 @@ Owner approved a horizontal box (icon left, plain Indian-formatted number and Su
 
 Owner explicitly rejected automatic minute/midnight updates and focus/visibility listeners as unnecessary complexity. DeliveryCounter now calculates on initial component mount after hydration (and only if configuration changes thereafter); reload recalculates using the configured IST date. Remove timers, event listeners and cleanup entirely. JSON, pure calculation, preview publication gate, footer placement and styling unchanged. Owner requires approval before adding nonessential behavior beyond agreed scope. Source inspection confirms no timer or listener remains in the component. Full build and live browser QA pending. Existing PR #4; no merge.
 
+## Client feedback 5A — Delivery celebration modal trial (2026-12-18)
+
+Owner requested a dismissible centre-screen celebration popup for client comparison. Native dialog opens on initial document load in DEV only, uses the existing delivery calculation/configuration and a compact responsive teal design. Close button, Continue and native Escape dismiss it; no timers, storage, auto-dismiss or new calculation logic. Internal client navigation preserves dismissal while the root is mounted; full reload can show it again. Global preview gating and sample-figure notice retained; footer counter unchanged. Independent commit; browser/build verification pending.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |
