@@ -278,6 +278,8 @@ a.contact-method:hover{background:var(--surface-teal);border-color:var(--brand-t
 /* About Us only: one document scroll, existing sticky header scroll-padding. */
 .about-overview{display:flex;flex-direction:column;min-width:0;gap:clamp(1.5rem,3vw,2.5rem)}
 .about-scroll-section{animation:none;scroll-margin-top:.5rem;min-width:0}
+/* Native fragment navigation focuses the article, not an interactive control. */
+.about-scroll-section:focus{outline:none}
 .about-scroll-section+.about-scroll-section{border-top:2px solid var(--border);padding-top:clamp(1.5rem,3vw,2.5rem)}
 .about-scroll-section .about-heading h2{font-size:clamp(1.65rem,3vw,2.35rem);color:var(--primary)}
 .about-scroll-section .about-card h4{color:var(--primary);font-size:1.13rem}

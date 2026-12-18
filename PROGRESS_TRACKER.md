@@ -76,6 +76,10 @@ Owner requested trying a wider left navigation pane. Shared desktop .about-shell
 
 Owner clarified with a laptop screenshot that the prior 300px grid-column trial expanded toward the main content and left excess whitespace on the far left. Superseded that trial: restore the original 13–17rem grid track and right-hand content geometry, end-align the sidebar within its unchanged track, and extend its width only into the available left-side page gutter/outer container margin. Responsive outset uses the viewport/container difference plus existing gutter, reserving 1.5rem at the viewport edge (with allowance for conventional scrollbar width), and is capped at 8rem to avoid an oversized sidebar on ultrawide displays. Main content start, width, gap and right boundary match the pre-trial layout; the sidebar right boundary is restored to its pre-trial position. Desktop only at 64rem and above; phones, top navigation, colors, scroll-spy and sticky behavior unchanged. CSS-only application change in existing PR #4, no merge. Actual rendering and Cloudflare build pending verification.
 
+## Client feedback bug fix — About Us anchor focus outline (2026-12-18)
+
+Owner reported an unwanted rectangular highlight around the destination section after navigating from the desktop top dropdown. The anchored articles have tabindex=-1 for native fragment focus, which can display a browser-default focus outline. Suppress that outline only on the About Us article container itself; retain semantic anchor focus, normal section dividers, sticky-header offset, scroll-spy selection, and visible focus indicators on actual links/buttons. Applies to all About Us anchor entry points on desktop and mobile, with no other layout or behavior changes. CSS-only fix on existing DEV branch/PR #4; live browser confirmation pending.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |
