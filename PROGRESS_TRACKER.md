@@ -80,6 +80,10 @@ Owner clarified with a laptop screenshot that the prior 300px grid-column trial 
 
 Owner reported an unwanted rectangular highlight around the destination section after navigating from the desktop top dropdown. The anchored articles have tabindex=-1 for native fragment focus, which can display a browser-default focus outline. Suppress that outline only on the About Us article container itself; retain semantic anchor focus, normal section dividers, sticky-header offset, scroll-spy selection, and visible focus indicators on actual links/buttons. Applies to all About Us anchor entry points on desktop and mobile, with no other layout or behavior changes. CSS-only fix on existing DEV branch/PR #4; live browser confirmation pending.
 
+## Client feedback 4 — Compact footer delivery counter (2026-12-18)
+
+Owner approved a horizontal box (icon left, plain Indian-formatted number and Successful Deliveries label right), bottom-right under contact information on desktop and last before the policy strip on mobile. Dedicated src/content/delivery-counter.json contains startDate 2026-12-17, startValue 30000, timeZone Asia/Kolkata; pure calculateDeliveryCount uses configured Gregorian calendar dates and five per elapsed day, clamped before baseline. Client-only calculation after hydration; rechecks at minute boundaries and focus/visibility restoration. No database, API, persistent storage, visit tracking or daily rebuild. Browser clock determines date. Sample values are illustrative, not verified hospital outcomes. Counter displays in development preview only, with the existing global preview notice explicitly covering sample delivery figures; no approximation symbol or separate estimate text inside box. Before production, replace with institution-verified count or explicitly identified projection and approve publication. Added deterministic date-boundary/year/leap-day tests and static-export placement checks. Executed the pure calculation against nine sample instants in connector runtime, all passed; full repo build, npm tests and live browser QA pending. Existing PR #4; no merge.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |

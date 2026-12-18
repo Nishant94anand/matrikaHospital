@@ -203,3 +203,16 @@ test('Desktop primary navigation exports direct subpage links and accessible dis
     }
   }
 });
+
+test('Preview footer exports a single compact delivery counter before the policy strip', () => {
+  for (const href of ['/', '/contact', '/about', '/services']) {
+    const html = exportHtml(href);
+    const marker = 'class="delivery-counter"';
+    assert.equal((html.match(/class="delivery-counter"/g) ?? []).length, site.preview.enabled ? 1 : 0);
+    if (site.preview.enabled) {
+      assert.ok(html.indexOf(marker) < html.indexOf('class="footer-bottom"'));
+      assert.ok(html.includes(escapeHtml(site.footer.deliveryCounterLabel)));
+      assert.ok(html.includes(escapeHtml(site.preview.notice)));
+    }
+  }
+});
