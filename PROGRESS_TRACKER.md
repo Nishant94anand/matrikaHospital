@@ -60,6 +60,10 @@ Suggested new-session prompt:
 
 Owner approved the visual preview and implementation on the retained DEV branch only. Desktop top navigation now offers compact vertical dropdowns at the existing 64rem breakpoint, for About Us, Doctors, Services and Gallery. Parent links retain their landing-page destinations; Home and Contact Us have no children. Existing provider navigation supplies every child, with no new URLs or hardcoded duplicate list. Hover opens, leaving closes unless keyboard focus remains; a separate chevron disclosure supports keyboard and touch laptops, Escape/outside click dismiss, route changes close the panel. Existing teal palette, active state, 160ms opacity animation, zero hover gap, viewport-bounded scrollable overlay and wrapped long names. The original mobile markup/behavior and persistent section sidebar are unchanged. Added static-export assertions for direct links and accessible disclosure controls; actual build, desktop interaction and responsive browser QA pending. ADR-008 updated. Owner requested a new DEV-to-main PR for review, not a merge.
 
+## Client feedback 2 — Desktop sidebar visibility (2026-12-18)
+
+Owner approved the visual mock-up and requested a commit on the same DEV branch. Updated the shared desktop sidebar for About Us, Doctors, Services and Gallery at the existing 64rem/1024px breakpoint only: 2px primary-teal border, solid primary-teal heading with white text, 12px white padding between heading and menu items, 8px gaps, unselected #E5F0EE teal tint with #CCE2DE hover, existing selected primary/white style retained. Sidebar width, sticky position, scroll limits, route handling, markup, top navigation and mobile behavior unchanged. CSS-only application change; no new routes, data or dependencies. Included in existing [PR #4](https://github.com/Nishant94anand/matrikaHospital/pull/4), no merge. Actual build and live visual/device verification pending.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |

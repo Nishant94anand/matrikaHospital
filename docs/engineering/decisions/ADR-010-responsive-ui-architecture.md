@@ -22,6 +22,7 @@ Matrika must look professional and remain usable across phones, tablets, laptops
 - Display the primary navigation ribbon below the compact three-part branding header.
 - For About Us, Doctors, Services and Gallery, show a persistent left pane with the relevant section links and active item. The main outlet displays only the selected detail or agreed overview. Selecting another section link changes its route and content while preserving the shared sidebar and global shell.
 - Use a bounded sidebar width and a flexible main content column; allow long labels to wrap. Never overlap the main content or force document-level horizontal scrolling.
+- Client-feedback refinement approved 2026-12-18: at the existing desktop breakpoint (64rem), frame the shared sidebar with a 2px primary-teal border and full-width primary-teal heading with white text. Separate the heading from menu options using 12px white padding and space options 8px apart. Unselected options use soft teal (#E5F0EE), with a stronger teal tint (#CCE2DE) on hover; selected options retain existing primary-teal/white styling. Keep width, sticky behavior, navigation logic and narrow-screen behavior unchanged.
 - Persistence across route changes is mandatory; whether the sidebar is sticky during document scrolling remains a visual/interaction decision. If sticky, account for header offset, viewport height, focus visibility and long menus.
 
 ## Narrow-screen navigation — mandatory behavior
