@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Diagnostic reports illustration placeholder">
+<rect width="960" height="600" fill="#f5f2f8"/>
+<circle cx="480" cy="290" r="238" fill="#fff" opacity=".65"/><circle cx="120" cy="120" r="70" fill="#70adad" opacity=".12"/><circle cx="840" cy="440" r="94" fill="#9788a9" opacity=".12"/>
+<rect x="304" y="128" width="290" height="310" rx="15" fill="#fff" stroke="#326d6b" stroke-width="8"/><rect x="384" y="113" width="130" height="39" rx="14" fill="#70adad"/><path d="M350 204h194m-194 49h140m-140 49h194m-194 49h130" stroke="#b4cecb" stroke-width="11" stroke-linecap="round"/><circle cx="640" cy="327" r="71" fill="#eee9f3" stroke="#9788a9" stroke-width="8"/><path d="m605 327 24 25 47-55" fill="none" stroke="#665573" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="515" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="600" fill="#326d6b">Diagnostic reports</text>
+<text x="480" y="553" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#665573">DEV · ILLUSTRATIVE PLACEHOLDER</text></svg>

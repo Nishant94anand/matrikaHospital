@@ -22,6 +22,7 @@ A predominantly static, professional hospital website. Requirements are being fi
 | Content fetching | Mixed build-time static generation + selective runtime fetching |
 | Dedicated backend / database | Deferred to Phase 2 |
 | Admin portal | Phase 2 |
+| Contact Us | Static direct links: Maps, mailto, tel, WhatsApp click-to-chat; no enquiry capture |
 | Production hosting | Deferred |
 
 See [ADR-001](decisions/ADR-001-testing-infrastructure.md) for testing infrastructure, [ADR-002](decisions/ADR-002-doctors-page-architecture.md) for doctor profile architecture and [ADR-003](decisions/ADR-003-cms-and-backend-strategy.md) for the accepted CMS and phased backend strategy.
@@ -53,7 +54,7 @@ A main/develop branch strategy with preview deployments was suggested but is not
 - Custom domain: institution-owned; configure DNS and HTTPS at launch.
 - Phase 2 accepted direction: Node.js-based application backend and authenticated admin portal, using a hybrid JSON/NoSQL-style content store and relational SQL storage for dynamic/transactional application data. See [ADR-011](decisions/ADR-011-phase-2-backend-and-data-architecture.md).
 - Content: structured JSON documents behind the shared content provider; no separate NoSQL database engine is required unless justified. Dynamic data: SQL with appropriate transactions and constraints. Media: separate object/blob storage is a candidate, not a selected provider.
-- Possible Phase 2 features: visitor counter, enquiry management, appointment booking, doctor scheduling and payments; implementation scope and sequencing remain open. Preserve Phase 1 enquiry/CMS decisions until a migration is explicitly approved.
+- Phase 2 enquiry management: first-party form, private SQL enquiry table and authenticated hospital admin portal (ADR-007). Other possible features: visitor counter, appointment booking, doctor scheduling and payments; detailed scope and sequencing remain open. Phase 1 direct-contact and editorial CMS decisions remain separate.
 - Phase 2 deployment direction (accepted 2026-12-15): Docker-based local development -> Render free-tier testing -> Hostinger VPS testing -> Hostinger VPS production after client approval. Keep environments isolated, promote the same validated application image and use fresh production data. See [Phase 2 testing and deployment guide](PHASE_2_FREE_TESTING_GUIDE.md).
 - Phase 2 backend framework, SQL engine, JSON persistence mechanism, exact hosting plan/region and supporting infrastructure, object storage provider, authentication provider, transactional API design and payment provider remain to be finalized.
 - Project-wide implementation preference: fulfill all accepted functional and non-functional requirements using the simplest maintainable solution; avoid speculative infrastructure and abstractions. See [engineering instructions](../../AGENTS.md).

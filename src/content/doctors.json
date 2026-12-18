@@ -1,0 +1,165 @@
+{
+  "title": "Our Doctors",
+  "description": "Meet the obstetrics, gynaecology, reproductive medicine and orthopaedics team at Matrika – Manjula Nursing Home.",
+  "eyebrow": "Meet our medical team",
+  "intro": "At Matrika, we bring together doctors with expertise in their respective fields and a shared commitment to compassionate, ethical healthcare. From women's health and fertility to bone, joint and sports injury care, our team focuses on thoughtful clinical guidance, individual needs and the dignity of every patient.",
+  "overviewLabel": "All Doctors",
+  "profileLabel": "View profile",
+  "backLabel": "All Doctors",
+  "expandLabel": "Expand portrait",
+  "previousLabel": "Previous doctor",
+  "nextLabel": "Next doctor",
+  "expertiseHeading": "Areas of expertise",
+  "experienceHeading": "Experience",
+  "qualificationsHeading": "Qualifications",
+  "aboutHeading": "About the doctor",
+  "draftLabel": "DEV · Content awaiting institutional approval",
+  "placeholderLabel": "DEV · Illustrative portrait",
+  "introNote": "DEV · Suggested introductory copy and illustrative portraits are for review only. Doctor profiles must be approved before publication.",
+  "groups": [
+    {
+      "id": "gynaecology",
+      "title": "Obstetrics, Gynaecology & Reproductive Medicine",
+      "description": "Compassionate care for women's health, safe motherhood and fertility.",
+      "doctors": [
+        {
+          "slug": "dr-manjula",
+          "name": "Dr. Manjula",
+          "role": "Senior Consultant – Obstetrics & Gynaecology",
+          "qualifications": [
+            "MBBS",
+            "DGO (Obstetrics & Gynaecology), RIMS, Ranchi"
+          ],
+          "experience": "Over 35 years of experience in obstetrics and gynaecology",
+          "summary": "Dedicated to women's health, safe motherhood and the management of high-risk pregnancies.",
+          "description": "Dr. Manjula – senior obstetrics and gynaecology consultant at Matrika, Samastipur. Experience, qualifications and clinical interests.",
+          "image": {
+            "id": "dr-manjula",
+            "src": "/media/doctors/dr-manjula.svg",
+            "alt": "Non-identifying illustrated placeholder for an approved doctor portrait.",
+            "caption": "DEV · Illustrative portrait placeholder — not the doctor's actual photograph.",
+            "width": 800,
+            "height": 920
+          },
+          "paragraphs": [
+            "With over 35 years of dedicated experience in obstetrics and gynaecology, Dr. Manjula has devoted her career to providing ethical, compassionate and comprehensive care to women throughout every stage of life. She is an alumna of Rajendra Institute of Medical Sciences (RIMS), Ranchi.",
+            "Her clinical interests include normal deliveries, including challenging and high-risk cases, with an emphasis on safe vaginal birth whenever clinically appropriate. Her surgical experience includes Caesarean sections and other essential obstetric procedures, alongside comprehensive abortion care.",
+            "Her practice spans high-risk pregnancy, menstrual and hormonal disorders, uterine and ovarian conditions, and general gynaecological concerns. For over three decades, she has worked to make quality women's healthcare accessible to the community, combining clinical judgement and surgical proficiency with a compassionate approach.",
+            "At Matrika – Manjula Nursing Home, she continues to guide a vision of ethical obstetric practice, safe motherhood and holistic women's wellness."
+          ],
+          "expertise": [
+            "Normal deliveries and safe motherhood",
+            "High-risk pregnancy",
+            "Caesarean sections and obstetric procedures",
+            "Comprehensive abortion care",
+            "Menstrual, hormonal, uterine and ovarian disorders"
+          ],
+          "reviewNote": "Adapted from the institution-supplied website PDF (Doctors section, page 7). Final wording, qualifications and photograph require institutional approval."
+        },
+        {
+          "slug": "dr-minal",
+          "name": "Dr. Minal",
+          "role": "Consultant – Reproductive Medicine, Infertility & Obstetrics-Gynaecology",
+          "qualifications": [
+            "MBBS",
+            "MS (Obstetrics & Gynaecology)",
+            "DNB",
+            "FNB (Reproductive Medicine)"
+          ],
+          "experience": "Clinical experience in reproductive medicine and women's healthcare; exact years awaiting confirmation.",
+          "summary": "Fertility specialist with advanced reproductive medicine training and individualised fertility care.",
+          "description": "Dr. Minal – reproductive medicine, infertility and obstetrics-gynaecology consultant at Matrika, Samastipur.",
+          "image": {
+            "id": "dr-minal",
+            "src": "/media/doctors/dr-minal.svg",
+            "alt": "Non-identifying illustrated placeholder for an approved doctor portrait.",
+            "caption": "DEV · Illustrative portrait placeholder — not the doctor's actual photograph.",
+            "width": 800,
+            "height": 920
+          },
+          "paragraphs": [
+            "Dr. Minal is a fertility specialist and obstetrician-gynaecologist with advanced super-specialty training in Reproductive Medicine (FNB) from Milann Fertility Centre, Bangalore. She graduated from Lady Hardinge Medical College, New Delhi, and obtained postgraduate training from Maulana Azad Medical College and Lok Nayak Hospital, New Delhi.",
+            "Her clinical experience includes the comprehensive evaluation and management of male and female infertility, assisted reproductive techniques (ART), IVF/ICSI, IUI, ovulation induction and fertility preservation. Her expertise also encompasses PCOS, hormonal and menstrual disorders, high-risk pregnancy and general obstetric and gynaecological care.",
+            "During her FNB fellowship, she gained hands-on experience in advanced ART procedures, including independent oocyte retrievals, alongside training in ICSI, embryo transfer, male infertility management and fertility preservation.",
+            "An active academician and researcher, she has contributed to national fertility conferences, coordinated fertility training programmes for clinicians and has research publications in journals including Hepatology Communications and Journal of Hepatology. At Matrika, she is committed to evidence-based fertility care and individualised treatment approaches."
+          ],
+          "expertise": [
+            "Male and female infertility evaluation",
+            "IVF/ICSI, IUI and ovulation induction",
+            "Fertility preservation",
+            "PCOS and hormonal or menstrual disorders",
+            "High-risk pregnancy and comprehensive gynaecological care"
+          ],
+          "reviewNote": "Adapted from the institution-supplied website PDF (Doctors section, page 7). Exact years of experience, final copy and approved photograph remain pending."
+        }
+      ]
+    },
+    {
+      "id": "orthopaedics",
+      "title": "Orthopaedics & Sports Medicine",
+      "description": "Focused on bone, joint and musculoskeletal health, mobility and recovery.",
+      "doctors": [
+        {
+          "slug": "dr-uday-shankar-prasad",
+          "name": "Dr. Uday Shankar Prasad",
+          "role": "Senior Consultant – Orthopaedics & Sports Medicine",
+          "qualifications": [
+            "MBBS",
+            "MS (Orthopaedics), DMCH, Darbhanga",
+            "Fellowship in Sports Medicine"
+          ],
+          "experience": "Over 30 years of experience in orthopaedics and sports medicine",
+          "summary": "Experienced in orthopaedic trauma, sports injuries and restoring mobility through clinical and surgical care.",
+          "description": "Dr. Uday Shankar Prasad – senior orthopaedics and sports medicine consultant at Matrika, Samastipur.",
+          "image": {
+            "id": "dr-uday-shankar-prasad",
+            "src": "/media/doctors/dr-uday-shankar-prasad.svg",
+            "alt": "Non-identifying illustrated placeholder for an approved doctor portrait.",
+            "caption": "DEV · Illustrative portrait placeholder — not the doctor's actual photograph.",
+            "width": 800,
+            "height": 920
+          },
+          "paragraphs": [
+            "With over 30 years of dedicated experience in orthopaedics and sports medicine, Dr. Uday Shankar Prasad is an alumnus of Darbhanga Medical College and Hospital (DMCH), Darbhanga, with a specialised Fellowship in Sports Medicine. His practice focuses on ethical, evidence-based care for bone, joint and musculoskeletal concerns across age groups.",
+            "His clinical and surgical experience includes complex orthopaedic trauma, sports-related injuries, fracture fixation, ligament and tendon reconstruction, C-arm guided procedures and structured post-injury rehabilitation. His clinical interests also include degenerative joint conditions, osteoarthritis, spine and back disorders.",
+            "Beyond clinical and surgical care, Dr. Prasad has an interest in nutritional wellness and preventive health, encouraging balanced dietary habits as part of long-term musculoskeletal wellbeing. A sports enthusiast, he is also involved in the local sports community.",
+            "At Matrika – Manjula Nursing Home, he brings a focus on active recovery, clinical excellence and holistic wellness, supporting patients in regaining mobility and returning to their daily activities."
+          ],
+          "expertise": [
+            "Orthopaedic trauma and fracture care",
+            "Sports injuries and rehabilitation",
+            "Ligament and tendon reconstruction",
+            "C-arm guided procedures",
+            "Degenerative joint conditions and spine/back disorders"
+          ],
+          "reviewNote": "Adapted from the institution-supplied website PDF (Doctors section, page 7). Final wording, credentials and approved portrait require institutional approval."
+        },
+        {
+          "slug": "dr-rahul-kashyap",
+          "name": "Dr. Rahul Kashyap",
+          "role": "Orthopaedics team · Designation awaiting confirmation",
+          "qualifications": [
+            "Qualifications awaiting confirmation"
+          ],
+          "experience": "Experience details awaiting confirmation.",
+          "summary": "Part of the proposed orthopaedics team listing; approved clinical profile is awaited.",
+          "description": "Development preview for Dr. Rahul Kashyap in the Matrika orthopaedics directory; profile details awaiting approval.",
+          "image": {
+            "id": "dr-rahul-kashyap",
+            "src": "/media/doctors/dr-rahul-kashyap.svg",
+            "alt": "Non-identifying illustrated placeholder for an approved doctor portrait.",
+            "caption": "DEV · Illustrative portrait placeholder — not the doctor's actual photograph.",
+            "width": 800,
+            "height": 920
+          },
+          "paragraphs": [
+            "Dr. Rahul Kashyap is included in the orthopaedics group of the Matrika doctors directory, as specified for this development preview.",
+            "This draft is a temporary introduction. His exact role, qualifications, clinical experience, areas of expertise and professional biography will be added after the institution supplies and approves the details."
+          ],
+          "expertise": [],
+          "reviewNote": "IT IS NOT VERIFIED — AI-GENERATED TEXT. Only the name was supplied in the Doctors reference; the owner requested placement in the orthopaedics group. No qualification, designation, years of experience or specific expertise has been invented. Not approved for publication."
+        }
+      ]
+    }
+  ]
+}

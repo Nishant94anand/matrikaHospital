@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" role="img" aria-label="Patient care preview placeholder">
+<defs><linearGradient id="b"><stop stop-color="#E5F1EF"/><stop offset="1" stop-color="#C9DDDB"/></linearGradient></defs>
+<rect width="1440" height="600" fill="url(#b)"/><circle cx="1190" cy="120" r="220" fill="#fff" opacity=".3"/><circle cx="1040" cy="530" r="290" fill="#fff" opacity=".23"/>
+<g fill="none" stroke="#70ADAD" stroke-width="5" opacity=".62"><path d="M950 422Q850 265 1040 155Q1230 265 1130 422Q1040 480 950 422Z"/><path d="M1040 480Q855 500 800 320Q980 315 1040 480Q1210 500 1280 320Q1100 315 1040 480"/><circle cx="1040" cy="112" r="23" fill="#9788A9" stroke="none"/></g>
+<g font-family="Arial,sans-serif" fill="#326D6B"><text x="90" y="204" font-size="23" letter-spacing="5">M A T R I K A</text><text x="90" y="282" font-size="52" font-weight="600">Patient care</text><text x="90" y="333" font-size="24" fill="#526563">Approved hospital photograph will appear here</text><text x="90" y="391" font-size="20" fill="#665573">DEVELOPMENT PREVIEW · 3 / 3</text></g></svg>

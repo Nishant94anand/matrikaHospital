@@ -1,0 +1,27 @@
+{
+  "title": "Contact Us",
+  "description": "Find Matrika – Manjula Nursing Home in Samastipur and contact us by phone, email or WhatsApp.",
+  "intro": "We are here to help. Reach out to our team for general enquiries, information about our services and assistance with planning your visit.",
+  "mapTitle": "Find us on Google Maps",
+  "mapAction": "Open in Google Maps",
+  "addressLabel": "Visit us",
+  "methodsHeading": "Contact Information",
+  "emailLabel": "Email us",
+  "phoneLabel": "Call us",
+  "emailPending": "Official email address awaiting confirmation.",
+  "phonePending": "Telephone number awaiting confirmation.",
+  "chatHeading": "Need immediate assistance?",
+  "chatIntro": "Connect with us on WhatsApp for general enquiries and assistance.",
+  "chatLabel": "Chat with us",
+  "chatPending": "Official WhatsApp number awaiting confirmation.",
+  "chatMessage": "Hello Matrika, I would like to enquire about your services.",
+  "privacyNote": "For medical emergencies, seek immediate medical care. Email and WhatsApp are not emergency services. Please do not share confidential medical records or sensitive health information through these channels.",
+  "devNotice": "DEV TESTING ONLY · Temporary email and WhatsApp contacts. Do not send actual patient enquiries or medical information.",
+  "production": {
+    "whatsapp": null
+  },
+  "development": {
+    "email": "nishant94anand@gmail.com",
+    "whatsapp": "+918789560803"
+  }
+}

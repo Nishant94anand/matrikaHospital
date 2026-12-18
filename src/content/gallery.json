@@ -1,0 +1,61 @@
+{
+  "title": "Gallery",
+  "eyebrow": "Moments that stay with us",
+  "description": "Explore the moments, milestones and celebrations of Matrika – Manjula Nursing Home.",
+  "intro": "Cherish the moments with us. From milestones in our journey of care to the warmth of festive celebrations and the stories that inspire us, each album celebrates the people, compassion and community at the heart of Matrika.",
+  "overviewLabel": "All Albums",
+  "backLabel": "All Albums",
+  "viewAllLabel": "View all",
+  "expandLabel": "View photo",
+  "photoLabel": "photos",
+  "emptyLabel": "Photographs will be added to this album soon.",
+  "draftLabel": "DEV · Illustrative images for layout testing only",
+  "draftNote": "These sample illustrations are not actual photographs of Matrika, its events or its patients. Approved event photographs and any required patient publication consent must be obtained before release.",
+  "albums": [
+    {
+      "slug": "35-years",
+      "name": "35 Years of Healthcare",
+      "description": "A celebration of our journey, the milestones along the way and the community that has grown with us.",
+      "folder": "/media/gallery/35-years",
+      "draft": true,
+      "captions": {
+        "01-milestone.svg": {
+          "alt": "Illustrated anniversary milestone with a decorative 35",
+          "caption": "A moment to reflect on the journey of care and the community it serves. This is a sample caption for the development preview, not a record of an actual event."
+        },
+        "04-together.svg": {
+          "caption": "Sample story: A celebration of the people who make a shared journey possible."
+        }
+      }
+    },
+    {
+      "slug": "diwali-2026",
+      "name": "Diwali 2026 – Rangoli",
+      "description": "Colours, light and togetherness — moments of festive celebration and creativity.",
+      "folder": "/media/gallery/diwali-2026",
+      "draft": true,
+      "captions": {
+        "01-rangoli.svg": {
+          "alt": "Illustrated floral rangoli in teal, gold and rose",
+          "caption": "A colourful rangoli inspired by the joy of Diwali. Sample artwork and caption for the development preview."
+        },
+        "03-lights.svg": {
+          "caption": "Light, colour and the spirit of togetherness — an illustrative festive moment."
+        }
+      }
+    },
+    {
+      "slug": "patient-stories",
+      "name": "Patient Stories",
+      "description": "A space for approved stories of care, courage and hope. Actual patient stories and photographs will be added only with appropriate permission.",
+      "folder": "/media/gallery/patient-stories",
+      "draft": true,
+      "captions": {
+        "01-compassion.svg": {
+          "alt": "Abstract heart held by two illustrated hands",
+          "caption": "Compassion is at the centre of care. This is a conceptual illustration, not an actual patient story or testimonial."
+        }
+      }
+    }
+  ]
+}

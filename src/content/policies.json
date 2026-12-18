@@ -1,0 +1,121 @@
+{
+  "eyebrow": "Website Policies",
+  "draftLabel": "Draft for client review — not an approved policy",
+  "contactLabel": "Contact Us",
+  "pages": [
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "description": "How Matrika's informational website handles visitor information and third-party services.",
+      "intro": "Matrika – Manjula Nursing Home respects the privacy of website visitors. This draft describes the information involved in browsing our website and choosing to contact the hospital. It does not describe the hospital's clinical record systems or patient-care processes.",
+      "sections": [
+        {
+          "heading": "Information involved in using the website",
+          "paragraphs": [
+            "The current website provides institutional, doctor and service information. It does not offer patient accounts, online payments, medical record uploads or a website enquiry submission form. Hosting and network services may process technical information such as IP addresses, browser details, request times and security events when pages are requested."
+          ]
+        },
+        {
+          "heading": "Contacting the hospital",
+          "paragraphs": [
+            "If you choose to call, email or message the hospital, information you voluntarily provide, including your contact details and enquiry, may be used to respond to you and coordinate an appropriate follow-up. Please share only what is necessary for a general enquiry. Avoid sending medical reports, identity documents or other sensitive information through unapproved communication channels. The development website includes temporary contact destinations and must not be used for actual patient enquiries."
+          ]
+        },
+        {
+          "heading": "External services and cookies",
+          "paragraphs": [
+            "The website is hosted on Cloudflare and may display Google Maps or link to Google reviews. WhatsApp, email and telephone links open services outside the website. These providers may process information or use cookies according to their own policies and settings. Your browser may allow you to manage cookies and related preferences. The hospital's final cookie, logging and retention arrangements must be confirmed before publication."
+          ]
+        },
+        {
+          "heading": "Handling and protection of information",
+          "paragraphs": [
+            "The intended practice is to limit access to enquiry information to people who need it for an appropriate response, protect it using reasonable safeguards and retain it only as needed for the relevant purpose or applicable obligations. Information may be disclosed where necessary to comply with applicable law. Specific retention periods and operational safeguards remain subject to institutional confirmation."
+          ]
+        },
+        {
+          "heading": "Privacy questions and updates",
+          "paragraphs": [
+            "Visitors may raise privacy concerns or request access, correction or deletion of personal information, where applicable, through the hospital's approved contact channels. The designated privacy or grievance contact and applicable procedures will be confirmed before publication. This notice may be revised when website functions or applicable requirements change."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Medical Disclaimer",
+      "description": "Important limitations of the health information provided on Matrika's website.",
+      "intro": "The information on the Matrika – Manjula Nursing Home website is intended to help visitors learn about the institution, its doctors and healthcare services. It is educational and informational in nature.",
+      "sections": [
+        {
+          "heading": "Not individual medical advice",
+          "paragraphs": [
+            "Website content cannot assess your individual symptoms, medical history or clinical needs. It does not replace an examination, diagnosis, prescription or treatment plan from a qualified healthcare professional. Consult an appropriate clinician before making decisions about your health or changing an existing treatment. Browsing the website does not itself establish a doctor–patient relationship."
+          ]
+        },
+        {
+          "heading": "Medical emergencies",
+          "paragraphs": [
+            "Do not use this website, email or WhatsApp to seek urgent medical assistance. In an emergency, contact local emergency services or go to the nearest appropriate emergency department without waiting for an online response."
+          ]
+        },
+        {
+          "heading": "Service information and outcomes",
+          "paragraphs": [
+            "Doctor schedules, facilities and service availability may change. Confirm the relevant details directly with the hospital before visiting. Treatment suitability, risks and outcomes vary between individuals; no result or cure is promised by the information on this website."
+          ]
+        },
+        {
+          "heading": "Accuracy and external information",
+          "paragraphs": [
+            "The website may contain incomplete or outdated information. External links and maps are offered for convenience and may be maintained by other providers. Confirm information that matters to your care with the hospital or a qualified clinician. Sample images and draft descriptions in the development preview are not representations of verified clinical outcomes or facilities."
+          ]
+        },
+        {
+          "heading": "Scope of this disclaimer",
+          "paragraphs": [
+            "This disclaimer concerns the informational website only. It does not remove any legal rights or duties relating to actual medical care, professional negligence or other matters that cannot lawfully be excluded."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "terms-of-use",
+      "title": "Terms of Use",
+      "description": "General conditions for accessing and using Matrika's informational website.",
+      "intro": "These draft terms describe appropriate use of the Matrika – Manjula Nursing Home website. They relate to browsing the website, not the terms of admission, clinical treatment or other services provided by the hospital.",
+      "sections": [
+        {
+          "heading": "Permitted website use",
+          "paragraphs": [
+            "Visitors may browse the website for personal information and to find suitable hospital contact details. Please use it lawfully and respectfully. Do not attempt to gain unauthorized access, disrupt normal operation, distribute harmful material or misrepresent your identity when communicating through the listed contact channels."
+          ]
+        },
+        {
+          "heading": "Information and availability",
+          "paragraphs": [
+            "The website presents general information about the institution and its services. Details may be revised as services and schedules change, and uninterrupted access cannot be guaranteed. Confirm important information directly with the hospital. This website does not currently provide online appointment booking, payment or patient registration."
+          ]
+        },
+        {
+          "heading": "Copyright and institutional identity",
+          "paragraphs": [
+            "The website's branding, photographs, text and other materials may be protected by intellectual property rights belonging to the hospital or their respective owners. Visitors may use information for personal reference. Commercial reproduction or use of protected materials or logos requires appropriate permission unless otherwise permitted by law."
+          ]
+        },
+        {
+          "heading": "External links and privacy",
+          "paragraphs": [
+            "Links to mapping, messaging and other external services are provided for convenience. Their operation and handling of information are governed by their respective providers. Please also read the website's Privacy Policy and Medical Disclaimer."
+          ]
+        },
+        {
+          "heading": "Changes and applicable rights",
+          "paragraphs": [
+            "The hospital may update these terms to reflect changes in the website or its operation. Applicable Indian law governs use of the website, subject to rights and remedies available under applicable law. Nothing in these draft terms is intended to exclude obligations or liabilities that cannot legally be excluded. For questions about these terms, contact the hospital through its approved channels."
+          ]
+        }
+      ]
+    }
+  ]
+}

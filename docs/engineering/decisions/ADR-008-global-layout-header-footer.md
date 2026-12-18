@@ -50,7 +50,7 @@ Directly beneath the branding row, provide a shared dark-teal primary navigation
 
 The five named primary sections are required. The Home icon is a design recommendation; the logo must always provide a home link. On wide screens, use simple top-level navigation rather than duplicating section-level side navigation in complex dropdowns. On narrow screens, integrate the section links into the global nested menu as required by ADR-010. Highlight the appropriate top-level section when any of its nested routes is active.
 
-Keep the global navigation accessible on every page. Recommended behavior is to make only the navigation ribbon sticky during scrolling, allowing the branding row to scroll away; exact sticky behavior is to be confirmed during detailed design and testing. Narrow-screen nested navigation behavior is finalized by ADR-010.
+Keep both the global branding header and primary navigation ribbon sticky as a single unit on every page. On downward scrolling, smoothly reduce the branding and ribbon heights into a compact retained header; restore the original size when returning near the top. Retain the logo, navigation and essential contact actions, and preserve the centered tagline on wider screens. On narrow phone screens the tagline may collapse in compact mode to conserve space. Preserve minimum usable touch targets, reduced-motion support and clear anchor/focus targets. Separate shrink and restore thresholds prevent jitter. Narrow-screen nested navigation behavior is finalized by ADR-010.
 
 ### Mobile behavior
 
@@ -99,6 +99,6 @@ Use approved branding and content only. Optimize global assets so that repeated 
 
 ## Deferred
 
-Exact header heights, responsive breakpoints, sticky ribbon behavior, footer column proportions and mobile interactions, Home icon inclusion, final tagline typography, actual contact/social details, Site Settings schema, supporting legal pages and optional footer enhancements remain open. Frontend framework approval remains separate.
+Exact header heights, scroll thresholds, transition timing, responsive breakpoints, footer column proportions and mobile interactions, Home icon inclusion, final tagline typography, actual contact/social details, Site Settings schema, supporting legal pages and optional footer enhancements remain open. Frontend framework approval remains separate.
 
 Documentation only. No application code, assets, CMS configuration or deployment changes were made by this ADR.

@@ -41,7 +41,7 @@ Illustrative initial routes from the requirements discussion; verify exact event
 | Patient Stories | /gallery/patient-stories |
 | Future approved albums | /gallery/[eventId] |
 
-The default Gallery entry experience (album overview or default selected album) remains open. All detail routes share the same navigation and reusable album presentation.
+Owner-approved 2026-12-15: Gallery entry is an album overview with introduction, stacked event sections, three preview images on wider screens and one on phones, and View All links. Detail pages display every supported direct file in the configured album folder, three columns on desktop, two on tablet, one on phones. The shared viewer supports album-scoped arrows, keyboard and horizontal touch swipe. Optional filename-keyed photo story/caption and alt text are stored in JSON; no caption is displayed when absent. All detail routes share navigation and one reusable album presentation.
 
 ## CMS, performance and publication safeguards
 
@@ -62,6 +62,6 @@ The default Gallery entry experience (album overview or default selected album) 
 
 ## Deferred
 
-Default Gallery entry view, final album names/order, CMS schema, exact image viewer implementation, image formats/sizes, thumbnail generation, caching strategy, detailed visual design, additional gestures and frontend framework approval remain open.
+Local implementation: JSON album dataset points to public/media/gallery folders; build-time filesystem discovery filters supported files and sorts naturally. Adding photos requires only a Git commit/push and static rebuild, not code changes or a per-image record. Final Google Drive integration, approved images, consent, separate optimized thumbnail generation and caching strategy remain open.
 
-Documentation only; no application code, CMS configuration, images or deployment changes are included in this decision.
+2026-12-15 implementation: local folder-driven overview and three albums, shared viewer with optional captions and swipe, 18 clearly marked sample illustrations, regression tests. Production content and browser verification pending.

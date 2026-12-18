@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Maternity care illustration placeholder">
+<rect width="960" height="600" fill="#f2f8f7"/>
+<circle cx="480" cy="290" r="238" fill="#fff" opacity=".65"/><circle cx="120" cy="120" r="70" fill="#70adad" opacity=".12"/><circle cx="840" cy="440" r="94" fill="#9788a9" opacity=".12"/>
+<circle cx="480" cy="180" r="56" fill="#9788a9"/><path d="M395 420V320q0-85 85-85t85 85v100" fill="#fff" stroke="#665573" stroke-width="8"/><ellipse cx="530" cy="350" rx="74" ry="78" fill="#e7dce9" stroke="#9788a9" stroke-width="7"/><path d="M420 295q40 95 125 74" fill="none" stroke="#665573" stroke-width="12" stroke-linecap="round"/><path d="M700 230c-21-43-76-9-35 31l35 31 35-31c41-40-14-74-35-31Z" fill="#70adad"/>
+<text x="480" y="515" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="600" fill="#326d6b">Maternity care</text>
+<text x="480" y="553" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#665573">DEV · ILLUSTRATIVE PLACEHOLDER</text></svg>

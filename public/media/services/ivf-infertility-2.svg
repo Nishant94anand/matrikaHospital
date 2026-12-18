@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="Assisted reproduction illustration placeholder">
+<rect width="960" height="600" fill="#f5f2f8"/>
+<circle cx="480" cy="290" r="238" fill="#fff" opacity=".65"/><circle cx="120" cy="120" r="70" fill="#70adad" opacity=".12"/><circle cx="840" cy="440" r="94" fill="#9788a9" opacity=".12"/>
+<rect x="274" y="375" width="415" height="30" rx="10" fill="#326d6b"/><path d="M350 375q-40-110 75-159" fill="none" stroke="#665573" stroke-width="29" stroke-linecap="round"/><rect x="408" y="157" width="70" height="118" rx="15" transform="rotate(30 443 216)" fill="#70adad" stroke="#326d6b" stroke-width="7"/><path d="M402 309h150" stroke="#326d6b" stroke-width="18" stroke-linecap="round"/><rect x="560" y="228" width="110" height="137" rx="14" fill="#fff" stroke="#9788a9" stroke-width="7"/><path d="M576 302h78v45h-78Z" fill="#d8cce1"/><path d="M585 248h61" stroke="#9788a9" stroke-width="7"/>
+<text x="480" y="515" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="600" fill="#326d6b">Assisted reproduction</text>
+<text x="480" y="553" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#665573">DEV · ILLUSTRATIVE PLACEHOLDER</text></svg>

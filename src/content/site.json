@@ -1,0 +1,122 @@
+{
+  "name": "Matrika",
+  "institution": "Manjula Nursing Home",
+  "logo": {
+    "src": "/media/matrika_manjula_nursing_home_logo.png",
+    "alt": "Matrika – Manjula Nursing Home"
+  },
+  "tagline": [
+    "Care with Compassion.",
+    "Service with Integrity."
+  ],
+  "location": "Samastipur, Bihar",
+  "address": "Azad Nagar Rd, Azad Nagar, Samastipur, Bihar 848101, India",
+  "phone": "+91 99347 43577",
+  "email": null,
+  "description": "Care with compassion. Service with integrity.",
+  "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Matrika%20Manjula%20Nursing%20Home%2C%20Azad%20Nagar%20Rd%2C%20Azad%20Nagar%2C%20Samastipur%2C%20Bihar%20848101%2C%20India&query_place_id=ChIJu73VKJuQ7TkRYLZwC3KyXcU",
+  "mapEmbedUrl": "https://www.google.com/maps?q=Matrika%20Manjula%20Nursing%20Home%2C%20Azad%20Nagar%20Rd%2C%20Azad%20Nagar%2C%20Samastipur%2C%20Bihar%20848101%2C%20India&output=embed",
+  "reviewsUrl": "https://www.google.com/maps/search/?api=1&query=Matrika%20Manjula%20Nursing%20Home%2C%20Azad%20Nagar%20Rd%2C%20Azad%20Nagar%2C%20Samastipur%2C%20Bihar%20848101%2C%20India&query_place_id=ChIJu73VKJuQ7TkRYLZwC3KyXcU",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/",
+      "children": []
+    },
+    {
+      "label": "About Us",
+      "href": "/about",
+      "children": [
+        {
+          "label": "Our Journey",
+          "href": "/about/our-journey"
+        },
+        {
+          "label": "Director's Message",
+          "href": "/about/directors-message"
+        },
+        {
+          "label": "Vision & Mission",
+          "href": "/about/vision-mission"
+        },
+        {
+          "label": "Awards & Achievements",
+          "href": "/about/awards"
+        },
+        {
+          "label": "Nursing & Staff",
+          "href": "/about/nursing-staff"
+        },
+        {
+          "label": "Careers",
+          "href": "/about/careers"
+        }
+      ]
+    },
+    {
+      "label": "Our Doctors",
+      "href": "/doctors",
+      "children": []
+    },
+    {
+      "label": "Services",
+      "href": "/services",
+      "children": []
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery",
+      "children": []
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contact",
+      "children": []
+    }
+  ],
+  "social": [
+    {
+      "label": "Instagram",
+      "url": null
+    },
+    {
+      "label": "Facebook",
+      "url": null
+    },
+    {
+      "label": "X",
+      "url": null
+    }
+  ],
+  "policies": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "label": "Medical Disclaimer",
+      "href": "/disclaimer"
+    },
+    {
+      "label": "Terms of Use",
+      "href": "/terms-of-use"
+    }
+  ],
+  "preview": {
+    "enabled": true,
+    "notice": "Development preview · Sample media and pending institutional details are not for publication.",
+    "contactPending": "Contact details awaiting confirmation",
+    "socialPending": "Official social links awaiting confirmation",
+    "pageHeading": "Page under development",
+    "pageMessage": "This section is planned and will be implemented in a subsequent development iteration.",
+    "homeLink": "Return to home"
+  },
+  "footer": {
+    "quickLinksTitle": "Quick Links",
+    "servicesTitle": "Our Services",
+    "contactTitle": "Contact Information",
+    "socialTitle": "Connect with us",
+    "directionsLabel": "Get directions",
+    "copyright": "All rights reserved."
+  }
+}
