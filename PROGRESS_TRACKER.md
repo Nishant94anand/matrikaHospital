@@ -355,3 +355,6 @@ Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/
 
 **Maintenance rule:** Update this tracker when implementation, branch, deployment configuration, QA evidence, approvals or outstanding work changes. Keep it factual and concise enough to onboard a new session without redoing completed work.
 
+## Client feedback 5B — Non-blocking celebration card trial (2026-12-18)
+
+Owner requested both trials in separate commits, with centre modal first and floating card after dismissal. A single responsive fixed bottom-right card appears on document load in DEV; CSS hides it only while the native celebration dialog is open. Closing the modal reveals the card; its own close button removes it. If the modal commit is reverted, the card appears directly on initial load; if the card commit is reverted, only the modal remains. Reuse existing JSON baseline and pure calculation, no timers, storage, tracking or new dependencies. Keep the footer counter unchanged. Full reload can show trials again; normal client navigation keeps dismissal while mounted. Sample figure notice retained. Separate component, stylesheet and copy JSON for straightforward removal. Build and browser verification pending; existing PR #4, no merge.

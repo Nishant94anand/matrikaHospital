@@ -4,6 +4,7 @@ import type { SiteContent } from '@/lib/content/types';
 import { aboutAnchorHref } from '@/lib/content/navigation';
 import { getDeliveryCounterConfig } from '@/lib/content/provider';
 import DeliveryCounter from '@/components/layout/DeliveryCounter';
+import DeliveryCelebrationCard from '@/components/layout/DeliveryCelebrationCard';
 function SocialIcon({ label }: { label: string }) {
   return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
     {label === 'Instagram' ? <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></> : label === 'Facebook' ? <path d="M14 21v-8h3l.5-3H14V7.5c0-1 .5-1.5 1.5-1.5H18V3h-3c-3 0-5 2-5 5v2H7v3h3v8" fill="currentColor" stroke="none"/> : <><path d="M4 4h4l12 16h-4L4 4Z"/><path d="M20 4 4 20"/></>}
@@ -20,5 +21,6 @@ export default function Footer({ site }: { site: SiteContent }) {
       <div className="footer-contact-column"><h2>{site.footer.contactTitle}</h2><ContactDetails site={site} showDirections/>{site.preview.enabled && <DeliveryCounter config={getDeliveryCounterConfig()} label={site.footer.deliveryCounterLabel}/>}</div>
     </div>
     <div className="footer-bottom"><div className="container footer-bottom-inner"><small>© {new Date().getFullYear()} {site.name} – {site.institution}. {site.footer.copyright}</small><div>{site.policies.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}<a href="#top">Back to top ↑</a></div></div></div>
+    {site.preview.enabled && <DeliveryCelebrationCard config={getDeliveryCounterConfig()} label={site.footer.deliveryCounterLabel}/>}
   </footer>;
 }

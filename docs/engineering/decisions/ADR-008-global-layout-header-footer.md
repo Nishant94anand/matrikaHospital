@@ -106,3 +106,7 @@ Use approved branding and content only. Optimize global assets so that repeated 
 Exact header heights, scroll thresholds, transition timing, responsive breakpoints, footer column proportions and mobile interactions, Home icon inclusion, final tagline typography, actual contact/social details, Site Settings schema, supporting legal pages and optional footer enhancements remain open. Frontend framework approval remains separate.
 
 Documentation only. No application code, assets, CMS configuration or deployment changes were made by this ADR.
+
+## Non-blocking delivery celebration card trial (2026-12-18)
+
+DEV-only separate trial: fixed responsive bottom-right dismissible card, suppressed while the centre celebration dialog is open and revealed on dismissal. No overlay of its own, no timer or storage; use the same configured load-only calculation. If either trial is reverted, the other continues to work without an import or runtime dependency on it. Footer delivery counter remains independent. Sample figures are clearly identified in the development preview.
