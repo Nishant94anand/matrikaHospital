@@ -165,3 +165,22 @@ for (const policy of policies.pages) {
     assert.ok(/<meta name="robots" content="[^"]*noindex/.test(html));
   });
 }
+
+// Hidden desktop submenus must still contain ordinary static links; no extra routes.
+test('Desktop primary navigation exports direct subpage links and accessible disclosures', () => {
+  const html = exportHtml('/');
+  const desktop = html.slice(html.indexOf('class="container desktop-nav"'), html.indexOf('class="container mobile-nav"'));
+  assert.ok(desktop.length > 0);
+  assert.equal((desktop.match(/class="desktop-nav-parent"/g) ?? []).length, site.navigation.length);
+  assert.equal((desktop.match(/class="desktop-nav-toggle"/g) ?? []).length, site.navigation.filter(group => group.children.length).length);
+  for (const [index, group] of site.navigation.entries()) {
+    const href = group.href === '/' ? '/' : group.href + '/';
+    assert.ok(desktop.includes('href="' + href + '"'));
+    if (group.children.length) {
+      assert.ok(desktop.includes('aria-controls="desktop-subnav-' + index + '"'));
+      assert.ok(desktop.includes('id="desktop-subnav-' + index + '"'));
+      assert.ok(desktop.includes('aria-expanded="false"'));
+      for (const child of group.children) assert.ok(desktop.includes('href="' + child.href + '/"'), child.href);
+    }
+  }
+});

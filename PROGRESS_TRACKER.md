@@ -56,6 +56,10 @@ Suggested new-session prompt:
 - Automatic branch deletion is disabled; existing development branch retained and verified. This handover documentation commit advances DEV from the merged main baseline (fast-forward, no force push), so further client feedback work can continue on the same branch. Open a new PR for future DEV-to-main changes.
 - Merged main tree matches the pre-merge DEV tree exactly. No production launch, DNS, CMS or application-code changes made in this step. Deployment/build status remains independently unverified. Client's additional requirements have not yet been specified.
 
+## Client feedback 1 — Desktop navigation dropdowns (2026-12-18)
+
+Owner approved the visual preview and implementation on the retained DEV branch only. Desktop top navigation now offers compact vertical dropdowns at the existing 64rem breakpoint, for About Us, Doctors, Services and Gallery. Parent links retain their landing-page destinations; Home and Contact Us have no children. Existing provider navigation supplies every child, with no new URLs or hardcoded duplicate list. Hover opens, leaving closes unless keyboard focus remains; a separate chevron disclosure supports keyboard and touch laptops, Escape/outside click dismiss, route changes close the panel. Existing teal palette, active state, 160ms opacity animation, zero hover gap, viewport-bounded scrollable overlay and wrapped long names. The original mobile markup/behavior and persistent section sidebar are unchanged. Added static-export assertions for direct links and accessible disclosure controls; actual build, desktop interaction and responsive browser QA pending. ADR-008 updated. Owner requested a new DEV-to-main PR for review, not a merge.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |
