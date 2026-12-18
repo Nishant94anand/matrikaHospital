@@ -1,10 +1,10 @@
 # Matrika Website — Development Progress Tracker
 
-**Last updated:** 2026-12-15 (IST)  
+**Last updated:** 2026-12-18 (IST)  
 **Current phase:** Phase 1 — local JSON-backed static website, deployed online for development review  
 **Repository:** [Nishant94anand/matrikaHospital](https://github.com/Nishant94anand/matrikaHospital)  
 **Active development branch:** `users/nishant/landing-page-without-drive`  
-**Open pull request:** [PR #1 → main](https://github.com/Nishant94anand/matrikaHospital/pull/1) (not merged at the time of this update)  
+**Merged baseline:** [PR #1 → main](https://github.com/Nishant94anand/matrikaHospital/pull/1), merged 2026-12-18; development branch retained. Future changes require a new PR.  
 **Live development URL:** [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/)  
 **Application baseline before this tracker:** [c66a1f1](https://github.com/Nishant94anand/matrikaHospital/commit/c66a1f154aebd1ec6920ebd41e97a8d34d5a56e4)
 
@@ -41,13 +41,20 @@ Suggested new-session prompt:
 
 **Milestone: all six primary website sections implemented for local-content development review.** Owner expressed satisfaction with the website and latest Gallery styling. This is stakeholder feedback, not formal production acceptance or comprehensive test certification.
 
-- Application checkpoint: [4233a78](https://github.com/Nishant94anand/matrikaHospital/commit/4233a78d35402a5162db06bcf647cd5b54761683). All work remains on the development branch; PR #1 is not merged.
+- Application checkpoint: [4233a78](https://github.com/Nishant94anand/matrikaHospital/commit/4233a78d35402a5162db06bcf647cd5b54761683). At this historical session checkpoint, PR #1 was not yet merged; see the 2026-12-18 baseline below.
 - Home, About Us, Our Doctors, Services, Gallery and Contact Us are implemented. Current inventory: 28 configured URLs, including three policy drafts now implemented and the About Us entry/default Journey duplication (27 distinct pages).
 - Today's final refinements: stable centered homepage pagination without visible captions or Play/Pause, automatic mouse-hover pause/resume; Gallery folder discovery and optional photo stories, swipe viewer, uniform soft-teal event cards and solid View All links; Contact Us desktop information pane and direct Maps/email/phone/WhatsApp actions.
 - Owner reviewed live screens during the session, including Gallery and Contact Us. Exact latest deployed SHA and complete build/postbuild, accessibility and device QA remain unconfirmed independently.
 - Next work: approve real imagery and medical/institutional copy, confirm official contacts and map, finish policies, approved Phase 1 editorial CMS integration, staging protection, SEO/performance and production-readiness review. No production launch or merge authorized.
 - SEO discussion: static HTML, metadata and crawlable links provide the foundation. Keep DEV noindex/nofollow; before launch evaluate canonical URLs, sitemap, robots.txt, accurate hospital/doctor structured data, Search Console, Google Business Profile, internal cross-links, image optimization and Core Web Vitals. Enable indexing only for approved production content. Rankings are not guaranteed. No SEO implementation changes made in this discussion.
 - Phase 2 remains separate: first-party enquiry form, SQL storage and authenticated admin portal, Node.js backend and JSON-style editorial content. No external enquiry processor.
+
+## Client demo baseline — 2026-12-18 (IST)
+
+- Owner reported positive client demo feedback and additional requests to be handled incrementally.
+- At explicit owner request, PR #1 merged into main using a normal merge commit, preserving commit history. Main baseline: `ec28da76691d10a98568b50112ae4746d413d203`; reviewed DEV head: `449516c6021966e6806dbde73f6a1d2d21028769`.
+- Automatic branch deletion is disabled; existing development branch retained and verified. This handover documentation commit advances DEV from the merged main baseline (fast-forward, no force push), so further client feedback work can continue on the same branch. Open a new PR for future DEV-to-main changes.
+- Merged main tree matches the pre-merge DEV tree exactly. No production launch, DNS, CMS or application-code changes made in this step. Deployment/build status remains independently unverified. Client's additional requirements have not yet been specified.
 
 ## 2. Progress at a glance
 
@@ -66,7 +73,7 @@ Suggested new-session prompt:
 | Policies | Three sample drafts implemented | Existing footer links retained; client/legal review and approval pending |
 | Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
 | Backend, database, admin portal | Not implemented | Phase 2 direction accepted; concrete technology choices and feature scope remain open |
-| Official domain and production launch | Not started | No production approval; no merge to main authorized |
+| Official domain and production launch | Not started | PR #1 baseline merged; no production launch approval |
 
 ## 3. Current implementation stack and structure
 
@@ -223,7 +230,7 @@ Deployment workflow:
 
 Dashboard: [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → matrika-hospital-dev → Deployments/Settings. Never store Cloudflare credentials or tokens in Git.
 
-**Owner decision:** use Pages now for the static phase; revisit Workers when backend work begins. Workers migration, runtime compatibility, architecture and database selection must be evaluated then; no Worker or backend is deployed now. The official hospital domain and production hosting remain separate decisions. Main has not been merged from this PR.
+**Owner decision:** use Pages now for the static phase; revisit Workers when backend work begins. Workers migration, runtime compatibility, architecture and database selection must be evaluated then; no Worker or backend is deployed now. The official hospital domain and production hosting remain separate decisions. PR #1 was subsequently merged into main on 2026-12-18; this did not authorize production launch.
 
 **Deployment evidence:** owner reported successful deployment and a working URL. Cloudflare build logs, deployed commit SHA and independent per-route browser/HTTP checks have not been inspected in this session. Do not claim full cloud QA passed solely from the successful deployment report.
 
