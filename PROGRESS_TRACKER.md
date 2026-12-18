@@ -68,6 +68,10 @@ Owner approved the visual mock-up and requested a commit on the same DEV branch.
 
 Owner approved continuous About Us on both laptop and mobile. All six sections render in existing order at /about/ with one H1 and individual section headings/anchors; original JSON and review notices retained, first image eager and later images lazy. Shared SectionLayout uses scroll mode only on /about; passive rAF-throttled scroll tracking and measured sticky-header offset update the selected desktop sidebar item, including short last-section handling. About Us links in desktop dropdown, mobile nested menu, sidebar and footer Careers use /about/#slug; native anchor navigation preserves direct sharing and browser history. Explicit clicks update the fragment; passive scroll updates selection only, avoiding history churn. Normal document scrolling, existing reduced-motion and sticky-header scroll padding, no extra mobile sidebar. Six original nested routes remain exported as noindex client-side location.replace compatibility pages with native fallback links (static hosting, not HTTP 301). Other modules retain route mode, layout and URLs. 28 exported URLs retained including six compatibility entries; 22 actual content-page URLs. Static-export checks updated; full build and browser QA pending (direct hash, refresh, old URLs, back/forward, sticky offset, final section, mobile menu). Existing PR #4, no merge. ADR-004/010 updated.
 
+## Client feedback refinement — Wider desktop sidebar (2026-12-18)
+
+Owner requested trying a wider left navigation pane. Shared desktop .about-shell grid maximum sidebar width increased from 17rem (272px at default root size) to 18.75rem (300px); minimum 13rem (208px), existing outer container/gutters, sidebar styling, sticky behavior and navigation logic retained. Applies to About Us, Doctors, Services and Gallery at the existing 64rem breakpoint only. Main content remains flexible and may have up to 28px less width; mobile and top navigation unchanged. CSS-only change, included in existing PR #4; no merge. Browser visual verification pending.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |
