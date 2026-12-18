@@ -72,6 +72,10 @@ Owner approved continuous About Us on both laptop and mobile. All six sections r
 
 Owner requested trying a wider left navigation pane. Shared desktop .about-shell grid maximum sidebar width increased from 17rem (272px at default root size) to 18.75rem (300px); minimum 13rem (208px), existing outer container/gutters, sidebar styling, sticky behavior and navigation logic retained. Applies to About Us, Doctors, Services and Gallery at the existing 64rem breakpoint only. Main content remains flexible and may have up to 28px less width; mobile and top navigation unchanged. CSS-only change, included in existing PR #4; no merge. Browser visual verification pending.
 
+## Client feedback correction — Expand sidebar toward left margin only (2026-12-18)
+
+Owner clarified with a laptop screenshot that the prior 300px grid-column trial expanded toward the main content and left excess whitespace on the far left. Superseded that trial: restore the original 13–17rem grid track and right-hand content geometry, end-align the sidebar within its unchanged track, and extend its width only into the available left-side page gutter/outer container margin. Responsive outset uses the viewport/container difference plus existing gutter, reserving 1.5rem at the viewport edge (with allowance for conventional scrollbar width), and is capped at 8rem to avoid an oversized sidebar on ultrawide displays. Main content start, width, gap and right boundary match the pre-trial layout; the sidebar right boundary is restored to its pre-trial position. Desktop only at 64rem and above; phones, top navigation, colors, scroll-spy and sticky behavior unchanged. CSS-only application change in existing PR #4, no merge. Actual rendering and Cloudflare build pending verification.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |

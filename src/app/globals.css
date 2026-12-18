@@ -107,8 +107,9 @@ img{display:block;max-width:100%;height:auto}address{font-style:normal}ul{paddin
 .about-review-draft{border-color:var(--brand-lavender);background:var(--surface-lavender);color:var(--secondary)}
 @media(min-width:48rem){.about-story-with-media{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.about-story:has(.about-prose:empty) .about-figure{max-width:40rem}}
 @media(min-width:64rem){
-  .about-shell{grid-template-columns:minmax(13rem,18.75rem) minmax(0,1fr)}
-  .about-shell .section-sidebar{position:sticky;top:calc(var(--sticky-header-height, 9rem) + 1rem);max-height:calc(100vh - var(--sticky-header-height, 9rem) - 2rem);max-height:calc(100dvh - var(--sticky-header-height, 9rem) - 2rem);overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--primary);background:var(--surface);padding:0;box-shadow:0 4px 18px #263c3b0b}
+  /* Preserve the original content column; use only spare space to the left of the sidebar. */
+  .about-shell{grid-template-columns:minmax(13rem,17rem) minmax(0,1fr);--sidebar-outset:clamp(0px,calc(max(0px,(100vw - var(--max-width)) / 2) + var(--gutter) - 1.5rem),8rem)}
+  .about-shell .section-sidebar{width:calc(100% + var(--sidebar-outset));justify-self:end;position:sticky;top:calc(var(--sticky-header-height, 9rem) + 1rem);max-height:calc(100vh - var(--sticky-header-height, 9rem) - 2rem);max-height:calc(100dvh - var(--sticky-header-height, 9rem) - 2rem);overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--primary);background:var(--surface);padding:0;box-shadow:0 4px 18px #263c3b0b}
   .about-shell .section-sidebar h2{padding:.85rem .75rem;background:var(--primary);color:white;margin:0;border:0}
   .about-shell .section-sidebar ul{display:grid;gap:.5rem;margin:0;padding:.75rem}
   .about-shell .section-sidebar a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0;font-size:.92rem;overflow-wrap:anywhere;transition:background var(--motion),color var(--motion)}
