@@ -6,24 +6,7 @@ import type { DeliveryCounterConfig } from '@/lib/content/types';
 export default function DeliveryCounter({ config, label }: { config: DeliveryCounterConfig; label: string }) {
   const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
-    const update = () => setCount(calculateDeliveryCount(config));
-    update();
-    // Refresh at each minute boundary, including IST midnight. Recheck on
-    // visibility/focus for suspended tabs and device clock changes.
-    let timer: number;
-    const tick = () => {
-      update();
-      timer = window.setTimeout(tick, 60000 - Date.now() % 60000 + 50);
-    };
-    timer = window.setTimeout(tick, 60000 - Date.now() % 60000 + 50);
-    const resume = () => { window.clearTimeout(timer); tick(); };
-    window.addEventListener('focus', resume);
-    document.addEventListener('visibilitychange', resume);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('focus', resume);
-      document.removeEventListener('visibilitychange', resume);
-    };
+    setCount(calculateDeliveryCount(config));
   }, [config]);
   return <div className="delivery-counter">
     <svg className="delivery-counter-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
