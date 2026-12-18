@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSiteContent, getAboutContent, getAboutSection, getDoctorsContent, getDoctor, getServicesContent, getService, getGalleryContent, getGalleryAlbum } from '@/lib/content/provider';
-import AboutPage from '@/components/about/AboutPage';
+import { getSiteContent, getAboutSection, getDoctorsContent, getDoctor, getServicesContent, getService, getGalleryContent, getGalleryAlbum } from '@/lib/content/provider';
+import AboutLegacyRedirect from '@/components/about/AboutLegacyRedirect';
+import { aboutAnchorHref } from '@/lib/content/navigation';
 import DoctorProfile from '@/components/doctors/DoctorProfile';
 import ServiceDetail from '@/components/services/ServiceDetail';
 import GalleryAlbumPage from '@/components/gallery/GalleryAlbumPage';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section, item } = await params;
   if (section === 'about') {
     const page = getAboutSection(item);
-    return { title: page?.title, description: page?.description };
+    return { title: page?.title, description: page?.description, robots: { index: false, follow: false } };
   }
   if (section === 'doctors') {
     const doctor = getDoctor(item);
@@ -51,7 +52,7 @@ export default async function Page({ params }: Props) {
   if (section === 'about') {
     const page = getAboutSection(item);
     if (!page) notFound();
-    return <AboutPage content={getAboutContent()} section={page}/>;
+    return <AboutLegacyRedirect href={aboutAnchorHref(link.href)} title={page.title}/>;
   }
   if (section === 'doctors') {
     const doctor = getDoctor(item);

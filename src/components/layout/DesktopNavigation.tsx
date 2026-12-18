@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { NavGroup } from '@/lib/content/types';
+import { aboutAnchorHref } from '@/lib/content/navigation';
 
 export default function DesktopNavigation({ navigation, pathname }: { navigation: NavGroup[]; pathname: string }) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -61,7 +62,7 @@ export default function DesktopNavigation({ navigation, pathname }: { navigation
         </div>
         {hasChildren && <ul id={panelId} className="desktop-dropdown" hidden={!isOpen}>
           {item.children.map(child => <li key={child.href}>
-            <Link href={child.href} prefetch={false} aria-current={pathname === child.href ? 'page' : undefined} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></Link>
+            {item.href === '/about' ? <a href={aboutAnchorHref(child.href)} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></a> : <Link href={child.href} prefetch={false} aria-current={pathname === child.href ? 'page' : undefined} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></Link>}
           </li>)}
         </ul>}
       </div>;

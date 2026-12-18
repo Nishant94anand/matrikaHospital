@@ -64,6 +64,10 @@ Owner approved the visual preview and implementation on the retained DEV branch 
 
 Owner approved the visual mock-up and requested a commit on the same DEV branch. Updated the shared desktop sidebar for About Us, Doctors, Services and Gallery at the existing 64rem/1024px breakpoint only: 2px primary-teal border, solid primary-teal heading with white text, 12px white padding between heading and menu items, 8px gaps, unselected #E5F0EE teal tint with #CCE2DE hover, existing selected primary/white style retained. Sidebar width, sticky position, scroll limits, route handling, markup, top navigation and mobile behavior unchanged. CSS-only application change; no new routes, data or dependencies. Included in existing [PR #4](https://github.com/Nishant94anand/matrikaHospital/pull/4), no merge. Actual build and live visual/device verification pending.
 
+## Client feedback 3 — Single-page About Us (2026-12-18)
+
+Owner approved continuous About Us on both laptop and mobile. All six sections render in existing order at /about/ with one H1 and individual section headings/anchors; original JSON and review notices retained, first image eager and later images lazy. Shared SectionLayout uses scroll mode only on /about; passive rAF-throttled scroll tracking and measured sticky-header offset update the selected desktop sidebar item, including short last-section handling. About Us links in desktop dropdown, mobile nested menu, sidebar and footer Careers use /about/#slug; native anchor navigation preserves direct sharing and browser history. Explicit clicks update the fragment; passive scroll updates selection only, avoiding history churn. Normal document scrolling, existing reduced-motion and sticky-header scroll padding, no extra mobile sidebar. Six original nested routes remain exported as noindex client-side location.replace compatibility pages with native fallback links (static hosting, not HTTP 301). Other modules retain route mode, layout and URLs. 28 exported URLs retained including six compatibility entries; 22 actual content-page URLs. Static-export checks updated; full build and browser QA pending (direct hash, refresh, old URLs, back/forward, sticky offset, final section, mobile menu). Existing PR #4, no merge. ADR-004/010 updated.
+
 ## 2. Progress at a glance
 
 | Area | Status | Notes |
@@ -71,7 +75,7 @@ Owner approved the visual mock-up and requested a commit on the same DEV branch.
 | Requirements and architectural baseline | Recorded | ADR-001 through ADR-011; implementation decisions and remaining open choices below |
 | Global header, navigation, footer and responsive shell | Implemented | Shared across pages; full device/browser QA pending |
 | Home page | Implemented for development preview | Local placeholder media; contact and map verification pending |
-| About Us | All six pages implemented for development preview | JSON-backed content, shared sidebar/mobile navigation; static routing fix pushed |
+| About Us | Single continuous page implemented for development preview | Six anchored sections, scroll-spy sidebar, mobile menu anchors; six legacy redirects retained |
 | Static route generation | Fixed in c66a1f1 | 8 top-level and 19 nested parameter sets checked against navigation; all 6 About Us nested routes included |
 | Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
 | Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
@@ -130,7 +134,7 @@ Owner clarified the testimonial layout: one photo on mobile, three on desktop, w
 
 Owner reported the homepage map did not load on mobile. Potential causes in the prior implementation were percentage iframe height inside an aspect-ratio grid item and browser-native lazy iframe loading. The fix gives the narrow-screen map a definite responsive height (17–24rem), positions the iframe to fill the frame, and uses an IntersectionObserver to mount an eager iframe within 300px of the viewport (immediate fallback without observer support). Manual Load/Reload controls and the independent Google Maps directions link remain available. The embed uses the existing name/address query at www.google.com/maps; place identity and directions remain unchanged. No API key, dependency or backend added. The exact original mobile failure could not be reproduced remotely; real-device verification, third-party embed response and exact pin confirmation remain pending. Cross-origin iframe content cannot be reliably inspected by the website, so the reload/help UI remains available without claiming to detect every Google Maps error.
 
-## 5. About Us — implemented
+## 5. About Us — implemented (original route baseline, superseded by client feedback 3 above)
 
 `/about` renders Our Journey as the default entry and retains noindex metadata in the preview. All pages use the same shared layout and `src/components/about/AboutPage.tsx` renderer; title, description, lead, prose, cards, image and review status are controlled through `src/content/about.json`. Each nested route has independent metadata and static HTML output. Approved changes to bundled JSON require a rebuild.
 

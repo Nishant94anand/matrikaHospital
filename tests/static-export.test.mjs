@@ -32,12 +32,28 @@ for (const { href } of allLinks) {
 }
 
 const aboutLinks = site.navigation.find(group => group.href === '/about').children;
-for (const { href } of [{ href: '/about' }, ...aboutLinks]) {
-  test('About Us exports the correct page heading for ' + href, () => {
-    const slug = href === '/about' ? about.defaultSection : href.split('/').pop();
+test('About Us exports all six ordered sections, direct anchors and initial sidebar selection', () => {
+  const html = exportHtml('/about');
+  assert.ok(html.includes('<h1>About Us</h1>'));
+  let previous = -1;
+  for (const { href } of aboutLinks) {
+    const slug = href.split('/').pop();
+    const offset = html.indexOf('id="' + slug + '" data-about-section');
+    assert.ok(offset > previous, slug);
+    previous = offset;
+    assert.ok(html.includes('<h2 id="' + slug + '-heading">' + escapeHtml(about.sections[slug].title) + '</h2>'), slug);
+    assert.ok(html.includes('href="/about/#' + slug + '"'), slug);
+  }
+  assert.ok(html.includes('aria-current="location"'));
+  assert.equal((html.match(/<h1>/g) ?? []).length, 1);
+});
+for (const { href } of aboutLinks) {
+  test('Legacy About Us URL exports an accessible anchor redirect fallback: ' + href, () => {
+    const slug = href.split('/').pop();
     const html = exportHtml(href);
-    assert.ok(html.includes('<h1>' + escapeHtml(about.sections[slug].title) + '</h1>'), href);
-    assert.ok(html.includes('aria-current="page"'), href);
+    assert.ok(html.includes('class="about-page about-legacy"'));
+    assert.ok(html.includes('href="/about/#' + slug + '"'));
+    assert.ok(/<meta name="robots" content="[^"]*noindex/.test(html));
   });
 }
 
@@ -180,7 +196,10 @@ test('Desktop primary navigation exports direct subpage links and accessible dis
       assert.ok(desktop.includes('aria-controls="desktop-subnav-' + index + '"'));
       assert.ok(desktop.includes('id="desktop-subnav-' + index + '"'));
       assert.ok(desktop.includes('aria-expanded="false"'));
-      for (const child of group.children) assert.ok(desktop.includes('href="' + child.href + '/"'), child.href);
+      for (const child of group.children) {
+        const target = group.href === '/about' ? '/about/#' + child.href.split('/').pop() : child.href + '/';
+        assert.ok(desktop.includes('href="' + target + '"'), child.href);
+      }
     }
   }
 });

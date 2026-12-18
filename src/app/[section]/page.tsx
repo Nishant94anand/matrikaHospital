@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
   const site = getSiteContent();
   if (section === 'about') {
-    const page = getAboutSection();
-    return { title: page?.title, description: page?.description, robots: { index: false, follow: !site.preview.enabled } };
+    const group = site.navigation.find(item => item.href === '/about');
+    return { title: group?.label, description: getAboutSection()?.description };
   }
   if (section === 'doctors') {
     const content = getDoctorsContent();
@@ -47,9 +47,18 @@ export default async function Page({ params }: Props) {
   const { section } = await params;
   const site = getSiteContent();
   if (section === 'about') {
-    const page = getAboutSection();
-    if (!page) notFound();
-    return <AboutPage content={getAboutContent()} section={page}/>;
+    const group = site.navigation.find(item => item.href === '/about');
+    if (!group) notFound();
+    const content = getAboutContent();
+    return <div className="about-overview">
+      <header className="about-heading"><h1>{group.label}</h1></header>
+      {group.children.map((link, index) => {
+        const slug = link.href.split('/').pop()!;
+        const section = getAboutSection(slug);
+        if (!section) notFound();
+        return <AboutPage key={slug} content={content} section={section} slug={slug} eager={index === 0}/>;
+      })}
+    </div>;
   }
   if (section === 'doctors') return <DoctorsDirectory content={getDoctorsContent()}/>;
   if (section === 'services') return <ServicesOverview content={getServicesContent()}/>;
