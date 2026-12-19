@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-14
-- Last revised: 2026-12-14
+- Last revised: 2026-12-18
 - Scope: Phase 1 About Us navigation, including Careers
 - Related: [ADR-002](ADR-002-doctors-page-architecture.md), [ADR-003](ADR-003-cms-and-backend-strategy.md), [ADR-010](ADR-010-responsive-ui-architecture.md)
 
@@ -10,7 +10,11 @@
 
 The institution's initial website requirements group Our Journey, Director's Message, Vision & Mission, Awards, Nursing & Staff and Careers under institutional information. The agreed user experience should feel like separate pages while retaining a consistent side-navigation layout. Careers is included in the shared navigation because its Phase 1 functionality is limited to initiating an email enquiry.
 
-## Decision
+## Current decision — 2026-12-18
+
+Client approved a single continuous About Us page on desktop and mobile. All six sections are pre-rendered at /about/ in existing order, with /about/#<slug> anchor destinations from desktop dropdown, shared sticky sidebar, mobile nested menu and footer Careers link. Scroll-spy selection follows document scrolling on desktop, and explicit anchor clicks preserve native history. Passive scrolling changes the highlight, not the URL. Preserve section content, review status, Careers email-only scope and lazy-load later images. The six former nested paths remain static noindex compatibility entries using a client-side history-replacing redirect with a native fallback link; no server runtime or extra dependency. Other modules continue independent route navigation. This supersedes the earlier independent-route decision below; the route table now describes compatibility URLs, not separate About Us content pages.
+
+## Original decision (historical)
 
 Use a shared About Us layout with independent nested routes and a persistent side-navigation pane. Display only the content of the currently selected route; do not render all About Us sections as one long scrolling page or use anchor-only navigation. On internal navigation, preserve the shared layout and sidebar, update its active selection, and smoothly replace the main content without a full browser reload. The global site header and footer remain shared as appropriate.
 

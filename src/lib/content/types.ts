@@ -9,7 +9,7 @@ export type SiteContent = {
   directionsUrl: string; mapEmbedUrl: string | null; reviewsUrl: string | null;
   navigation: NavGroup[]; social: { label: string; url: string | null }[]; policies: NavLink[];
   preview: { enabled: boolean; notice: string; contactPending: string; socialPending: string; pageHeading: string; pageMessage: string; homeLink: string };
-  footer: { quickLinksTitle: string; servicesTitle: string; contactTitle: string; socialTitle: string; directionsLabel: string; copyright: string };
+  footer: { quickLinksTitle: string; servicesTitle: string; contactTitle: string; socialTitle: string; directionsLabel: string; copyright: string; deliveryCounterLabel: string };
 };
 export type HomeContent = {
   title: string; description: string;
@@ -80,3 +80,5 @@ export type GalleryAlbumWithImages = GalleryAlbum & { images: MediaItem[] };
 
 export type PolicyPageContent = { slug: string; title: string; description: string; intro: string; sections: { heading: string; paragraphs: string[] }[] };
 export type PoliciesContent = { eyebrow: string; draftLabel: string; contactLabel: string; pages: PolicyPageContent[] };
+
+export type DeliveryCounterConfig = { startDate: string; startValue: number; timeZone: string };

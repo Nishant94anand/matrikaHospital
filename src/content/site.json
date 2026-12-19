@@ -104,7 +104,7 @@
   ],
   "preview": {
     "enabled": true,
-    "notice": "Development preview · Sample media and pending institutional details are not for publication.",
+    "notice": "Development preview · Sample media, sample delivery figures and pending institutional details are not for publication.",
     "contactPending": "Contact details awaiting confirmation",
     "socialPending": "Official social links awaiting confirmation",
     "pageHeading": "Page under development",
@@ -117,6 +117,7 @@
     "contactTitle": "Contact Information",
     "socialTitle": "Connect with us",
     "directionsLabel": "Get directions",
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "deliveryCounterLabel": "Successful Deliveries"
   }
 }

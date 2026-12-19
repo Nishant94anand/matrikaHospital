@@ -1,10 +1,10 @@
 # Matrika Website — Development Progress Tracker
 
-**Last updated:** 2026-12-15 (IST)  
+**Last updated:** 2026-12-18 (IST)  
 **Current phase:** Phase 1 — local JSON-backed static website, deployed online for development review  
 **Repository:** [Nishant94anand/matrikaHospital](https://github.com/Nishant94anand/matrikaHospital)  
 **Active development branch:** `users/nishant/landing-page-without-drive`  
-**Open pull request:** [PR #1 → main](https://github.com/Nishant94anand/matrikaHospital/pull/1) (not merged at the time of this update)  
+**Merged baseline:** [PR #1 → main](https://github.com/Nishant94anand/matrikaHospital/pull/1), merged 2026-12-18; development branch retained. Future changes require a new PR.  
 **Live development URL:** [https://matrika-hospital-dev.pages.dev/](https://matrika-hospital-dev.pages.dev/)  
 **Application baseline before this tracker:** [c66a1f1](https://github.com/Nishant94anand/matrikaHospital/commit/c66a1f154aebd1ec6920ebd41e97a8d34d5a56e4)
 
@@ -41,13 +41,56 @@ Suggested new-session prompt:
 
 **Milestone: all six primary website sections implemented for local-content development review.** Owner expressed satisfaction with the website and latest Gallery styling. This is stakeholder feedback, not formal production acceptance or comprehensive test certification.
 
-- Application checkpoint: [4233a78](https://github.com/Nishant94anand/matrikaHospital/commit/4233a78d35402a5162db06bcf647cd5b54761683). All work remains on the development branch; PR #1 is not merged.
+- Application checkpoint: [4233a78](https://github.com/Nishant94anand/matrikaHospital/commit/4233a78d35402a5162db06bcf647cd5b54761683). At this historical session checkpoint, PR #1 was not yet merged; see the 2026-12-18 baseline below.
 - Home, About Us, Our Doctors, Services, Gallery and Contact Us are implemented. Current inventory: 28 configured URLs, including three policy drafts now implemented and the About Us entry/default Journey duplication (27 distinct pages).
 - Today's final refinements: stable centered homepage pagination without visible captions or Play/Pause, automatic mouse-hover pause/resume; Gallery folder discovery and optional photo stories, swipe viewer, uniform soft-teal event cards and solid View All links; Contact Us desktop information pane and direct Maps/email/phone/WhatsApp actions.
 - Owner reviewed live screens during the session, including Gallery and Contact Us. Exact latest deployed SHA and complete build/postbuild, accessibility and device QA remain unconfirmed independently.
 - Next work: approve real imagery and medical/institutional copy, confirm official contacts and map, finish policies, approved Phase 1 editorial CMS integration, staging protection, SEO/performance and production-readiness review. No production launch or merge authorized.
 - SEO discussion: static HTML, metadata and crawlable links provide the foundation. Keep DEV noindex/nofollow; before launch evaluate canonical URLs, sitemap, robots.txt, accurate hospital/doctor structured data, Search Console, Google Business Profile, internal cross-links, image optimization and Core Web Vitals. Enable indexing only for approved production content. Rankings are not guaranteed. No SEO implementation changes made in this discussion.
 - Phase 2 remains separate: first-party enquiry form, SQL storage and authenticated admin portal, Node.js backend and JSON-style editorial content. No external enquiry processor.
+
+## Client demo baseline — 2026-12-18 (IST)
+
+- Owner reported positive client demo feedback and additional requests to be handled incrementally.
+- At explicit owner request, PR #1 merged into main using a normal merge commit, preserving commit history. Main baseline: `ec28da76691d10a98568b50112ae4746d413d203`; reviewed DEV head: `449516c6021966e6806dbde73f6a1d2d21028769`.
+- Automatic branch deletion is disabled; existing development branch retained and verified. This handover documentation commit advances DEV from the merged main baseline (fast-forward, no force push), so further client feedback work can continue on the same branch. Open a new PR for future DEV-to-main changes.
+- Merged main tree matches the pre-merge DEV tree exactly. No production launch, DNS, CMS or application-code changes made in this step. Deployment/build status remains independently unverified. Client's additional requirements have not yet been specified.
+
+## Client feedback 1 — Desktop navigation dropdowns (2026-12-18)
+
+Owner approved the visual preview and implementation on the retained DEV branch only. Desktop top navigation now offers compact vertical dropdowns at the existing 64rem breakpoint, for About Us, Doctors, Services and Gallery. Parent links retain their landing-page destinations; Home and Contact Us have no children. Existing provider navigation supplies every child, with no new URLs or hardcoded duplicate list. Hover opens, leaving closes unless keyboard focus remains; a separate chevron disclosure supports keyboard and touch laptops, Escape/outside click dismiss, route changes close the panel. Existing teal palette, active state, 160ms opacity animation, zero hover gap, viewport-bounded scrollable overlay and wrapped long names. The original mobile markup/behavior and persistent section sidebar are unchanged. Added static-export assertions for direct links and accessible disclosure controls; actual build, desktop interaction and responsive browser QA pending. ADR-008 updated. Owner requested a new DEV-to-main PR for review, not a merge.
+
+## Client feedback 2 — Desktop sidebar visibility (2026-12-18)
+
+Owner approved the visual mock-up and requested a commit on the same DEV branch. Updated the shared desktop sidebar for About Us, Doctors, Services and Gallery at the existing 64rem/1024px breakpoint only: 2px primary-teal border, solid primary-teal heading with white text, 12px white padding between heading and menu items, 8px gaps, unselected #E5F0EE teal tint with #CCE2DE hover, existing selected primary/white style retained. Sidebar width, sticky position, scroll limits, route handling, markup, top navigation and mobile behavior unchanged. CSS-only application change; no new routes, data or dependencies. Included in existing [PR #4](https://github.com/Nishant94anand/matrikaHospital/pull/4), no merge. Actual build and live visual/device verification pending.
+
+## Client feedback 3 — Single-page About Us (2026-12-18)
+
+Owner approved continuous About Us on both laptop and mobile. All six sections render in existing order at /about/ with one H1 and individual section headings/anchors; original JSON and review notices retained, first image eager and later images lazy. Shared SectionLayout uses scroll mode only on /about; passive rAF-throttled scroll tracking and measured sticky-header offset update the selected desktop sidebar item, including short last-section handling. About Us links in desktop dropdown, mobile nested menu, sidebar and footer Careers use /about/#slug; native anchor navigation preserves direct sharing and browser history. Explicit clicks update the fragment; passive scroll updates selection only, avoiding history churn. Normal document scrolling, existing reduced-motion and sticky-header scroll padding, no extra mobile sidebar. Six original nested routes remain exported as noindex client-side location.replace compatibility pages with native fallback links (static hosting, not HTTP 301). Other modules retain route mode, layout and URLs. 28 exported URLs retained including six compatibility entries; 22 actual content-page URLs. Static-export checks updated; full build and browser QA pending (direct hash, refresh, old URLs, back/forward, sticky offset, final section, mobile menu). Existing PR #4, no merge. ADR-004/010 updated.
+
+## Client feedback refinement — Wider desktop sidebar (2026-12-18)
+
+Owner requested trying a wider left navigation pane. Shared desktop .about-shell grid maximum sidebar width increased from 17rem (272px at default root size) to 18.75rem (300px); minimum 13rem (208px), existing outer container/gutters, sidebar styling, sticky behavior and navigation logic retained. Applies to About Us, Doctors, Services and Gallery at the existing 64rem breakpoint only. Main content remains flexible and may have up to 28px less width; mobile and top navigation unchanged. CSS-only change, included in existing PR #4; no merge. Browser visual verification pending.
+
+## Client feedback correction — Expand sidebar toward left margin only (2026-12-18)
+
+Owner clarified with a laptop screenshot that the prior 300px grid-column trial expanded toward the main content and left excess whitespace on the far left. Superseded that trial: restore the original 13–17rem grid track and right-hand content geometry, end-align the sidebar within its unchanged track, and extend its width only into the available left-side page gutter/outer container margin. Responsive outset uses the viewport/container difference plus existing gutter, reserving 1.5rem at the viewport edge (with allowance for conventional scrollbar width), and is capped at 8rem to avoid an oversized sidebar on ultrawide displays. Main content start, width, gap and right boundary match the pre-trial layout; the sidebar right boundary is restored to its pre-trial position. Desktop only at 64rem and above; phones, top navigation, colors, scroll-spy and sticky behavior unchanged. CSS-only application change in existing PR #4, no merge. Actual rendering and Cloudflare build pending verification.
+
+## Client feedback bug fix — About Us anchor focus outline (2026-12-18)
+
+Owner reported an unwanted rectangular highlight around the destination section after navigating from the desktop top dropdown. The anchored articles have tabindex=-1 for native fragment focus, which can display a browser-default focus outline. Suppress that outline only on the About Us article container itself; retain semantic anchor focus, normal section dividers, sticky-header offset, scroll-spy selection, and visible focus indicators on actual links/buttons. Applies to all About Us anchor entry points on desktop and mobile, with no other layout or behavior changes. CSS-only fix on existing DEV branch/PR #4; live browser confirmation pending.
+
+## Client feedback 4 — Compact footer delivery counter (2026-12-18)
+
+Owner approved a horizontal box (icon left, plain Indian-formatted number and Successful Deliveries label right), bottom-right under contact information on desktop and last before the policy strip on mobile. Dedicated src/content/delivery-counter.json contains startDate 2026-12-17, startValue 30000, timeZone Asia/Kolkata; pure calculateDeliveryCount uses configured Gregorian calendar dates and five per elapsed day, clamped before baseline. Client-only calculation once on initial component load after hydration (or when configuration changes); no automatic refresh while the page stays open. No database, API, persistent storage, visit tracking or daily rebuild. Browser clock determines date. Sample values are illustrative, not verified hospital outcomes. Counter displays in development preview only, with the existing global preview notice explicitly covering sample delivery figures; no approximation symbol or separate estimate text inside box. Before production, replace with institution-verified count or explicitly identified projection and approve publication. Added deterministic date-boundary/year/leap-day tests and static-export placement checks. Executed the pure calculation against nine sample instants in connector runtime, all passed; full repo build, npm tests and live browser QA pending. Existing PR #4; no merge.
+
+## Client feedback 4 refinement — Load-only delivery counter (2026-12-18)
+
+Owner explicitly rejected automatic minute/midnight updates and focus/visibility listeners as unnecessary complexity. DeliveryCounter now calculates on initial component mount after hydration (and only if configuration changes thereafter); reload recalculates using the configured IST date. Remove timers, event listeners and cleanup entirely. JSON, pure calculation, preview publication gate, footer placement and styling unchanged. Owner requires approval before adding nonessential behavior beyond agreed scope. Source inspection confirms no timer or listener remains in the component. Full build and live browser QA pending. Existing PR #4; no merge.
+
+## Client feedback 5A — Delivery celebration modal trial (2026-12-18)
+
+Owner requested a dismissible centre-screen celebration popup for client comparison. Native dialog opens on initial document load in DEV only, uses the existing delivery calculation/configuration and a compact responsive teal design. Close button, Continue and native Escape dismiss it; no timers, storage, auto-dismiss or new calculation logic. Internal client navigation preserves dismissal while the root is mounted; full reload can show it again. Global preview gating and sample-figure notice retained; footer counter unchanged. Independent commit; browser/build verification pending.
 
 ## 2. Progress at a glance
 
@@ -56,7 +99,7 @@ Suggested new-session prompt:
 | Requirements and architectural baseline | Recorded | ADR-001 through ADR-011; implementation decisions and remaining open choices below |
 | Global header, navigation, footer and responsive shell | Implemented | Shared across pages; full device/browser QA pending |
 | Home page | Implemented for development preview | Local placeholder media; contact and map verification pending |
-| About Us | All six pages implemented for development preview | JSON-backed content, shared sidebar/mobile navigation; static routing fix pushed |
+| About Us | Single continuous page implemented for development preview | Six anchored sections, scroll-spy sidebar, mobile menu anchors; six legacy redirects retained |
 | Static route generation | Fixed in c66a1f1 | 8 top-level and 19 nested parameter sets checked against navigation; all 6 About Us nested routes included |
 | Cloudflare Pages deployment | Live, owner-confirmed on 2026-12-15 | GitHub-connected development project; independent deployment logs/full browser QA not reviewed |
 | Doctors | Implemented for development preview | Grouped directory and four reusable static profiles; approved photos and final copy pending |
@@ -66,7 +109,7 @@ Suggested new-session prompt:
 | Policies | Three sample drafts implemented | Existing footer links retained; client/legal review and approval pending |
 | Google Drive/Sheets CMS | Deferred in current slice | Accepted Phase 1 direction; not connected yet |
 | Backend, database, admin portal | Not implemented | Phase 2 direction accepted; concrete technology choices and feature scope remain open |
-| Official domain and production launch | Not started | No production approval; no merge to main authorized |
+| Official domain and production launch | Not started | PR #1 baseline merged; no production launch approval |
 
 ## 3. Current implementation stack and structure
 
@@ -115,7 +158,7 @@ Owner clarified the testimonial layout: one photo on mobile, three on desktop, w
 
 Owner reported the homepage map did not load on mobile. Potential causes in the prior implementation were percentage iframe height inside an aspect-ratio grid item and browser-native lazy iframe loading. The fix gives the narrow-screen map a definite responsive height (17–24rem), positions the iframe to fill the frame, and uses an IntersectionObserver to mount an eager iframe within 300px of the viewport (immediate fallback without observer support). Manual Load/Reload controls and the independent Google Maps directions link remain available. The embed uses the existing name/address query at www.google.com/maps; place identity and directions remain unchanged. No API key, dependency or backend added. The exact original mobile failure could not be reproduced remotely; real-device verification, third-party embed response and exact pin confirmation remain pending. Cross-origin iframe content cannot be reliably inspected by the website, so the reload/help UI remains available without claiming to detect every Google Maps error.
 
-## 5. About Us — implemented
+## 5. About Us — implemented (original route baseline, superseded by client feedback 3 above)
 
 `/about` renders Our Journey as the default entry and retains noindex metadata in the preview. All pages use the same shared layout and `src/components/about/AboutPage.tsx` renderer; title, description, lead, prose, cards, image and review status are controlled through `src/content/about.json`. Each nested route has independent metadata and static HTML output. Approved changes to bundled JSON require a rebuild.
 
@@ -223,7 +266,7 @@ Deployment workflow:
 
 Dashboard: [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → matrika-hospital-dev → Deployments/Settings. Never store Cloudflare credentials or tokens in Git.
 
-**Owner decision:** use Pages now for the static phase; revisit Workers when backend work begins. Workers migration, runtime compatibility, architecture and database selection must be evaluated then; no Worker or backend is deployed now. The official hospital domain and production hosting remain separate decisions. Main has not been merged from this PR.
+**Owner decision:** use Pages now for the static phase; revisit Workers when backend work begins. Workers migration, runtime compatibility, architecture and database selection must be evaluated then; no Worker or backend is deployed now. The official hospital domain and production hosting remain separate decisions. PR #1 was subsequently merged into main on 2026-12-18; this did not authorize production launch.
 
 **Deployment evidence:** owner reported successful deployment and a working URL. Cloudflare build logs, deployed commit SHA and independent per-route browser/HTTP checks have not been inspected in this session. Do not claim full cloud QA passed solely from the successful deployment report.
 
@@ -312,3 +355,6 @@ Read [engineering instructions](AGENTS.md), [technology stack](docs/engineering/
 
 **Maintenance rule:** Update this tracker when implementation, branch, deployment configuration, QA evidence, approvals or outstanding work changes. Keep it factual and concise enough to onboard a new session without redoing completed work.
 
+## Client feedback 5B — Non-blocking celebration card trial (2026-12-18)
+
+Owner requested both trials in separate commits, with centre modal first and floating card after dismissal. A single responsive fixed bottom-right card appears on document load in DEV; CSS hides it only while the native celebration dialog is open. Closing the modal reveals the card; its own close button removes it. If the modal commit is reverted, the card appears directly on initial load; if the card commit is reverted, only the modal remains. Reuse existing JSON baseline and pure calculation, no timers, storage, tracking or new dependencies. Keep the footer counter unchanged. Full reload can show trials again; normal client navigation keeps dismissal while mounted. Sample figure notice retained. Separate component, stylesheet and copy JSON for straightforward removal. Build and browser verification pending; existing PR #4, no merge.

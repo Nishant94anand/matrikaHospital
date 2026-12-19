@@ -48,13 +48,17 @@ Directly beneath the branding row, provide a shared dark-teal primary navigation
 | GALLERY | /gallery |
 | CONTACT US | /contact |
 
-The five named primary sections are required. The Home icon is a design recommendation; the logo must always provide a home link. On wide screens, use simple top-level navigation rather than duplicating section-level side navigation in complex dropdowns. On narrow screens, integrate the section links into the global nested menu as required by ADR-010. Highlight the appropriate top-level section when any of its nested routes is active.
+The five named primary sections are required. The Home icon is a design recommendation; the logo must always provide a home link. On wide screens (64rem/1024px and above), retain the simple top-level links and add compact vertical hover/disclosure dropdowns for About Us, Doctors, Services and Gallery, as approved after the client demo on 2026-12-18. The same navigation collection supplies the child links; selecting a subpage navigates directly without an intermediate landing-page click. Parent links remain clickable; Home and Contact Us have no dropdown. Keep the existing left sidebar and narrow-screen navigation unchanged. Use existing dark-teal tokens, absolute overlay positioning without layout shift, no hover gap, wrapping labels, bounded scroll height, inward alignment near the right edge, keyboard/touch disclosure, Escape and outside-click dismissal, active-route indication and reduced-motion support. On narrow screens, integrate the section links into the global nested menu as required by ADR-010. Highlight the appropriate top-level section when any of its nested routes is active.
 
 Keep both the global branding header and primary navigation ribbon sticky as a single unit on every page. On downward scrolling, smoothly reduce the branding and ribbon heights into a compact retained header; restore the original size when returning near the top. Retain the logo, navigation and essential contact actions, and preserve the centered tagline on wider screens. On narrow phone screens the tagline may collapse in compact mode to conserve space. Preserve minimum usable touch targets, reduced-motion support and clear anchor/focus targets. Separate shrink and restore thresholds prevent jitter. Narrow-screen nested navigation behavior is finalized by ADR-010.
 
 ### Mobile behavior
 
 Adapt the three-part branding header to narrower screens rather than shrinking the desktop design. Use a compact logo/identity arrangement and an accessible responsive primary menu, preserving access to essential contact actions. On narrow screens, the primary ribbon contains expandable nested section groups for About Us, Doctors, Services and Gallery; selecting a destination closes the menu, and no separate sidebar remains visible. Follow ADR-010. Exact tagline placement, breakpoints, visual menu styling and dimensions remain open. Ensure keyboard access, visible focus, adequate touch targets and accessible labels, including for icon-only links.
+
+## Delivery celebration modal trial (2026-12-18)
+
+DEV-only client comparison: one responsive native modal on initial document load, closeable immediately by X, Continue or Escape. Reuse existing configured delivery calculation, show sample-figure notice in the preview, and do not add timers, persistent storage or additional dependencies. Keep footer counter independent. This trial is separately revertable.
 
 ## Accepted footer direction
 
@@ -71,7 +75,7 @@ The recommended desktop design is four columns, with responsive stacking or acce
 
 A separate bottom strip is recommended for copyright (institution name and current year) and supporting links. Include a privacy notice/policy appropriate to the Contact Us enquiry workflow (ADR-007); proposed additional footer-only links are Medical Disclaimer, Terms of Use and optional HTML Sitemap. Exact supporting page routes and approved policy/legal content will be finalized separately; do not publish placeholder links or unsupported claims.
 
-The optional pre-footer Contact Us call-to-action, Back to Top control and other enhancements are proposals, not mandatory features. Show emergency contact numbers or accreditations only if verified by the institution. Do not invent social URLs, telephone numbers, email addresses, certifications or emergency availability. If a social account does not yet exist, resolve its treatment before launch rather than linking to an unrelated account.
+Client feedback approved 2026-12-18 adds a compact horizontal successful-deliveries counter to the development footer only, beneath contact details at bottom-right on desktop and immediately before the bottom strip on mobile. Use one responsive component, local JSON baseline date/value/timezone and client calendar-day computation at five per elapsed day, calculated on initial component load after hydration (and configuration changes) only. Do not schedule minute/midnight updates or focus/visibility listeners; a new page load recalculates. No database or visitor tracking. Sample values are not verified clinical records, so the global preview notice identifies sample figures and production rendering is gated until accurate reporting or clearly identified projection is approved. The optional pre-footer Contact Us call-to-action, Back to Top control and other enhancements are proposals, not mandatory features. Show emergency contact numbers or accreditations only if verified by the institution. Do not invent social URLs, telephone numbers, email addresses, certifications or emergency availability. If a social account does not yet exist, resolve its treatment before launch rather than linking to an unrelated account.
 
 ## Shared section navigation
 
@@ -102,3 +106,7 @@ Use approved branding and content only. Optimize global assets so that repeated 
 Exact header heights, scroll thresholds, transition timing, responsive breakpoints, footer column proportions and mobile interactions, Home icon inclusion, final tagline typography, actual contact/social details, Site Settings schema, supporting legal pages and optional footer enhancements remain open. Frontend framework approval remains separate.
 
 Documentation only. No application code, assets, CMS configuration or deployment changes were made by this ADR.
+
+## Non-blocking delivery celebration card trial (2026-12-18)
+
+DEV-only separate trial: fixed responsive bottom-right dismissible card, suppressed while the centre celebration dialog is open and revealed on dismissal. No overlay of its own, no timer or storage; use the same configured load-only calculation. If either trial is reverted, the other continues to work without an import or runtime dependency on it. Footer delivery counter remains independent. Sample figures are clearly identified in the development preview.

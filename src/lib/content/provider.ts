@@ -6,9 +6,10 @@ import contact from '@/content/contact.json';
 import services from '@/content/services.json';
 import gallery from '@/content/gallery.json';
 import policies from '@/content/policies.json';
+import deliveryCounter from '@/content/delivery-counter.json';
 import initialMedia from '../../../public/content/homepage-media.json';
 import config from '@/content/config.json';
-import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent, ContactContent, ServicesContent, GalleryContent, PoliciesContent } from './types';
+import type { SiteContent, HomeContent, HomeMedia, AboutContent, DoctorsContent, ContactContent, ServicesContent, GalleryContent, PoliciesContent, DeliveryCounterConfig } from './types';
 
 // Local build-time adapter. Keep UI independent from the storage location.
 export const getDoctorsContent = (): DoctorsContent => doctors;
@@ -51,3 +52,5 @@ export const getContactContent = (): ContactContent => contact;
 
 export const getPoliciesContent = (): PoliciesContent => policies;
 export const getPolicyPage = (slug: string) => getPoliciesContent().pages.find(item => item.slug === slug);
+
+export const getDeliveryCounterConfig = (): DeliveryCounterConfig => deliveryCounter;

@@ -4,6 +4,7 @@ import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readAlbumImages } from '../src/lib/content/gallery-files.mjs';
+import { calculateDeliveryCount } from '../src/lib/content/delivery-counter.mjs';
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const site = read('src/content/site.json');
 const doctors = read('src/content/doctors.json');
@@ -198,4 +199,14 @@ test('Existing footer policy links each have one complete draft and no new route
       assert.ok(section.paragraphs.every(paragraph => typeof paragraph === 'string' && paragraph.trim()));
     }
   }
+});
+
+const deliveryCounter = read('src/content/delivery-counter.json');
+test('Delivery counter uses configured IST calendar dates, not elapsed 24-hour intervals', () => {
+  assert.deepEqual(Object.keys(deliveryCounter).sort(), ['startDate', 'startValue', 'timeZone']);
+  assert.equal(deliveryCounter.timeZone, 'Asia/Kolkata');
+  const sample = {"startDate":"2026-12-17","startValue":30000,"timeZone":"Asia/Kolkata"};
+  for (const [instant, expected] of [["2026-12-16T18:29:59Z",30000],["2026-12-16T18:30:00Z",30000],["2026-12-17T18:29:59Z",30000],["2026-12-17T18:30:00Z",30005],["2026-12-18T18:30:00Z",30010],["2026-12-30T18:30:00Z",30070],["2026-12-31T18:30:00Z",30075],["2027-12-16T18:30:00Z",31825],["2028-02-28T18:30:00Z",32195]]) assert.equal(calculateDeliveryCount(sample, new Date(instant)), expected, instant);
+  assert.throws(() => calculateDeliveryCount({...sample, startDate: '2026-02-30'}), RangeError);
+  assert.throws(() => calculateDeliveryCount({...sample, startValue: -1}), RangeError);
 });

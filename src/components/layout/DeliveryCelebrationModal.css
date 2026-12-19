@@ -1,0 +1,14 @@
+.delivery-celebration-modal{position:fixed;inset:0;margin:auto;width:min(90vw,25rem);max-width:calc(100% - 2rem);max-height:calc(100% - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;border:1px solid var(--border);border-radius:1rem;background:var(--surface);color:var(--text);padding:clamp(1rem,4vw,2rem);text-align:center;box-shadow:0 16px 64px #18232240}
+.delivery-celebration-modal[open]{display:flex;flex-direction:column;align-items:center;gap:.65rem}
+.delivery-celebration-modal::backdrop{background:#203f3eaa}
+body:has(.delivery-celebration-modal[open]){overflow:hidden}
+.delivery-modal-close{align-self:flex-end;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-teal);color:var(--primary);font-size:1.65rem;line-height:1}
+.delivery-modal-preview{font-size:.7rem;color:var(--muted)}
+.delivery-modal-icon{display:grid;place-items:center;background:var(--surface-teal);border-radius:50%;width:5rem;height:5rem;color:var(--primary)}
+.delivery-modal-icon svg{width:3rem;height:3rem}
+.delivery-modal-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary)}
+.delivery-modal-number{font-size:clamp(2.4rem,8vw,3.5rem);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--primary)}
+.delivery-celebration-modal h2{font-size:1.25rem;color:var(--primary)}
+.delivery-celebration-modal p:not([class]){font-size:.95rem;color:var(--muted)}
+.delivery-modal-thanks{border-top:1px solid var(--border);padding-top:.75rem;font-weight:600;color:var(--primary);font-size:.9rem}
+.delivery-celebration-modal .outline-button{margin-top:.4rem;width:100%;justify-content:center}

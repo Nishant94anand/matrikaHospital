@@ -32,12 +32,28 @@ for (const { href } of allLinks) {
 }
 
 const aboutLinks = site.navigation.find(group => group.href === '/about').children;
-for (const { href } of [{ href: '/about' }, ...aboutLinks]) {
-  test('About Us exports the correct page heading for ' + href, () => {
-    const slug = href === '/about' ? about.defaultSection : href.split('/').pop();
+test('About Us exports all six ordered sections, direct anchors and initial sidebar selection', () => {
+  const html = exportHtml('/about');
+  assert.ok(html.includes('<h1>About Us</h1>'));
+  let previous = -1;
+  for (const { href } of aboutLinks) {
+    const slug = href.split('/').pop();
+    const offset = html.indexOf('id="' + slug + '" data-about-section');
+    assert.ok(offset > previous, slug);
+    previous = offset;
+    assert.ok(html.includes('<h2 id="' + slug + '-heading">' + escapeHtml(about.sections[slug].title) + '</h2>'), slug);
+    assert.ok(html.includes('href="/about/#' + slug + '"'), slug);
+  }
+  assert.ok(html.includes('aria-current="location"'));
+  assert.equal((html.match(/<h1>/g) ?? []).length, 1);
+});
+for (const { href } of aboutLinks) {
+  test('Legacy About Us URL exports an accessible anchor redirect fallback: ' + href, () => {
+    const slug = href.split('/').pop();
     const html = exportHtml(href);
-    assert.ok(html.includes('<h1>' + escapeHtml(about.sections[slug].title) + '</h1>'), href);
-    assert.ok(html.includes('aria-current="page"'), href);
+    assert.ok(html.includes('class="about-page about-legacy"'));
+    assert.ok(html.includes('href="/about/#' + slug + '"'));
+    assert.ok(/<meta name="robots" content="[^"]*noindex/.test(html));
   });
 }
 
@@ -165,3 +181,38 @@ for (const policy of policies.pages) {
     assert.ok(/<meta name="robots" content="[^"]*noindex/.test(html));
   });
 }
+
+// Hidden desktop submenus must still contain ordinary static links; no extra routes.
+test('Desktop primary navigation exports direct subpage links and accessible disclosures', () => {
+  const html = exportHtml('/');
+  const desktop = html.slice(html.indexOf('class="container desktop-nav"'), html.indexOf('class="container mobile-nav"'));
+  assert.ok(desktop.length > 0);
+  assert.equal((desktop.match(/class="desktop-nav-parent"/g) ?? []).length, site.navigation.length);
+  assert.equal((desktop.match(/class="desktop-nav-toggle"/g) ?? []).length, site.navigation.filter(group => group.children.length).length);
+  for (const [index, group] of site.navigation.entries()) {
+    const href = group.href === '/' ? '/' : group.href + '/';
+    assert.ok(desktop.includes('href="' + href + '"'));
+    if (group.children.length) {
+      assert.ok(desktop.includes('aria-controls="desktop-subnav-' + index + '"'));
+      assert.ok(desktop.includes('id="desktop-subnav-' + index + '"'));
+      assert.ok(desktop.includes('aria-expanded="false"'));
+      for (const child of group.children) {
+        const target = group.href === '/about' ? '/about/#' + child.href.split('/').pop() : child.href + '/';
+        assert.ok(desktop.includes('href="' + target + '"'), child.href);
+      }
+    }
+  }
+});
+
+test('Preview footer exports a single compact delivery counter before the policy strip', () => {
+  for (const href of ['/', '/contact', '/about', '/services']) {
+    const html = exportHtml(href);
+    const marker = 'class="delivery-counter"';
+    assert.equal((html.match(/class="delivery-counter"/g) ?? []).length, site.preview.enabled ? 1 : 0);
+    if (site.preview.enabled) {
+      assert.ok(html.indexOf(marker) < html.indexOf('class="footer-bottom"'));
+      assert.ok(html.includes(escapeHtml(site.footer.deliveryCounterLabel)));
+      assert.ok(html.includes(escapeHtml(site.preview.notice)));
+    }
+  }
+});

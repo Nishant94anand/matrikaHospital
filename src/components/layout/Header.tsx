@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ContactDetails from '@/components/layout/ContactDetails';
+import DesktopNavigation from '@/components/layout/DesktopNavigation';
 import type { SiteContent } from '@/lib/content/types';
+import { aboutAnchorHref } from '@/lib/content/navigation';
 
 export default function Header({ site }: { site: SiteContent }) {
   const pathname = usePathname();
@@ -51,9 +53,7 @@ export default function Header({ site }: { site: SiteContent }) {
       <ContactDetails site={site} compact/>
     </div>
     <nav aria-label="Primary navigation" className="primary-nav" onKeyDown={e => { if (e.key === 'Escape' && open) close(true); }}>
-      <div className="container desktop-nav">
-        {site.navigation.map(item => <Link key={item.href} href={item.href} className={active(item.href) ? 'nav-active' : ''} aria-current={active(item.href) ? (normalized === item.href ? 'page' : 'location') : undefined}>{item.label}</Link>)}
-      </div>
+      <DesktopNavigation navigation={site.navigation} pathname={normalized}/>
       <div className="container mobile-nav">
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu" onClick={() => open ? close() : setOpen(true)}><span aria-hidden="true">{open ? '×' : '☰'}</span> {open ? 'Close menu' : 'Menu'}</button>
         <span className="mobile-current">{site.navigation.find(item => active(item.href))?.label}</span>
@@ -63,7 +63,7 @@ export default function Header({ site }: { site: SiteContent }) {
               <Link href={item.href} aria-current={normalized === item.href ? 'page' : undefined} onClick={() => close()}>{item.label}</Link>
               {!!item.children.length && <button type="button" aria-label={'Expand ' + item.label} aria-expanded={group === item.href} onClick={() => setGroup(group === item.href ? null : item.href)}>{group === item.href ? '−' : '+'}</button>}
             </div>
-            {group === item.href && <div className="mobile-children">{item.children.map(child => <Link key={child.href} href={child.href} aria-current={normalized === child.href ? 'page' : undefined} onClick={() => close()}>{child.label}</Link>)}</div>}
+            {group === item.href && <div className="mobile-children">{item.children.map(child => item.href === '/about' ? <a key={child.href} href={aboutAnchorHref(child.href)} onClick={() => close()}>{child.label}</a> : <Link key={child.href} href={child.href} aria-current={normalized === child.href ? 'page' : undefined} onClick={() => close()}>{child.label}</Link>)}</div>}
           </div>)}
         </div>}
       </div>
