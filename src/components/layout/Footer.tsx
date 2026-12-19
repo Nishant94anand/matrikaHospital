@@ -16,7 +16,7 @@ export default function Footer({ site }: { site: SiteContent }) {
   return <footer className="site-footer">
     <div className="container footer-grid">
       <div><div className="footer-brand">{site.name}</div><p className="footer-institution">{site.institution}</p><p>{site.description}</p><h2>{site.footer.socialTitle}</h2><div className="social-row">{site.social.map(item => item.url ? <a key={item.label} href={item.url} aria-label={item.label} className="social-icon"><SocialIcon label={item.label}/></a> : <span key={item.label} className="social-icon social-pending" aria-label={item.label + ' — link pending'} role="img"><SocialIcon label={item.label}/></span>)}</div>{site.preview.enabled && site.social.some(item => !item.url) && <small>{site.preview.socialPending}</small>}</div>
-      <div><h2>{site.footer.quickLinksTitle}</h2><ul>{[...site.navigation, ...(careers ? [careers] : [])].map(item => <li key={item.href}>{item.href.startsWith('/about/') ? <a href={aboutAnchorHref(item.href)}>{item.label}</a> : <Link href={item.href}>{item.label}</Link>}</li>)}</ul></div>
+      <div><h2>{site.footer.quickLinksTitle}</h2><ul>{[...site.navigation, ...(careers ? [careers] : [])].map(item => <li key={item.href}><Link href={aboutAnchorHref(item.href)}>{item.label}</Link></li>)}</ul></div>
       <div><h2>{site.footer.servicesTitle}</h2><ul>{services.map(item => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></div>
       <div className="footer-contact-column"><h2>{site.footer.contactTitle}</h2><ContactDetails site={site} showDirections/>{site.preview.enabled && <DeliveryCounter config={getDeliveryCounterConfig()} label={site.footer.deliveryCounterLabel}/>}</div>
     </div>

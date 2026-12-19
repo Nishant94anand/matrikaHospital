@@ -1,6 +1,6 @@
 # Matrika Website — Development Progress Tracker
 
-**Last updated:** 2026-12-18 (IST)  
+**Last updated:** 2026-12-19 (IST)  
 **Current phase:** Phase 1 — local JSON-backed static website, deployed online for development review  
 **Repository:** [Nishant94anand/matrikaHospital](https://github.com/Nishant94anand/matrikaHospital)  
 **Active development branch:** `users/nishant/landing-page-without-drive`  
@@ -91,6 +91,10 @@ Owner explicitly rejected automatic minute/midnight updates and focus/visibility
 ## Client feedback 5A — Delivery celebration modal trial (2026-12-18)
 
 Owner requested a dismissible centre-screen celebration popup for client comparison. Native dialog opens on initial document load in DEV only, uses the existing delivery calculation/configuration and a compact responsive teal design. Close button, Continue and native Escape dismiss it; no timers, storage, auto-dismiss or new calculation logic. Internal client navigation preserves dismissal while the root is mounted; full reload can show it again. Global preview gating and sample-figure notice retained; footer counter unchanged. Independent commit; browser/build verification pending.
+
+## Client feedback bug fix — Preserve celebration dismissal on About Us navigation (2026-12-19)
+
+Owner reported that both celebration trials reappear when navigating from Home to an About Us section after dismissing them. Source inspection identified native cross-document anchor links in the desktop dropdown, mobile submenu and footer Careers entry, which remount the shared root and reset popup state. Replace those links with Next.js Link using the same /about/#slug targets; retain native in-page sidebar anchors, legacy URL compatibility redirects, all existing scroll-spy and content styling, and current popup behavior. The shared URL helper leaves every non-About destination unchanged. No changes to popup components, timers, storage, footer counter or routes. Source checks confirm all three cross-page entry points now use Link; actual navigation, hash positioning, browser history and dismissal persistence require live browser verification. Existing DEV PR #4, no merge.
 
 ## 2. Progress at a glance
 

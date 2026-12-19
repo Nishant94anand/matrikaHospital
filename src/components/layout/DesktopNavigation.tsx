@@ -62,7 +62,7 @@ export default function DesktopNavigation({ navigation, pathname }: { navigation
         </div>
         {hasChildren && <ul id={panelId} className="desktop-dropdown" hidden={!isOpen}>
           {item.children.map(child => <li key={child.href}>
-            {item.href === '/about' ? <a href={aboutAnchorHref(child.href)} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></a> : <Link href={child.href} prefetch={false} aria-current={pathname === child.href ? 'page' : undefined} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></Link>}
+            <Link href={aboutAnchorHref(child.href)} prefetch={false} aria-current={pathname === child.href ? 'page' : undefined} onClick={() => setExpanded(null)}>{child.label}<span aria-hidden="true">›</span></Link>
           </li>)}
         </ul>}
       </div>;

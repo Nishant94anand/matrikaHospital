@@ -63,7 +63,7 @@ export default function Header({ site }: { site: SiteContent }) {
               <Link href={item.href} aria-current={normalized === item.href ? 'page' : undefined} onClick={() => close()}>{item.label}</Link>
               {!!item.children.length && <button type="button" aria-label={'Expand ' + item.label} aria-expanded={group === item.href} onClick={() => setGroup(group === item.href ? null : item.href)}>{group === item.href ? '−' : '+'}</button>}
             </div>
-            {group === item.href && <div className="mobile-children">{item.children.map(child => item.href === '/about' ? <a key={child.href} href={aboutAnchorHref(child.href)} onClick={() => close()}>{child.label}</a> : <Link key={child.href} href={child.href} aria-current={normalized === child.href ? 'page' : undefined} onClick={() => close()}>{child.label}</Link>)}</div>}
+            {group === item.href && <div className="mobile-children">{item.children.map(child => <Link key={child.href} href={aboutAnchorHref(child.href)} aria-current={normalized === child.href ? 'page' : undefined} onClick={() => close()}>{child.label}</Link>)}</div>}
           </div>)}
         </div>}
       </div>
